@@ -512,9 +512,12 @@ VeBang() {
     g.MarginX := 12, g.MarginY := 8
     ; hàng đầu: tên sơ đồ + nút thu nhỏ/phóng to + nút ẩn
     g.SetFont("s10 cFFFFFF bold", "Segoe UI")
-    g.AddText("w262 r1", kq ? kq.ten : "Theo dõi sơ đồ")
+    g.AddText("w240 r1", kq ? kq.ten : "Theo dõi sơ đồ")
     g.SetFont("s11 bold cB8C7DC")
-    n1 := g.AddText("x+4 yp-2 w18 Center +0x100", cd = "nho" ? "▢" : "–")
+    n0 := g.AddText("x+4 yp-2 w18 Center +0x100", "↻")
+    n0.OnEvent("Click", (*) => Reload())
+    NutBang[n0.Hwnd] := 1
+    n1 := g.AddText("x+2 yp w18 Center +0x100", cd = "nho" ? "▢" : "–")
     n1.OnEvent("Click", DoiCheDo.Bind(cd = "nho" ? "day" : "nho"))
     n2 := g.AddText("x+2 yp w18 Center +0x100", "×")
     n2.OnEvent("Click", DoiCheDo.Bind("an"))
@@ -601,7 +604,7 @@ VeBang() {
             g.AddText("xm w300", "Chưa có lần lưu trước để so.")
         }
         g.SetFont("s8 norm c8FA3BF")
-        g.AddText("xm w300", "Kéo để di chuyển · – thu nhỏ · × ẩn · Ctrl+Alt+D mở lại")
+        g.AddText("xm w300", "Kéo để di chuyển · ↻ khởi động lại · – thu nhỏ · × ẩn")
     }
     g.Show("NoActivate AutoSize Hide")
     g.GetPos(, , &w, &h)

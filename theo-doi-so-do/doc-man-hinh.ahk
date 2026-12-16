@@ -39,80 +39,266 @@ CuaSoGiac() {
     return dau
 }
 
-; Lần đầu (hoặc khi đổi cỡ cửa sổ): nhận dạng cả nửa trên cửa sổ để tìm chữ Used / Effic. / Width và ô đếm.
+; Diamino V6: dải ô số nằm giữa cửa sổ (giữa bảng chi tiết và sơ đồ):
+;   [Length][100,000] m   Posit. [0,000] m   Used [2,852] m
+;   [Width ][1,410  ] m   Page   [5,608] m   [Effic.][75,89] %
+; Nhãn chữ sáng trên nền tối, ô số chữ đen trên nền xám sáng.
+; Lần đầu (hoặc khi đổi cỡ cửa sổ): nhận dạng cả cửa sổ tìm nhãn, rồi dò mép từng ô số bằng màu điểm ảnh.
+; Các lần sau chỉ chụp đúng từng ô số nhỏ (nhanh, đọc chính xác hơn).
+
+ChuNhan(t) => StrLower(RegExReplace(t, "[^A-Za-z]"))
+LoaiNhan(t) {
+    if (t = "used")
+        return "Used"
+    if RegExMatch(t, "^effic?$")
+        return "Effic"
+    if (t = "width")
+        return "Width"
+    if (t = "length")
+        return "Length"
+    return ""
+}
+; tìm nhãn trong kết quả OCR, kể cả khi bị tách đôi ("Effi c.", "wi dth")
+TimNhanOCR(r, nhan) {
+    for dongOCR in r.Lines {
+        ws := dongOCR.Words
+        for i, wd in ws {
+            t := ChuNhan(wd.Text)
+            if ((k := LoaiNhan(t)) != "") && !nhan.Has(k)
+                nhan[k] := {x: wd.x, y: wd.y, w: wd.w, h: wd.h}
+            else if (i < ws.Length) {
+                w2 := ws[i + 1]
+                if ((k := LoaiNhan(t ChuNhan(w2.Text))) != "") && !nhan.Has(k) && (w2.x - (wd.x + wd.w) < 15)
+                    nhan[k] := {x: wd.x, y: Min(wd.y, w2.y), w: w2.x + w2.w - wd.x, h: Max(wd.h, w2.h)}
+            }
+        }
+    }
+}
+DoSang(x, y) {
+    c := PixelGetColor(x, y)
+    return ((c >> 16) & 255) * 0.3 + ((c >> 8) & 255) * 0.59 + (c & 255) * 0.11
+}
+; từ mép phải nhãn dò sang phải tìm ô xám sáng chứa số
+DoO(nh) {
+    CoordMode("Pixel", "Screen")
+    cy := Round(nh.y + nh.h / 2)
+    x0 := 0
+    Loop 70 {
+        x := nh.x + nh.w + A_Index
+        if DoSang(x, cy) > 150 && DoSang(x + 1, cy) > 150 && DoSang(x + 2, cy) > 150 {
+            x0 := x
+            break
+        }
+    }
+    if !x0
+        return 0
+    ; mép trên, dưới theo cột sát mép trái ô
+    y0 := cy, y1 := cy
+    while (y0 > cy - 25 && DoSang(x0 + 1, y0 - 1) > 150)
+        y0--
+    while (y1 < cy + 25 && DoSang(x0 + 1, y1 + 1) > 150)
+        y1++
+    ; mép phải: theo dòng trong ô, phía trên chữ số (chữ không chạm tới dòng này)
+    x1 := x0
+    while (x1 < x0 + 200 && DoSang(x1 + 1, y0 + 3) > 150)
+        x1++
+    if (x1 - x0 < 40 || x1 - x0 > 180 || y1 - y0 < 16 || y1 - y0 > 34)
+        return 0
+    return {x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1}
+}
+
+; Chụp một vùng màn hình vào bộ nhớ: trả về mảng độ sáng từng điểm (nhanh hơn PixelGetColor từng điểm)
+ChupVung(x, y, w, h) {
+    hdcS := DllCall("GetDC", "Ptr", 0, "Ptr")
+    hdcM := DllCall("CreateCompatibleDC", "Ptr", hdcS, "Ptr")
+    bi := Buffer(40, 0)
+    NumPut("UInt", 40, "Int", w, "Int", -h, "UShort", 1, "UShort", 32, bi)
+    hbm := DllCall("CreateDIBSection", "Ptr", hdcM, "Ptr", bi, "UInt", 0, "Ptr*", &pBits := 0, "Ptr", 0, "UInt", 0, "Ptr")
+    cu := DllCall("SelectObject", "Ptr", hdcM, "Ptr", hbm, "Ptr")
+    DllCall("BitBlt", "Ptr", hdcM, "Int", 0, "Int", 0, "Int", w, "Int", h, "Ptr", hdcS, "Int", x, "Int", y, "UInt", 0x00CC0020)
+    sang := []
+    sang.Capacity := w * h
+    Loop w * h {
+        c := NumGet(pBits, (A_Index - 1) * 4, "UInt")
+        sang.Push(((c >> 16) & 255) * 0.3 + ((c >> 8) & 255) * 0.59 + (c & 255) * 0.11)
+    }
+    DllCall("SelectObject", "Ptr", hdcM, "Ptr", cu)
+    DllCall("DeleteObject", "Ptr", hbm)
+    DllCall("DeleteDC", "Ptr", hdcM)
+    DllCall("ReleaseDC", "Ptr", 0, "Ptr", hdcS)
+    return sang
+}
+
+; Mẫu chữ số của Diamino (phông điểm ảnh cố định, lấy từ màn hình máy công ty). 
+MAU_SO := Map(
+    "0", ".####./.#..##/#....#/#....#/#....#/#....#/#....#/.#..##/.####.",
+    "1", "..#.../###.../..#.../..#.../..#.../..#.../..#.../..#.../######",
+    "2", ".####./....#./....##/....#./...##./..##../.##.../##..../######",
+    "3", "####./...##/...##/...#./###../...##/....#/...##/####.",
+    "4", "....#../...##../...##../..#.#../.#..#../.#..#../#######/....#../....#..",
+    "5", "#####/#..../#..../###../...#./...##/...##/...#./####.",
+    "6", "..####/.#..../##..../#####./##..##/##...#/##...#/.#...#/..###.",
+    "7", "######/....#./....#./...#../....../..#.../.#..../.#..../.#....",
+    "8", ".####./.#..##/.#...#/.####./.####./##..##/#....#/##...#/.####.",
+    "9", ".####./.#..##/#....#/#....#/##..##/.###.#/.....#/....#./.###..")
+KhacNhau(a, b) {
+    if (StrLen(a) != StrLen(b))
+        return 999
+    n := 0
+    Loop Parse a
+        if (A_LoopField != SubStr(b, A_Index, 1))
+            n++
+    return n
+}
+; nhận một chữ: khớp gần đúng mẫu (sai ≤ 2 điểm)
+NhanChu(mau) {
+    tot := "", it := 999
+    for chu, m in MAU_SO {
+        d := KhacNhau(mau, m)
+        if (d < it)
+            it := d, tot := chu
+    }
+    return it <= 2 ? tot : ""
+}
+
+; Đọc số trong một ô: tách từng chữ theo cột trống, so với mẫu. Trả "" nếu có chữ lạ (không đoán bừa).
+DocO(b) {
+    sang := ChupVung(b.x, b.y, b.w, b.h)
+    w := b.w, h := b.h
+    muc := (x, y) => sang[y * w + x + 1] < 110
+    coMuc := []
+    Loop w {
+        x := A_Index - 1, co := false
+        Loop h - 4 {
+            if muc(x, A_Index + 1) {
+                co := true
+                break
+            }
+        }
+        coMuc.Push(co)
+    }
+    kq := "", x := 0
+    while (x < w) {
+        if !coMuc[x + 1] {
+            x++
+            continue
+        }
+        x0 := x
+        while (x < w && coMuc[x + 1])
+            x++
+        ; hàng trên, dưới của chữ
+        tren := h, duoi := -1
+        Loop h - 4 {
+            y := A_Index + 1
+            Loop x - x0
+                if muc(x0 + A_Index - 1, y) {
+                    tren := Min(tren, y), duoi := Max(duoi, y)
+                    break
+                }
+        }
+        cao := duoi - tren + 1, rong := x - x0
+        if (cao <= 5 && rong <= 3) {          ; dấu phẩy thập phân
+            kq .= "."
+            continue
+        }
+        mau := ""
+        Loop cao {
+            y := tren + A_Index - 1
+            Loop rong
+                mau .= muc(x0 + A_Index - 1, y) ? "#" : "."
+            mau .= "/"
+        }
+        mau := RTrim(mau, "/")
+        chu := NhanChu(mau)
+        if (chu = "") {
+            NhatKyMH("Chữ lạ trong ô " b.x "," b.y " (" rong "x" cao "): " mau)
+            return ""
+        }
+        kq .= chu
+    }
+    return RegExMatch(kq, "^\d+\.\d+$") ? Number(kq) : ""
+}
+
+; vị trí ô số lưu theo cỡ cửa sổ (tính từ góc cửa sổ) để lần sau khỏi dò lại
+LuuViTriO(o, x, y, w, hh) {
+    s := ""
+    for k, b in o
+        s .= k ":" (b.x - x) "," (b.y - y) "," b.w "," b.h ";"
+    IniWrite(s, INI, "man_hinh", "o_" w "x" hh)
+}
+NapViTriO(h, x, y, w, hh) {
+    s := IniRead(INI, "man_hinh", "o_" w "x" hh, "")
+    if (s = "")
+        return 0
+    o := Map()
+    Loop Parse s, ";" {
+        if !RegExMatch(A_LoopField, "^(\w+):(-?\d+),(-?\d+),(\d+),(\d+)$", &m)
+            continue
+        o[m[1]] := {x: x + m[2], y: y + m[3], w: Integer(m[4]), h: Integer(m[5])}
+    }
+    if !(o.Has("Used") && o.Has("Effic")) || OConNguyen(o["Used"], h) != "" || OConNguyen(o["Effic"], h) != ""
+        return 0
+    return o
+}
+
 DoVung(h) {
     global MH
     WinGetPos(&x, &y, &w, &hh, "ahk_id " h)
-    r := OCR.FromRect(x, y, w, Round(hh * 0.5), {scale: 1.5, grayscale: 1})
-    nhan := Map()
-    for wd in r.Words {
-        t := RegExReplace(wd.Text, "[^A-Za-z]")
-        if (t = "Used" || t = "Effic" || t = "Width" || t = "Length") && !nhan.Has(t)
-            nhan[t] := wd
+    if (o := NapViTriO(h, x, y, w, hh)) {
+        MH.vung := o, MH.hwnd := h, MH.kich := x "," y "," w "," hh
+        NhatKyMH("Dùng vị trí ô số đã lưu")
+        return true
     }
-    ; ô đếm "x / y" ở cột phải, trên cùng
-    dem := 0
-    for ln in r.Lines {
-        if RegExMatch(ln.Text, "^\s*\d+\s*/\s*\d+\s*$") {
-            b := OCR.WordsBoundingRect(ln.Words*)
-            if (b.x > x + w * 0.8 && b.y < y + hh * 0.15)
-                dem := {x: b.x - 30, y: b.y - 6, w: b.w + 60, h: b.h + 12}
-        }
+    nhan := Map()
+    for tuyChon in [{scale: 1.5, grayscale: 1}, {scale: 2, grayscale: 1}, {scale: 2, grayscale: 1, invertcolors: 1}] {
+        r := OCR.FromRect(x, y, w, hh, tuyChon)
+        TimNhanOCR(r, nhan)
+        if nhan.Has("Used") && nhan.Has("Effic")
+            break
     }
     if !(nhan.Has("Used") && nhan.Has("Effic")) {
         NhatKyMH("Không tìm thấy chữ Used/Effic. Chữ đọc được: " SubStr(r.Text, 1, 400))
         MH.vung := 0
         return false
     }
-    ; vùng số: từ chữ Length/Width bên trái tới hết ô Effic. (+ ~260px), cao 2 dòng
-    trai := nhan.Has("Width") ? nhan["Width"].x - 10 : nhan["Used"].x - 400
-    tren := Min(nhan["Used"].y, nhan["Effic"].y) - 8
-    if nhan.Has("Length")
-        tren := Min(tren, nhan["Length"].y - 8)
-    duoi := Max(nhan["Used"].y + nhan["Used"].h, nhan["Effic"].y + nhan["Effic"].h) + 8
-    if nhan.Has("Width")
-        duoi := Max(duoi, nhan["Width"].y + nhan["Width"].h + 8)
-    phai := Max(nhan["Used"].x, nhan["Effic"].x) + 260
-    MH.vung := {x: Max(x, trai), y: tren, w: Min(x + w, phai) - Max(x, trai), h: duoi - tren}
-    MH.dem := dem
+    o := Map()
+    for k, nh in nhan
+        if (b := DoO(nh))
+            o[k] := b
+    if !(o.Has("Used") && o.Has("Effic")) {
+        NhatKyMH("Thấy nhãn nhưng không dò được ô số Used/Effic")
+        MH.vung := 0
+        return false
+    }
+    MH.vung := o
     MH.hwnd := h, MH.kich := x "," y "," w "," hh
-    NhatKyMH("Dò được vùng số " MH.vung.x "," MH.vung.y " " MH.vung.w "x" MH.vung.h (dem ? " · có ô đếm" : " · không thấy ô đếm"))
+    LuuViTriO(o, x, y, w, hh)
+    s := ""
+    for k, b in o
+        s .= " " k "=" b.x "," b.y " " b.w "x" b.h
+    NhatKyMH("Dò được ô số:" s)
     return true
 }
 
-; số đứng ngay bên phải một nhãn, cùng dòng
-SoSauNhan(r, nhan) {
-    for wd in r.Words {
-        if (RegExReplace(wd.Text, "[^A-Za-z]") != nhan)
-            continue
-        tot := "", kc := 99999
-        for w2 in r.Words {
-            if (w2.x <= wd.x + wd.w - 2) || Abs((w2.y + w2.h / 2) - (wd.y + wd.h / 2)) > wd.h * 0.8
-                continue
-            v := SoMH(w2.Text)
-            if (v != "" && w2.x - wd.x < kc)
-                kc := w2.x - wd.x, tot := v
-        }
-        return tot
+; ô số còn đúng chỗ và không bị cửa sổ khác (kể cả bảng của tool) che
+OConNguyen(b, h) {
+    CoordMode("Pixel", "Screen")
+    if DoSang(b.x + 1, b.y + Round(b.h / 2)) < 150 || DoSang(b.x + b.w - 2, b.y + 1) < 150
+        return "màu ô đã khác"
+    ; cửa sổ nằm trên 2 góc ô phải thuộc chính chương trình Diamino
+    pid := WinGetPID("ahk_id " h)
+    for diem in [[b.x + 1, b.y + 1], [b.x + b.w - 2, b.y + b.h - 2]] {
+        w := DllCall("WindowFromPoint", "Int64", (diem[2] << 32) | (diem[1] & 0xFFFFFFFF), "Ptr")
+        DllCall("GetWindowThreadProcessId", "Ptr", w, "UInt*", &pw := 0)
+        if (pw != pid)
+            return "bị cửa sổ khác che"
     }
     return ""
 }
 
-; Bảng số liệu đang nằm đè lên vùng cần chụp thì bỏ lượt này (tránh đọc nhầm chữ của bảng)
-DeLenBang(v) {
-    global gBang
-    if !IsObject(gBang)
-        return false
-    try {
-        gBang.GetPos(&bx, &by, &bw, &bh)
-        return !(bx > v.x + v.w || bx + bw < v.x || by > v.y + v.h || by + bh < v.y)
-    }
-    return false
-}
-
 DocManHinh() {
     global MH, SongMH
-    static dang := false
+    static dang := false, choDen := 0
     if dang || !DocMHBat()
         return
     if !(h := CuaSoGiac()) {
@@ -122,39 +308,46 @@ DocManHinh() {
     dang := true
     try {
         WinGetPos(&x, &y, &w, &hh, "ahk_id " h)
-        if (MH.hwnd != h || MH.kich != x "," y "," w "," hh || !MH.vung)
+        if (MH.hwnd != h || MH.kich != x "," y "," w "," hh || !MH.vung) {
+            ; dò lại tối đa mỗi 10 giây (dò cả cửa sổ chậm hơn)
+            if (A_TickCount < choDen) || !WinActive("ahk_id " h) {
+                dang := false
+                return
+            }
+            choDen := A_TickCount + 10000
             if !DoVung(h) {
                 dang := false
                 return
             }
-        if DeLenBang(MH.vung) {
+        }
+        o := MH.vung
+        if (lyDo := OConNguyen(o["Used"], h) OConNguyen(o["Effic"], h)) != "" {
+            NhatKyMH("Bỏ lượt: " lyDo)
+            ; bị che hoặc Diamino đổi bố cục: thử lại lượt sau, quá 3 lần thì dò lại
+            if (++MH.loi >= 3) && WinActive("ahk_id " h)
+                MH.vung := 0, MH.loi := 0
             dang := false
             return
         }
-        v := MH.vung
-        r := OCR.FromRect(v.x, v.y, v.w, v.h, {scale: 2, grayscale: 1})
-        dai := SoSauNhan(r, "Used"), hs := SoSauNhan(r, "Effic"), kho := SoSauNhan(r, "Width")
-        if (dai = "" || hs = "") {
+        dai := DocO(o["Used"]), hs := DocO(o["Effic"])
+        kho := (o.Has("Width") && OConNguyen(o["Width"], h) = "") ? DocO(o["Width"]) : ""
+        if (dai = "" || hs = "" || hs <= 0 || hs > 100 || dai <= 0 || dai > 200) {
             MH.loi++
-            NhatKyMH("Đọc lỗi (" MH.loi "): " r.Text)
-            if (MH.loi >= 3)
-                MH.vung := 0, MH.loi := 0   ; dò lại vị trí
+            NhatKyMH("Đọc lỗi (" MH.loi "): dài=" dai " hs=" hs)
+            if (MH.loi >= 6) {   ; đọc sai nhiều lần liền: vị trí đã cũ, dò lại
+                WinGetPos(, , &w, &hh, "ahk_id " h)
+                try IniDelete(INI, "man_hinh", "o_" w "x" hh)
+                MH.vung := 0, MH.loi := 0
+            }
             dang := false
             return
         }
         MH.loi := 0
-        chua := "", tong := ""
-        if (MH.dem && !DeLenBang(MH.dem)) {
-            d := OCR.FromRect(MH.dem.x, MH.dem.y, MH.dem.w, MH.dem.h, {scale: 2, grayscale: 1})
-            if RegExMatch(d.Text, "(\d+)\s*/\s*(\d+)", &m)
-                chua := Integer(m[1]), tong := Integer(m[2])
-        }
         RegExMatch(WinGetTitle("ahk_id " h), "i) _ (.+?)\.plx", &mt)
-        moi := {ten: Trim(mt[1]), dai: dai, hs: hs, kho: kho, chua: chua, tong: tong}
-        if !SongMH || moi.ten != SongMH.ten || moi.dai != SongMH.dai || moi.hs != SongMH.hs
-            || moi.kho != SongMH.kho || moi.chua != SongMH.chua {
+        moi := {ten: Trim(mt[1]), dai: dai, hs: hs, kho: kho, chua: "", tong: ""}
+        if !SongMH || moi.ten != SongMH.ten || moi.dai != SongMH.dai || moi.hs != SongMH.hs || moi.kho != SongMH.kho {
             SongMH := moi
-            NhatKyMH("Số mới: " moi.ten " dài " dai " hs " hs " khổ " kho " đếm " chua "/" tong)
+            NhatKyMH("Số mới: " moi.ten " dài " dai " hs " hs " khổ " kho)
             CapNhatTuManHinh(moi)
         }
     } catch as e {
@@ -166,11 +359,18 @@ DocManHinh() {
 ; ghép số đọc trên màn hình vào số trong file của chính sơ đồ đó rồi vẽ lại bảng
 CapNhatTuManHinh(s) {
     global KqCuoi
-    goc := (KqCuoi && KqCuoi.ten = s.ten) ? KqCuoi : 0
-    if !goc {
-        for ten, kq in GanNhat
-            if (ten = s.ten)
-                goc := kq
+    ; số trong file đã lưu của chính sơ đồ này
+    goc := 0
+    for ten, kq in GanNhat
+        if (ten = s.ten)
+            goc := kq
+    if !goc && KqCuoi && KqCuoi.ten = s.ten && !LaSong(KqCuoi)
+        goc := KqCuoi
+    ; số trên màn hình trùng số đã lưu: không phải "chưa lưu"
+    if goc && Abs(goc.dai - s.dai) < 0.0006 && Abs(goc.hs - s.hs) < 0.006 {
+        if LaSong(KqCuoi) && KqCuoi.ten = s.ten
+            HienBang(goc, TruocCuoi)
+        return
     }
     kq := {ten: s.ten, kho: s.kho != "" ? s.kho : (goc ? goc.kho : 0), dai: s.dai, hs: s.hs
         , sp: goc ? goc.sp : 0, size: goc ? goc.size : "", duong: goc ? goc.duong : "", khoTen: goc ? goc.khoTen : 0
@@ -179,12 +379,8 @@ CapNhatTuManHinh(s) {
     ; số SP, khổ theo tên (vd ...=3K142) khi chưa có file
     if !goc && RegExMatch(s.ten, "i)(\d+)\s*K\s*(\d{2,3}(?:[.,]\d+)?)\s*$", &m)
         kq.sp := Integer(m[1]), kq.khoTen := So(StrReplace(m[2], ",", ".")) / 100
-    ; ô đếm trên màn hình là số mới nhất về chi tiết chưa đặt
-    if (s.tong != "") {
-        kq.soCT := s.tong
-        if (s.chua != (goc ? goc.chuaDat.Length : -1))
-            kq.chuaDat := []   ; tên chi tiết trong file đã cũ
-    }
+    ; chưa lưu thì chưa biết chính xác chi tiết nào chưa đặt: không hiện phần này
+    kq.soCT := 0, kq.chuaDat := [], kq.thieu := ""
     HienBang(kq, goc)
     GhiTam(kq)
 }
