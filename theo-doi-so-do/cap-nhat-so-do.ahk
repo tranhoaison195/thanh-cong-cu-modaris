@@ -80,7 +80,8 @@ CNS_SauKhiMo() {
     v := IniRead(INI, "chung", "vua_cap_nhat", "")
     if (v != "") {
         try IniDelete(INI, "chung", "vua_cap_nhat")
-        CNS_Bao("Đã cập nhật lên bản " v ".")
+        CNS_Bao("✓ Đã cập nhật thành công lên bản " v ".")
+        try FileAppend(FormatTime(, "yyyy-MM-dd HH:mm") "`tĐã cập nhật lên bản " v "`n", A_ScriptDir "\cap-nhat.log", "UTF-8")
     }
     if (IniRead(INI, "chung", "tu_cap_nhat", "1") = "1")
         SetTimer(() => CNS_KiemTra(true), -3000)

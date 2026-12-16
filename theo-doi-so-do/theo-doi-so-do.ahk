@@ -592,7 +592,7 @@ MoiNhat(hien := true, *) {
     }
 }
 
-A_IconTip := "Theo dõi sơ đồ Diamino"
+A_IconTip := "Theo dõi sơ đồ Diamino · bản " CNS_PhienBanMay()
 tray := A_TrayMenu
 tray.Delete()
 tray.Add("Xem lịch sử sơ đồ", MoLichSu)
@@ -612,6 +612,8 @@ tray.Add("Thêm thư mục canh…", ThemThuMuc)
 tray.Add("Bỏ thư mục canh…", BoThuMuc)
 tray.Add("Đặt hiệu suất mục tiêu…", DatMucTieu)
 tray.Add("Cập nhật bản mới", CNS_KiemTra.Bind(false))
+tray.Add("Đang dùng bản " CNS_PhienBanMay(), (*) => 0)
+tray.Disable("Đang dùng bản " CNS_PhienBanMay())
 tray.Add()
 tray.Add("Thoát", (*) => ExitApp())
 tray.Default := "Xem lịch sử sơ đồ"
