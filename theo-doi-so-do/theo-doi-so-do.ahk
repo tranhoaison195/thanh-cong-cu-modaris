@@ -228,10 +228,10 @@ DiaminoDangMo() {
 }
 CoDiamino := -1, XemTay := false   ; XemTay: anh tự mở bảng (Ctrl+Alt+D / khay) dù chưa mở Diamino
 TheoDiamino() {
-    global TenDangMo, DuongDangMo, DaThay, CoDiamino, XemTay
+    global TenDangMo, DuongDangMo, DaThay, CoDiamino, XemTay, BangMoiLuc
     co := DiaminoDangMo()
     if (co != CoDiamino) {
-        CoDiamino := co, XemTay := false
+        CoDiamino := co, XemTay := false, BangMoiLuc := A_TickCount
         VeBang()
     }
     ten := TenTrenDiamino()
@@ -378,13 +378,14 @@ NapLaiNeuMo() {
 
 ; ---------- bảng số liệu (hiện suốt, kéo đi được) ----------
 ; 3 chế độ: "day" = đầy đủ, "nho" = thu nhỏ 1 dòng, "an" = ẩn. Ctrl+Alt+D bật/tắt.
-KqCuoi := 0, TruocCuoi := 0, NutBang := Map()
+KqCuoi := 0, TruocCuoi := 0, NutBang := Map(), BangMoiLuc := 0
 CheDo() => IniRead(INI, "bang", "che_do", "day")
 
 ; ---------- định mức (yard/SP) ----------
 ; Định mức = (dài sơ đồ + hao đầu bàn) ÷ số SP ÷ 0,9144
 LOAI := [["Thường", 0.03], ["Bông", 0.05], ["Ép tảng dài", 0.05], ["Ép tảng ngắn", 0.04]]
 KhoaTen(ten) => StrReplace(StrReplace(StrReplace(ten, "=", "~"), "[", "("), "]", ")")
+; Loại của sơ đồ: mặc định "Thường"; sơ đồ nào anh đã bấm chọn thì giữ đúng loại đó.
 LoaiCua(ten) {
     i := IniRead(INI, "loai", KhoaTen(ten), "")
     return IsInteger(i) && i >= 1 && i <= LOAI.Length ? Integer(i) : 1
@@ -394,6 +395,9 @@ DinhMuc(kq) => DinhMucM(kq) / 0.9144                                          ; 
 ChuLoai(ten) => LOAI[LoaiCua(ten)][1] " +" Round(LOAI[LoaiCua(ten)][2] * 100) "cm ▾"
 DoiLoai(*) {
     if !KqCuoi
+        return
+    ; bảng vừa hiện sơ đồ mới (vd. vừa mở sơ đồ bằng bấm đúp): bỏ qua cú bấm lỡ rơi vào chữ vàng
+    if (A_TickCount - BangMoiLuc < 1500)
         return
     i := Mod(LoaiCua(KqCuoi.ten), LOAI.Length) + 1
     IniWrite(i, INI, "loai", KhoaTen(KqCuoi.ten))
@@ -436,7 +440,9 @@ CapNhatLoaiLS(ten) {
 }
 
 HienBang(kq, truoc) {
-    global KqCuoi, TruocCuoi
+    global KqCuoi, TruocCuoi, BangMoiLuc
+    if !(KqCuoi && KqCuoi.ten = kq.ten)
+        BangMoiLuc := A_TickCount
     KqCuoi := kq, TruocCuoi := truoc
     VeBang()
 }
