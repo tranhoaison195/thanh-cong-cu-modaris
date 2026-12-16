@@ -1,0 +1,5 @@
+2026121601
+theo-doi-so-do.ahk
+doc-man-hinh.ahk
+OCR.ahk
+cap-nhat-so-do.ahk

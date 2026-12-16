@@ -1,0 +1,1048 @@
+ma	nhom	menu	en	phim	vi	ghi_chu	sao	khong_dau
+F1|Points|Slider	F1	Points	Slider		Điểm trượt trên đường			diem truot tren duong slider points
+F1|Points|Developed	F1	Points	Developed	v	Điểm theo độ dài trải			diem theo do dai trai developed points
+F1|Points|Developed Series	F1	Points	Developed Series		Chuỗi điểm theo độ dài trải			chuoi diem theo do dai trai developed series points
+F1|Points|Linked	F1	Points	Linked	~w	Điểm liên kết			diem lien ket linked points
+F1|Points|Intersection	F1	Points	Intersection	I	Điểm giao nhau			diem giao nhau intersection points
+F1|Points|Add Point	F1	Points	Add Point	~4	Thêm điểm			them diem add point points
+F1|Points|Relative point	F1	Points	Relative point	~r	Điểm tương đối			diem tuong doi relative point points
+F1|Points|Ali 2Pts	F1	Points	Ali 2Pts	A	Thẳng hàng 2 điểm			thang hang 2 diem ali 2pts points
+F1|Points|Ali 3Pts	F1	Points	Ali 3Pts	~a	Thẳng hàng 3 điểm			thang hang 3 diem ali 3pts points
+F1|Points|Division	F1	Points	Division		Chia đều đoạn			chia deu doan division points
+F1|Lines|Straight	F1	Lines	Straight	0	Đường thẳng			duong thang straight lines
+F1|Lines|Parallel	F1	Lines	Parallel	X	Đường song song			duong song song parallel lines
+F1|Lines|Slanted	F1	Lines	Slanted	^~F8	Đường xiên			duong xien slanted lines
+F1|Lines|Bezier	F1	Lines	Bezier	b	Đường cong Bezier			duong cong bezier bezier lines
+F1|Lines|Semicircular	F1	Lines	Semicircular	S	Nửa đường tròn			nua duong tron semicircular lines
+F1|Lines|Trace	F1	Lines	Trace		Vẽ theo nét			ve theo net trace lines
+F1|Lines|Sym. Axis	F1	Lines	Sym. Axis	x	Trục đối xứng			truc doi xung sym. axis lines
+F1|Lines|Symmetrize	F1	Lines	Symmetrize	Y	Lấy đối xứng			lay doi xung symmetrize lines
+F1|Lines|Rot. Axis	F1	Lines	Rot. Axis	^~F9	Trục xoay			truc xoay rot. axis lines
+F1|Lines|Rotate	F1	Lines	Rotate	^~F10	Xoay			xoay rotate lines
+F1|Lines|Duplicate	F1	Lines	Duplicate	~d	Nhân bản			nhan ban duplicate lines
+F1|Lines|Sequence Division	F1	Lines	Sequence Division	_	Chia đoạn liên tiếp			chia doan lien tiep sequence division lines
+F1|Lines|Digit	F1	Lines	Digit	^R	Số hoá (bàn số hoá)			so hoa (ban so hoa) digit lines
+F1|Lines|Recover Digit.	F1	Lines	Recover Digit.	^D	Lấy lại dữ liệu số hoá			lay lai du lieu so hoa recover digit. lines
+F2|Notches|Notch	F2	Notches	Notch	c	Bấm (dấu bấm)			bam (dau bam) notch notches
+F2|Notches|Orientation	F2	Notches	Orientation	~u	Hướng dấu bấm			huong dau bam orientation notches
+F2|Notches|Force Notch Projection	F2	Notches	Force Notch Projection		Ép chiếu dấu bấm			ep chieu dau bam force notch projection notches
+F2|Notches|Bisecting Line	F2	Notches	Bisecting Line	~y	Đường phân giác			duong phan giac bisecting line notches
+F2|Notches|Perpendicular	F2	Notches	Perpendicular	~h	Đường vuông góc			duong vuong goc perpendicular notches
+F2|Notches|Inside/Outside Notch	F2	Notches	Inside/Outside Notch		Bấm trong / ngoài			bam trong / ngoai inside/outside notch notches
+F2|Notches|Marking	F2	Notches	Marking	M	Đánh dấu (khoan, vị trí)			danh dau (khoan, vi tri) marking notches
+F2|Notches|Grain/Cross Marking	F2	Notches	Grain/Cross Marking		Dấu canh sợi / ngang sợi			dau canh soi / ngang soi grain/cross marking notches
+F2|Orientation|X Sym	F2	Orientation	X Sym		Lật đối xứng theo trục X			lat doi xung theo truc x x sym orientation
+F2|Orientation|Y Sym	F2	Orientation	Y Sym		Lật đối xứng theo trục Y			lat doi xung theo truc y y sym orientation
+F2|Orientation|30°/-30°	F2	Orientation	30°/-30°		Xoay 30° / -30°			xoay 30° / -30° 30°/-30° orientation
+F2|Orientation|45°/-45°	F2	Orientation	45°/-45°		Xoay 45° / -45°			xoay 45° / -45° 45°/-45° orientation
+F2|Orientation|90°/-90°	F2	Orientation	90°/-90°		Xoay 90° / -90°			xoay 90° / -90° 90°/-90° orientation
+F2|Orientation|180°/0°	F2	Orientation	180°/0°		Xoay 180° / 0°			xoay 180° / 0° 180°/0° orientation
+F2|Orientation|Rotation 2pts	F2	Orientation	Rotation 2pts		Xoay theo 2 điểm			xoay theo 2 diem rotation 2pts orientation
+F2|Tools|Rectangle	F2	Tools	Rectangle	T	Hình chữ nhật			hinh chu nhat rectangle tools
+F2|Tools|Circle	F2	Tools	Circle		Hình tròn			hinh tron circle tools
+F2|Tools|Oval	F2	Tools	Oval		Hình bầu dục			hinh bau duc oval tools
+F2|Tools|Slotted Hole	F2	Tools	Slotted Hole		Lỗ khuyết dài			lo khuyet dai slotted hole tools
+F2|Tools|Arc Arrow	F2	Tools	Arc Arrow		Cung theo độ võng			cung theo do vong arc arrow tools
+F2|Tools|Arc Radius	F2	Tools	Arc Radius		Cung theo bán kính			cung theo ban kinh arc radius tools
+F2|Tools|Tangent Arc	F2	Tools	Tangent Arc	^B	Cung tiếp tuyến			cung tiep tuyen tangent arc tools
+F2|Tools|2 Circles Tangent	F2	Tools	2 Circles Tangent	{	Tiếp tuyến 2 đường tròn			tiep tuyen 2 duong tron 2 circles tangent tools
+F3|Deletion · Line Modification|Deletion	F3	Deletion · Line Modification	Deletion	Del.	Xoá			xoa deletion deletion · line modification
+F3|Deletion · Line Modification|Move	F3	Deletion · Line Modification	Move	D	Di chuyển			di chuyen move deletion · line modification
+F3|Deletion · Line Modification|Stretch	F3	Deletion · Line Modification	Stretch	~p	Kéo giãn			keo gian stretch deletion · line modification
+F3|Deletion · Line Modification|Lengthen	F3	Deletion · Line Modification	Lengthen	$	Kéo dài / rút ngắn			keo dai / rut ngan lengthen deletion · line modification
+F3|Deletion · Line Modification|Adjust 2 Lines	F3	Deletion · Line Modification	Adjust 2 Lines		Chỉnh khớp 2 đường			chinh khop 2 duong adjust 2 lines deletion · line modification
+F3|Deletion · Line Modification|Len.Str.Line	F3	Deletion · Line Modification	Len.Str.Line	-	Kéo dài đường thẳng			keo dai duong thang len.str.line deletion · line modification
+F3|Deletion · Line Modification|Simplify	F3	Deletion · Line Modification	Simplify	~s	Làm mượt đường			lam muot duong simplify deletion · line modification
+F3|Deletion · Line Modification|Shrinkage	F3	Deletion · Line Modification	Shrinkage		Độ co vải			do co vai shrinkage deletion · line modification
+F3|Deletion · Line Modification|Intersect Dep. Parall.	F3	Deletion · Line Modification	Intersect Dep. Parall.		Giao đường song song phụ thuộc			giao duong song song phu thuoc intersect dep. parall. deletion · line modification
+F3|Point Modification|Reshape	F3	Point Modification	Reshape	r	Sửa dáng đường cong			sua dang duong cong reshape point modification
+F3|Point Modification|Section	F3	Point Modification	Section		Cắt đoạn			cat doan section point modification
+F3|Point Modification|Merge	F3	Point Modification	Merge	+	Gộp đoạn			gop doan merge point modification
+F3|Point Modification|Attach	F3	Point Modification	Attach	(	Gắn điểm vào đường			gan diem vao duong attach point modification
+F3|Point Modification|Detach	F3	Point Modification	Detach	)	Tách điểm khỏi đường			tach diem khoi duong detach point modification
+F3|Point Modification|Insert Point	F3	Point Modification	Insert Point	~7	Chèn điểm			chen diem insert point point modification
+F3|Point Modification|Link	F3	Point Modification	Link	=	Liên kết điểm			lien ket diem link point modification
+F3|Point Modification|Link seam val.	F3	Point Modification	Link seam val.		Liên kết giá trị đường may			lien ket gia tri duong may link seam val. point modification
+F3|Point Modification|Link to a Constant Measure	F3	Point Modification	Link to a Constant Measure	~n	Liên kết với số đo cố định			lien ket voi so do co dinh link to a constant measure point modification
+F3|Point Modification|Link seam val. to const. meas.	F3	Point Modification	Link seam val. to const. meas.		Liên kết đường may với số đo cố định			lien ket duong may voi so do co dinh link seam val. to const. meas. point modification
+F3|Point Modification|Constraint by Measure	F3	Point Modification	Constraint by Measure	n	Ràng buộc theo số đo			rang buoc theo so do constraint by measure point modification
+F3|Point Modification|Delete Constraint	F3	Point Modification	Delete Constraint		Xoá ràng buộc			xoa rang buoc delete constraint point modification
+F3|Pins|Pin	F3	Pins	Pin	~e	Ghim điểm			ghim diem pin pins
+F3|Pins|Pin Graded Pts	F3	Pins	Pin Graded Pts	h	Ghim điểm có nhảy cỡ			ghim diem co nhay co pin graded pts pins
+F3|Pins|Pin Characts. Pts	F3	Pins	Pin Characts. Pts	~h	Ghim điểm đặc trưng			ghim diem dac trung pin characts. pts pins
+F3|Pins|Pin Ends	F3	Pins	Pin Ends	F	Ghim 2 đầu			ghim 2 dau pin ends pins
+F3|Pins|Remove Pin	F3	Pins	Remove Pin	e	Bỏ ghim			bo ghim remove pin pins
+F4|Industrialisation|Line Seam	F4	Industrialisation	Line Seam	U	Đường may theo đoạn			duong may theo doan line seam industrialisation
+F4|Industrialisation|Del. Line Seam Val.	F4	Industrialisation	Del. Line Seam Val.		Xoá đường may theo đoạn			xoa duong may theo doan del. line seam val. industrialisation
+F4|Industrialisation|Piece Seam	F4	Industrialisation	Piece Seam	O	Đường may cả chi tiết			duong may ca chi tiet piece seam industrialisation
+F4|Industrialisation|Del. Piece Seam Val.	F4	Industrialisation	Del. Piece Seam Val.		Xoá đường may cả chi tiết			xoa duong may ca chi tiet del. piece seam val. industrialisation
+F4|Industrialisation|Fusing Value	F4	Industrialisation	Fusing Value		Giá trị keo / dựng			gia tri keo / dung fusing value industrialisation
+F4|Industrialisation|Del. Fusing Val.	F4	Industrialisation	Del. Fusing Val.		Xoá giá trị keo / dựng			xoa gia tri keo / dung del. fusing val. industrialisation
+F4|Industrialisation|Axis	F4	Industrialisation	Axis		Trục chi tiết			truc chi tiet axis industrialisation
+F4|Industrialisation|Add Corner	F4	Industrialisation	Add Corner		Thêm góc may			them goc may add corner industrialisation
+F4|Industrialisation|Delete Corner	F4	Industrialisation	Delete Corner		Xoá góc may			xoa goc may delete corner industrialisation
+F4|Industrialisation|Change Corner	F4	Industrialisation	Change Corner		Đổi kiểu góc may			doi kieu goc may change corner industrialisation
+F4|Industrialisation|Report Corners	F4	Industrialisation	Report Corners		Copy góc sang chỗ khác			copy goc sang cho khac report corners industrialisation
+F4|Industrialisation|Perpend. Height Constraint	F4	Industrialisation	Perpend. Height Constraint		Ràng buộc chiều cao vuông góc			rang buoc chieu cao vuong goc perpend. height constraint industrialisation
+F4|Industrialisation|Exchange Data	F4	Industrialisation	Exchange Data		Đổi dữ liệu			doi du lieu exchange data industrialisation
+F4|Industrialisation|Swap Piece's Name	F4	Industrialisation	Swap Piece's Name		Đổi tên chi tiết			doi ten chi tiet swap piece's name industrialisation
+F4|Industrialisation|Pattern Hook Hole	F4	Industrialisation	Pattern Hook Hole		Lỗ treo rập			lo treo rap pattern hook hole industrialisation
+F4|Piece|Seam	F4	Piece	Seam	o	Đường may			duong may seam piece
+F4|Piece|Cut	F4	Piece	Cut	y	Đường cắt			duong cat cut piece
+F4|Piece|Imp. Pce	F4	Piece	Imp. Pce	3	Nhập chi tiết			nhap chi tiet imp. pce piece
+F4|Piece|Exp. Pce	F4	Piece	Exp. Pce	4	Xuất chi tiết			xuat chi tiet exp. pce piece
+F4|Piece|Imp. Txt	F4	Piece	Imp. Txt	^~3	Nhập chữ / ghi chú			nhap chu / ghi chu imp. txt piece
+F4|Piece|Exp. Txt	F4	Piece	Exp. Txt	^~4	Xuất chữ / ghi chú			xuat chu / ghi chu exp. txt piece
+F4|Piece|Channel	F4	Piece	Channel		Đánh dấu kênh			danh dau kenh channel piece
+F4|Piece|Not Channel	F4	Piece	Not Channel		Bỏ kênh			bo kenh not channel piece
+F4|Piece|Internal Cut.	F4	Piece	Internal Cut.		Đường cắt bên trong			duong cat ben trong internal cut. piece
+F4|Piece|Man. Seam Extr.	F4	Piece	Man. Seam Extr.		Tách đường may thủ công			tach duong may thu cong man. seam extr. piece
+F4|Piece|Man. Cut Extr.	F4	Piece	Man. Cut Extr.		Tách đường cắt thủ công			tach duong cat thu cong man. cut extr. piece
+F4|Piece|Seam Creation	F4	Piece	Seam Creation		Tạo đường may			tao duong may seam creation piece
+F4|Piece|Cut Creation	F4	Piece	Cut Creation		Tạo đường cắt			tao duong cat cut creation piece
+F5|Derived Pieces|Cut Straight	F5	Derived Pieces	Cut Straight	@	Tách chi tiết theo đường thẳng			tach chi tiet theo duong thang cut straight derived pieces
+F5|Derived Pieces|Cut 2Pts	F5	Derived Pieces	Cut 2Pts	:	Tách chi tiết theo 2 điểm			tach chi tiet theo 2 diem cut 2pts derived pieces
+F5|Derived Pieces|Cut Plot	F5	Derived Pieces	Cut Plot	t	Tách chi tiết theo nét vẽ			tach chi tiet theo net ve cut plot derived pieces
+F5|Derived Pieces|Join	F5	Derived Pieces	Join		Ghép chi tiết			ghep chi tiet join derived pieces
+F5|Derived Pieces|Sym 2Pts	F5	Derived Pieces	Sym 2Pts		Đối xứng theo 2 điểm			doi xung theo 2 diem sym 2pts derived pieces
+F5|Folds|Effective Pleat	F5	Folds	Effective Pleat		Ly thực			ly thuc effective pleat folds
+F5|Folds|Create Pleat	F5	Folds	Create Pleat		Tạo ly			tao ly create pleat folds
+F5|Folds|Rotating Dart	F5	Folds	Rotating Dart		Xoay chiết			xoay chiet rotating dart folds
+F5|Folds|Dart Cap	F5	Folds	Dart Cap		Đầu chiết			dau chiet dart cap folds
+F5|Folds|Dep. Dart Cap	F5	Folds	Dep. Dart Cap		Đầu chiết phụ thuộc			dau chiet phu thuoc dep. dart cap folds
+F5|Folds|Change Fold Notches	F5	Folds	Change Fold Notches		Đổi dấu bấm gấp			doi dau bam gap change fold notches folds
+F5|Folds|Refine Smoothing	F5	Folds	Refine Smoothing		Làm mượt kỹ			lam muot ky refine smoothing folds
+F5|CAM|Add Knife Action	F5	CAM	Add Knife Action		Thêm lệnh dao cắt			them lenh dao cat add knife action cam
+F5|CAM|Remove Knife Action	F5	CAM	Remove Knife Action		Bỏ lệnh dao cắt			bo lenh dao cat remove knife action cam
+F5|CAM|First Knife Action	F5	CAM	First Knife Action		Lệnh dao đầu tiên			lenh dao dau tien first knife action cam
+F5|CAM|Change Knife Direction	F5	CAM	Change Knife Direction		Đổi hướng dao			doi huong dao change knife direction cam
+F5|CAM|Inhibit Line Cut	F5	CAM	Inhibit Line Cut		Không cắt đoạn này			khong cat doan nay inhibit line cut cam
+F5|CAM|Erase Inhibit Cut	F5	CAM	Erase Inhibit Cut		Bỏ lệnh không cắt			bo lenh khong cat erase inhibit cut cam
+F5|CAM|Quality Area	F5	CAM	Quality Area	q	Vùng chất lượng			vung chat luong quality area cam
+F6|Grading Control|Control	F6	Grading Control	Control	^G	Kiểm tra nhảy cỡ			kiem tra nhay co control grading control
+F6|Grading Control|Nest	F6	Grading Control	Nest	F9	Xem chồng cỡ			xem chong co nest grading control
+F6|Grading Control|Complex nest	F6	Grading Control	Complex nest		Chồng cỡ nâng cao			chong co nang cao complex nest grading control
+F6|Grading Control|Packing	F6	Grading Control	Packing	,	Xếp cỡ theo điểm			xep co theo diem packing grading control
+F6|Grading Control|Eff. Packing	F6	Grading Control	Eff. Packing		Xếp cỡ thực			xep co thuc eff. packing grading control
+F6|Grading Control|Orient. 2pts	F6	Grading Control	Orient. 2pts		Định hướng theo 2 điểm			dinh huong theo 2 diem orient. 2pts grading control
+F6|Grading Modification · Rules|Free Grading	F6	Grading Modification · Rules	Free Grading		Nhảy cỡ tự do			nhay co tu do free grading grading modification · rules
+F6|Grading Modification · Rules|Linearize	F6	Grading Modification · Rules	Linearize		Nhảy cỡ đều			nhay co deu linearize grading modification · rules
+F6|Grading Modification · Rules|ReportX	F6	Grading Modification · Rules	ReportX		Copy nhảy cỡ theo X			copy nhay co theo x reportx grading modification · rules
+F6|Grading Modification · Rules|ReportY	F6	Grading Modification · Rules	ReportY		Copy nhảy cỡ theo Y			copy nhay co theo y reporty grading modification · rules
+F6|Grading Modification · Rules|Equate	F6	Grading Modification · Rules	Equate	R	Cân bằng nhảy cỡ			can bang nhay co equate grading modification · rules
+F6|Grading Modification · Rules|Cancel. Grading	F6	Grading Modification · Rules	Cancel. Grading		Huỷ nhảy cỡ			huy nhay co cancel. grading grading modification · rules
+F6|Grading Modification · Rules|GraPro	F6	Grading Modification · Rules	GraPro		Nhảy cỡ tỉ lệ			nhay co ti le grapro grading modification · rules
+F6|Grading Modification · Rules|Pro 2Pts	F6	Grading Modification · Rules	Pro 2Pts		Nhảy cỡ tỉ lệ theo 2 điểm			nhay co ti le theo 2 diem pro 2pts grading modification · rules
+F6|Grading Modification · Rules|GraRot	F6	Grading Modification · Rules	GraRot		Xoay hướng nhảy cỡ			xoay huong nhay co grarot grading modification · rules
+F6|Grading Modification · Rules|Oriented Grading	F6	Grading Modification · Rules	Oriented Grading		Nhảy cỡ theo hướng			nhay co theo huong oriented grading grading modification · rules
+F6|Grading Modification · Rules|XSym	F6	Grading Modification · Rules	XSym		Đối xứng nhảy cỡ theo X			doi xung nhay co theo x xsym grading modification · rules
+F6|Grading Modification · Rules|YSym	F6	Grading Modification · Rules	YSym		Đối xứng nhảy cỡ theo Y			doi xung nhay co theo y ysym grading modification · rules
+F6|Grading Modification · Rules|Rot45°	F6	Grading Modification · Rules	Rot45°		Xoay nhảy cỡ 45°			xoay nhay co 45° rot45° grading modification · rules
+F6|Grading Modification · Rules|Rot90°	F6	Grading Modification · Rules	Rot90°		Xoay nhảy cỡ 90°			xoay nhay co 90° rot90° grading modification · rules
+F6|Grading Modification · Rules|Sequence Report	F6	Grading Modification · Rules	Sequence Report		Copy nhảy cỡ liên tiếp			copy nhay co lien tiep sequence report grading modification · rules
+F6|Grading Modification · Rules|Pantograph	F6	Grading Modification · Rules	Pantograph		Phóng / thu			phong / thu pantograph grading modification · rules
+F6|Grading Modification · Rules|Load Rule	F6	Grading Modification · Rules	Load Rule		Mở quy tắc nhảy			mo quy tac nhay load rule grading modification · rules
+F6|Grading Modification · Rules|Save Rule	F6	Grading Modification · Rules	Save Rule		Lưu quy tắc nhảy			luu quy tac nhay save rule grading modification · rules
+F7|Evolution System|Add C.S.	F7	Evolution System	Add C.S.		Thêm cỡ			them co add c.s. evolution system
+F7|Evolution System|Del C.S.	F7	Evolution System	Del C.S.		Xoá cỡ			xoa co del c.s. evolution system
+F7|Evolution System|Add. Size to Prod.	F7	Evolution System	Add. Size to Prod.		Thêm cỡ sản xuất			them co san xuat add. size to prod. evolution system
+F7|Evolution System|Del. Size to Prod.	F7	Evolution System	Del. Size to Prod.		Xoá cỡ sản xuất			xoa co san xuat del. size to prod. evolution system
+F7|Evolution System|Add[..] Size to Prod.	F7	Evolution System	Add[..] Size to Prod.		Thêm dải cỡ sản xuất			them dai co san xuat add[..] size to prod. evolution system
+F7|Evolution System|Break	F7	Evolution System	Break		Ngắt bước nhảy			ngat buoc nhay break evolution system
+F7|Evolution System|Imp. EVT	F7	Evolution System	Imp. EVT		Nhập bảng cỡ EVT			nhap bang co evt imp. evt evolution system
+F7|Evolution System|Rep. EVT	F7	Evolution System	Rep. EVT		Thay bảng cỡ EVT			thay bang co evt rep. evt evolution system
+F7|Evolution System|Save EVT Num	F7	Evolution System	Save EVT Num		Lưu EVT dạng số			luu evt dang so save evt num evolution system
+F7|Evolution System|Save EVT Alpha	F7	Evolution System	Save EVT Alpha		Lưu EVT dạng chữ			luu evt dang chu save evt alpha evolution system
+F7|Evolution System|Delete EVT	F7	Evolution System	Delete EVT		Xoá EVT			xoa evt delete evt evolution system
+F7|Evolution System|numeric EVT	F7	Evolution System	numeric EVT		EVT dạng số			evt dang so numeric evt evolution system
+F7|Evolution System|alpha EVT	F7	Evolution System	alpha EVT		EVT dạng chữ			evt dang chu alpha evt evolution system
+F7|Evolution System|Pattern sizes link	F7	Evolution System	Pattern sizes link		Liên kết cỡ giữa các rập			lien ket co giua cac rap pattern sizes link evolution system
+F7|Nest Modification|Size Grouping	F7	Nest Modification	Size Grouping		Nhóm cỡ			nhom co size grouping nest modification
+F7|Nest Modification|Basic Size Slide	F7	Nest Modification	Basic Size Slide		Đổi cỡ gốc (trượt)			doi co goc (truot) basic size slide nest modification
+F7|Nest Modification|Basic size Modification	F7	Nest Modification	Basic size Modification		Sửa cỡ gốc			sua co goc basic size modification nest modification
+F7|Nest Modification|Nest Merge	F7	Nest Modification	Nest Merge		Gộp chồng cỡ			gop chong co nest merge nest modification
+F7|Nest Modification|Rename Sizes	F7	Nest Modification	Rename Sizes		Đổi tên cỡ			doi ten co rename sizes nest modification
+F8|Measurements · Dynamic|Spreadsheet	F8	Measurements · Dynamic	Spreadsheet	~t	Bảng số đo			bang so do spreadsheet measurements · dynamic
+F8|Measurements · Dynamic|Length	F8	Measurements · Dynamic	Length	l	Đo dài			do dai length measurements · dynamic
+F8|Measurements · Dynamic|Angle	F8	Measurements · Dynamic	Angle		Đo góc			do goc angle measurements · dynamic
+F8|Measurements · Dynamic|Area	F8	Measurements · Dynamic	Area		Diện tích			dien tich area measurements · dynamic
+F8|Measurements · Dynamic|Perimeter	F8	Measurements · Dynamic	Perimeter		Chu vi			chu vi perimeter measurements · dynamic
+F8|Measurements · Dynamic|Seam Length	F8	Measurements · Dynamic	Seam Length	^L	Đo đường may			do duong may seam length measurements · dynamic
+F8|Measurements · Dynamic|Length Measurement	F8	Measurements · Dynamic	Length Measurement	L	Đo động (theo cỡ)			do dong (theo co) length measurement measurements · dynamic
+F8|Measurements · Dynamic|Create measurement	F8	Measurements · Dynamic	Create measurement		Tạo số đo			tao so do create measurement measurements · dynamic
+F8|Measurements · Dynamic|Angle Measurement	F8	Measurements · Dynamic	Angle Measurement		Đo góc động			do goc dong angle measurement measurements · dynamic
+F8|Measurements · Dynamic|Create Measurement Chart	F8	Measurements · Dynamic	Create Measurement Chart		Tạo bảng đo MChart			tao bang do mchart create measurement chart measurements · dynamic
+F8|Measurements · Dynamic|Charts Manager	F8	Measurements · Dynamic	Charts Manager	#	Quản lý bảng đo			quan ly bang do charts manager measurements · dynamic
+F8|Measurements · Dynamic|Add Measurement	F8	Measurements · Dynamic	Add Measurement		Thêm số đo			them so do add measurement measurements · dynamic
+F8|Measurements · Dynamic|Nest Transfer	F8	Measurements · Dynamic	Nest Transfer		Chuyển chồng cỡ			chuyen chong co nest transfer measurements · dynamic
+F8|Assembly · Variants|Stack	F8	Assembly · Variants	Stack		Xếp chồng chi tiết			xep chong chi tiet stack assembly · variants
+F8|Assembly · Variants|Marry	F8	Assembly · Variants	Marry	m	Ráp 2 đường			rap 2 duong marry assembly · variants
+F8|Assembly · Variants|Assemble	F8	Assembly · Variants	Assemble	~m	Ráp chi tiết			rap chi tiet assemble assembly · variants
+F8|Assembly · Variants|Select Marriages	F8	Assembly · Variants	Select Marriages		Chọn đường ráp			chon duong rap select marriages assembly · variants
+F8|Assembly · Variants|Marriages Grouping	F8	Assembly · Variants	Marriages Grouping		Nhóm đường ráp			nhom duong rap marriages grouping assembly · variants
+F8|Assembly · Variants|Marriages Ungrouping	F8	Assembly · Variants	Marriages Ungrouping		Bỏ nhóm đường ráp			bo nhom duong rap marriages ungrouping assembly · variants
+F8|Assembly · Variants|Move Marriages	F8	Assembly · Variants	Move Marriages	]	Di chuyển đường ráp			di chuyen duong rap move marriages assembly · variants
+F8|Assembly · Variants|Rotate Marriages	F8	Assembly · Variants	Rotate Marriages	[	Xoay đường ráp			xoay duong rap rotate marriages assembly · variants
+F8|Assembly · Variants|Walking Pcs.	F8	Assembly · Variants	Walking Pcs.		Đi đường ráp			di duong rap walking pcs. assembly · variants
+F8|Assembly · Variants|Divorce	F8	Assembly · Variants	Divorce	d	Bỏ ráp			bo rap divorce assembly · variants
+F8|Assembly · Variants|Add Mark.	F8	Assembly · Variants	Add Mark.		Thêm dấu			them dau add mark. assembly · variants
+F8|Assembly · Variants|Variant	F8	Assembly · Variants	Variant	*	Biến thể mã			bien the ma variant assembly · variants
+F8|Assembly · Variants|Create Pce Article	F8	Assembly · Variants	Create Pce Article	K	Tạo mã chi tiết			tao ma chi tiet create pce article assembly · variants
+F8|Assembly · Variants|Choose Piece	F8	Assembly · Variants	Choose Piece		Chọn chi tiết			chon chi tiet choose piece assembly · variants
+F8|Assembly · Variants|Quick Estimate	F8	Assembly · Variants	Quick Estimate		Ước tính định mức nhanh			uoc tinh dinh muc nhanh quick estimate assembly · variants
+Khác|Thanh dưới|Notch Tools	Khác	Thanh dưới	Notch Tools	u	Công cụ dấu bấm			cong cu dau bam notch tools thanh duoi
+Khác|Thanh dưới|Curve Points	Khác	Thanh dưới	Curve Points	P	Điểm đường cong			diem duong cong curve points thanh duoi
+Khác|Thanh dưới|Imprint	Khác	Thanh dưới	Imprint	~c	In dấu			in dau imprint thanh duoi
+Khác|Thanh dưới|Cut Piece	Khác	Thanh dưới	Cut Piece	~F9	Cắt chi tiết			cat chi tiet cut piece thanh duoi
+Khác|Thanh dưới|FPattern	Khác	Thanh dưới	FPattern	^P	Rập FPattern			rap fpattern fpattern thanh duoi
+Khác|Macro|Remote Control	Khác	Macro	Remote Control		Điều khiển macro			dieu khien macro remote control macro
+Khác|Macro|Edit...	Khác	Macro	Edit...		Sửa macro			sua macro edit... macro
+Khác|Macro|Run Step by Step	Khác	Macro	Run Step by Step		Chạy macro từng bước			chay macro tung buoc run step by step macro
+Khác|Config.|Show/Hide Detached Menus	Khác	Config.	Show/Hide Detached Menus	~space	Hiện / ẩn menu nổi			hien / an menu noi show/hide detached menus config.
+Khác|Config.|Icon/Text	Khác	Config.	Icon/Text	^S	Đổi biểu tượng / chữ			doi bieu tuong / chu icon/text config.
+Khác|Config.|Hide Help Bar	Khác	Config.	Hide Help Bar		Ẩn thanh trợ giúp			an thanh tro giup hide help bar config.
+Khác|Config.|Hide Status Bar	Khác	Config.	Hide Status Bar		Ẩn thanh trạng thái			an thanh trang thai hide status bar config.
+Khác|Config.|Preferences...	Khác	Config.	Preferences...		Tuỳ chọn			tuy chon preferences... config.
+Khác|Config.|Configure	Khác	Config.	Configure	~F4	Cấu hình menu / phím			cau hinh menu / phim configure config.
+Khác|Config.|Move Control	Khác	Config.	Move Control	~F5	Di chuyển bảng điều khiển			di chuyen bang dieu khien move control config.
+Khác|Config.|Select Digit.	Khác	Config.	Select Digit.		Chọn bàn số hoá			chon ban so hoa select digit. config.
+Khác|Config.|Grab Digit.	Khác	Config.	Grab Digit.		Lấy bàn số hoá			lay ban so hoa grab digit. config.
+Khác|Config.|Grab Button Box	Khác	Config.	Grab Button Box		Lấy hộp nút			lay hop nut grab button box config.
+Khác|Config.|Activate Mitered V6 Corner	Khác	Config.	Activate Mitered V6 Corner		Bật góc vát kiểu V6			bat goc vat kieu v6 activate mitered v6 corner config.
+Khác|Config.|Share motif categories	Khác	Config.	Share motif categories		Dùng chung nhóm hoạ tiết			dung chung nhom hoa tiet share motif categories config.
+Khác|Config.|Pack. Name	Khác	Config.	Pack. Name		Tên gói			ten goi pack. name config.
+F2|Orientation|-30°	F2	Orientation	-30°		Xoay -30°			xoay -30° -30° orientation
+F2|Orientation|-45°	F2	Orientation	-45°		Xoay -45°			xoay -45° -45° orientation
+F2|Orientation|-90°	F2	Orientation	-90°		Xoay -90°			xoay -90° -90° orientation
+F2|Orientation|0°	F2	Orientation	0°		Về 0°			ve 0° 0° orientation
+F4|Piece|Exchange	F4	Piece	Exchange		Hoán đổi			hoan doi exchange piece
+F4|Piece|Piece Shrink Adjust	F4	Piece	Piece Shrink Adjust		Chỉnh co rút chi tiết			chinh co rut chi tiet piece shrink adjust piece
+F8|Variants|Quick Estimate History	F8	Variants	Quick Estimate History		Lịch sử ước tính nhanh			lich su uoc tinh nhanh quick estimate history variants
+~F1|Modaris 3D|Set as 3D	~F1	Modaris 3D	Set as 3D	B	Đặt là 3D			dat la 3d set as 3d modaris 3d
+~F1|Modaris 3D|Unset 3D Attribute	~F1	Modaris 3D	Unset 3D Attribute	^q	Bỏ thuộc tính 3D			bo thuoc tinh 3d unset 3d attribute modaris 3d
+~F1|Modaris 3D|Desk of Stitches	~F1	Modaris 3D	Desk of Stitches	/	Bàn may (3D)			ban may (3d) desk of stitches modaris 3d
+~F1|Modaris 3D|Create Piece to Stitch	~F1	Modaris 3D	Create Piece to Stitch		Tạo chi tiết để may (3D)			tao chi tiet de may (3d) create piece to stitch modaris 3d
+~F1|Modaris 3D|Imprints Display	~F1	Modaris 3D	Imprints Display	~F3	Hiện dấu in (3D)			hien dau in (3d) imprints display modaris 3d
+~F1|Modaris 3D|Delete Imprints	~F1	Modaris 3D	Delete Imprints		Xóa dấu in (3D)			xoa dau in (3d) delete imprints modaris 3d
+~F1|Modaris 3D|Check 3D Fitting	~F1	Modaris 3D	Check 3D Fitting	~F7	Kiểm tra mặc thử 3D			kiem tra mac thu 3d check 3d fitting modaris 3d
+~F1|Logos|Apply Logo	~F1	Logos	Apply Logo		Gắn logo			gan logo apply logo logos
+~F1|Logos|Modify Reference Point	~F1	Logos	Modify Reference Point		Sửa điểm tham chiếu			sua diem tham chieu modify reference point logos
+~F1|Nomenclature|Paste Name	~F1	Nomenclature	Paste Name		Dán tên			dan ten paste name nomenclature
+~F1|Nomenclature|Leading Point	~F1	Nomenclature	Leading Point		Điểm chính			diem chinh leading point nomenclature
+~F1|Nomenclature|Unnamed Point	~F1	Nomenclature	Unnamed Point		Điểm chưa đặt tên			diem chua dat ten unnamed point nomenclature
+~F1|Nomenclature|field Duplicate	~F1	Nomenclature	field Duplicate		Nhân bản trường			nhan ban truong field duplicate nomenclature
+~F1|Nomenclature|Copy Name	~F1	Nomenclature	Copy Name		Sao chép tên			sao chep ten copy name nomenclature
+~F1|Alterations|Create Alteration	~F1	Alterations	Create Alteration		Tạo sửa đổi			tao sua doi create alteration alterations
+~F1|Alterations|Save Alteration	~F1	Alterations	Save Alteration		Lưu sửa đổi			luu sua doi save alteration alterations
+~F1|Alterations|Apply Alteration	~F1	Alterations	Apply Alteration		Áp dụng sửa đổi			ap dung sua doi apply alteration alterations
+Khác|Thanh dưới|No Mark	Khác	Thanh dưới	No Mark		Không dấu			khong dau no mark thanh duoi
+Khác|Thanh dưới|Default	Khác	Thanh dưới	Default		Mặc định			mac dinh default thanh duoi
+Khác|Thanh dưới|Grain Line Axis	Khác	Thanh dưới	Grain Line Axis	"	Trục canh sợi dọc (DF)			truc canh soi doc (df) grain line axis thanh duoi
+Khác|Thanh dưới|Grading	Khác	Thanh dưới	Grading		Nhảy size			nhay size grading thanh duoi
+Khác|Thanh dưới|User Arrangement	Khác	Thanh dưới	User Arrangement		Sắp xếp của người dùng			sap xep cua nguoi dung user arrangement thanh duoi
+Menu|File|New	Menu	File	New	^N	Mới			moi new file
+Menu|File|Open Model	Menu	File	Open Model	^O	Mở mẫu			mo mau open model file
+Menu|File|Insert Model	Menu	File	Insert Model	^I	Chèn mẫu			chen mau insert model file
+Menu|File|Save	Menu	File	Save	^E	Lưu			luu save file
+Menu|File|Save as...	Menu	File	Save as...	^T	Lưu thành...			luu thanh... save as... file
+Menu|File|Save Selection	Menu	File	Save Selection		Lưu phần chọn			luu phan chon save selection file
+Menu|File|Save Restricted Model	Menu	File	Save Restricted Model		Lưu mẫu giới hạn			luu mau gioi han save restricted model file
+Menu|File|Import...	Menu	File	Import...		Nhập...			nhap... import... file
+Menu|File|Export...	Menu	File	Export...		Xuất...			xuat... export... file
+Menu|File|Export AAMA Format	Menu	File	Export AAMA Format		Xuất định dạng AAMA			xuat dinh dang aama export aama format file
+Menu|File|Export ASTM Format	Menu	File	Export ASTM Format		Xuất định dạng ASTM			xuat dinh dang astm export astm format file
+Menu|File|Import PGS File	Menu	File	Import PGS File		Nhập file PGS			nhap file pgs import pgs file file
+Menu|File|Import PGS Database	Menu	File	Import PGS Database		Nhập cơ sở dữ liệu PGS			nhap co so du lieu pgs import pgs database file
+Menu|File|Model Validation	Menu	File	Model Validation	V	Kiểm định mẫu			kiem dinh mau model validation file
+Menu|File › Verifications|Verify Notches (All Sizes)	Menu	File › Verifications	Verify Notches (All Sizes)		Kiểm bấm (mọi size)			kiem bam (moi size) verify notches (all sizes) file › verifications
+Menu|File › Verifications|Verify Notches Overlap	Menu	File › Verifications	Verify Notches Overlap		Kiểm bấm chồng nhau			kiem bam chong nhau verify notches overlap file › verifications
+Menu|File › Verifications|Verify Piece Articles	Menu	File › Verifications	Verify Piece Articles		Kiểm article chi tiết			kiem article chi tiet verify piece articles file › verifications
+Menu|File › Verifications|Verify Multi-Base Variants	Menu	File › Verifications	Verify Multi-Base Variants		Kiểm biến thể nhiều size gốc			kiem bien the nhieu size goc verify multi-base variants file › verifications
+Menu|File › Verifications|Verify CAM information	Menu	File › Verifications	Verify CAM information		Kiểm tra thông tin CAM			kiem tra thong tin cam verify cam information file › verifications
+Menu|File › Verifications|Verify Nesting Code	Menu	File › Verifications	Verify Nesting Code		Kiểm mã chồng size			kiem ma chong size verify nesting code file › verifications
+Menu|File › Verifications|Verify Invalid Matching Links	Menu	File › Verifications	Verify Invalid Matching Links		Kiểm liên kết ghép lỗi			kiem lien ket ghep loi verify invalid matching links file › verifications
+Menu|File › Reference|Insert Reference Model	Menu	File › Reference	Insert Reference Model		Chèn mẫu tham chiếu			chen mau tham chieu insert reference model file › reference
+Menu|File › Reference|Split Piece	Menu	File › Reference	Split Piece		Tách chi tiết			tach chi tiet split piece file › reference
+Menu|File › Reference|Split Model	Menu	File › Reference	Split Model		Tách mẫu			tach mau split model file › reference
+Menu|File|Access Paths	Menu	File	Access Paths	^j	Đường dẫn thư mục			duong dan thu muc access paths file
+Menu|File › Printing|Print Variants	Menu	File › Printing	Print Variants		In biến thể			in bien the print variants file › printing
+Menu|File › Printing|Print Model	Menu	File › Printing	Print Model		In mẫu			in mau print model file › printing
+Menu|File › Printing|Characteristics	Menu	File › Printing	Characteristics		Đặc điểm			dac diem characteristics file › printing
+Menu|File › Printing|Small Characteristics	Menu	File › Printing	Small Characteristics		Đặc điểm nhỏ			dac diem nho small characteristics file › printing
+Menu|File|Selection Drawing	Menu	File	Selection Drawing		Vẽ phần chọn			ve phan chon selection drawing file
+Menu|File|Quit	Menu	File	Quit	^X	Thoát			thoat quit file
+Menu|Edit|Edit	Menu	Edit	Edit	E	Sửa thông tin			sua thong tin edit edit
+Menu|Edit|Text on Line	Menu	Edit	Text on Line	~F6	Chữ trên đường			chu tren duong text on line edit
+Menu|Edit|Text on Fold	Menu	Edit	Text on Fold		Chữ trên ly			chu tren ly text on fold edit
+Menu|Edit|Motif name	Menu	Edit	Motif name		Tên họa tiết			ten hoa tiet motif name edit
+Menu|Edit|Rename	Menu	Edit	Rename		Đổi tên			doi ten rename edit
+Menu|Edit|Paste Name	Menu	Edit	Paste Name		Dán tên			dan ten paste name edit
+Menu|Edit|field Duplicate	Menu	Edit	field Duplicate		Nhân bản trường			nhan ban truong field duplicate edit
+Menu|Edit|Ref.File Name	Menu	Edit	Ref.File Name		Tên file tham chiếu			ten file tham chieu ref.file name edit
+Menu|Edit|Undo	Menu	Edit	Undo	^Z	Hoàn tác			hoan tac undo edit
+Menu|Edit|Redo	Menu	Edit	Redo	^W	Làm lại			lam lai redo edit
+Menu|Sheet|New Sheet	Menu	Sheet	New Sheet	N	Tờ mới			to moi new sheet sheet
+Menu|Sheet|Copy	Menu	Sheet	Copy	^C	Sao chép			sao chep copy sheet
+Menu|Sheet|Delete	Menu	Sheet	Delete	z	Xóa			xoa delete sheet
+Menu|Sheet|Sheet Sel.	Menu	Sheet	Sheet Sel.	i	Chọn tờ			chon to sheet sel. sheet
+Menu|Sheet|Variant Selection	Menu	Sheet	Variant Selection		Chọn biến thể			chon bien the variant selection sheet
+Menu|Sheet|Flat Pattern Selection	Menu	Sheet	Flat Pattern Selection	~q	Chọn rập phẳng			chon rap phang flat pattern selection sheet
+Menu|Sheet|Arrange	Menu	Sheet	Arrange	End	Sắp xếp			sap xep arrange sheet
+Menu|Sheet|Arrange all	Menu	Sheet	Arrange all	j	Sắp xếp tất cả			sap xep tat ca arrange all sheet
+Menu|Sheet|Reorder	Menu	Sheet	Reorder		Sắp lại thứ tự			sap lai thu tu reorder sheet
+Menu|Sheet|Arrangement Record	Menu	Sheet	Arrangement Record	~f	Ghi nhớ cách sắp xếp			ghi nho cach sap xep arrangement record sheet
+Menu|Sheet|Recenter	Menu	Sheet	Recenter	Home	Canh giữa lại			canh giua lai recenter sheet
+Menu|Sheet|Next	Menu	Sheet	Next	PgDn	Tờ sau			to sau next sheet
+Menu|Sheet|Previous	Menu	Sheet	Previous	PgUp	Tờ trước			to truoc previous sheet
+Menu|Sheet|Transparent	Menu	Sheet	Transparent	~k	Trong suốt			trong suot transparent sheet
+Menu|Sheet|Adjust	Menu	Sheet	Adjust	a	Vừa khung			vua khung adjust sheet
+Menu|Sheet|Selective Visu.	Menu	Sheet	Selective Visu.	7	Hiện chọn lọc			hien chon loc selective visu. sheet
+Menu|Sheet|Visu. all	Menu	Sheet	Visu. all	8	Hiện tất cả			hien tat ca visu. all sheet
+Menu|Corner Tools › Corner Tool|Default	Menu	Corner Tools › Corner Tool	Default		Mặc định			mac dinh default corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Crossing	Menu	Corner Tools › Corner Tool	Crossing		Góc giao nhau			goc giao nhau crossing corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Step	Menu	Corner Tools › Corner Tool	Step		Góc bậc (step)			goc bac (step) step corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Previous Symmetry	Menu	Corner Tools › Corner Tool	Previous Symmetry		Đối xứng trước			doi xung truoc previous symmetry corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Next Symmetry	Menu	Corner Tools › Corner Tool	Next Symmetry		Đối xứng kế tiếp			doi xung ke tiep next symmetry corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Previous Turn up	Menu	Corner Tools › Corner Tool	Previous Turn up		Gập lên trước			gap len truoc previous turn up corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Next Turn up	Menu	Corner Tools › Corner Tool	Next Turn up		Gập lên kế tiếp			gap len ke tiep next turn up corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Previous Perpendicular	Menu	Corner Tools › Corner Tool	Previous Perpendicular		Vuông góc trước			vuong goc truoc previous perpendicular corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Next Perpendicular	Menu	Corner Tools › Corner Tool	Next Perpendicular		Vuông góc kế tiếp			vuong goc ke tiep next perpendicular corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Previous Variable Perpendicular	Menu	Corner Tools › Corner Tool	Previous Variable Perpendicular		Vuông góc thay đổi trước			vuong goc thay doi truoc previous variable perpendicular corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Next Variable Perpendicular	Menu	Corner Tools › Corner Tool	Next Variable Perpendicular		Vuông góc thay đổi kế tiếp			vuong goc thay doi ke tiep next variable perpendicular corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Previous Smooth Perpendicular	Menu	Corner Tools › Corner Tool	Previous Smooth Perpendicular		Vuông góc trơn trước			vuong goc tron truoc previous smooth perpendicular corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Next Smooth Perpendicular	Menu	Corner Tools › Corner Tool	Next Smooth Perpendicular		Vuông góc trơn kế tiếp			vuong goc tron ke tiep next smooth perpendicular corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Bevel	Menu	Corner Tools › Corner Tool	Bevel		Vát góc			vat goc bevel corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Previous Bevel	Menu	Corner Tools › Corner Tool	Previous Bevel		Vát góc trước			vat goc truoc previous bevel corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Next Bevel	Menu	Corner Tools › Corner Tool	Next Bevel		Vát góc kế tiếp			vat goc ke tiep next bevel corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Void	Menu	Corner Tools › Corner Tool	Void		Góc rỗng (void)			goc rong (void) void corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Fillet	Menu	Corner Tools › Corner Tool	Fillet		Bo tròn góc			bo tron goc fillet corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Mitered	Menu	Corner Tools › Corner Tool	Mitered		Góc vát chéo (mitered)			goc vat cheo (mitered) mitered corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Mitered Adv.	Menu	Corner Tools › Corner Tool	Mitered Adv.		Góc vát chéo nâng cao			goc vat cheo nang cao mitered adv. corner tools › corner tool
+Menu|Corner Tools › Corner Tool|Mitered V6	Menu	Corner Tools › Corner Tool	Mitered V6		Góc vát chéo V6			goc vat cheo v6 mitered v6 corner tools › corner tool
+Menu|Corner Tools › Crossing|Crossing	Menu	Corner Tools › Crossing	Crossing		Góc giao nhau			goc giao nhau crossing corner tools › crossing
+Menu|Corner Tools › Step|Step	Menu	Corner Tools › Step	Step		Góc bậc (step)			goc bac (step) step corner tools › step
+Menu|Corner Tools › Symmetry|Previous Symmetry	Menu	Corner Tools › Symmetry	Previous Symmetry		Đối xứng trước			doi xung truoc previous symmetry corner tools › symmetry
+Menu|Corner Tools › Symmetry|Next Symmetry	Menu	Corner Tools › Symmetry	Next Symmetry		Đối xứng kế tiếp			doi xung ke tiep next symmetry corner tools › symmetry
+Menu|Corner Tools › Turn up|Previous Turn up	Menu	Corner Tools › Turn up	Previous Turn up		Gập lên trước			gap len truoc previous turn up corner tools › turn up
+Menu|Corner Tools › Turn up|Next Turn up	Menu	Corner Tools › Turn up	Next Turn up		Gập lên kế tiếp			gap len ke tiep next turn up corner tools › turn up
+Menu|Corner Tools › Perpendicular|Previous Perpendicular	Menu	Corner Tools › Perpendicular	Previous Perpendicular		Vuông góc trước			vuong goc truoc previous perpendicular corner tools › perpendicular
+Menu|Corner Tools › Perpendicular|Next Perpendicular	Menu	Corner Tools › Perpendicular	Next Perpendicular		Vuông góc kế tiếp			vuong goc ke tiep next perpendicular corner tools › perpendicular
+Menu|Corner Tools › Variable Perpendicular|Previous Variable Perpendicular	Menu	Corner Tools › Variable Perpendicular	Previous Variable Perpendicular		Vuông góc thay đổi trước			vuong goc thay doi truoc previous variable perpendicular corner tools › variable perpendicular
+Menu|Corner Tools › Variable Perpendicular|Next Variable Perpendicular	Menu	Corner Tools › Variable Perpendicular	Next Variable Perpendicular		Vuông góc thay đổi kế tiếp			vuong goc thay doi ke tiep next variable perpendicular corner tools › variable perpendicular
+Menu|Corner Tools › Smooth perpendicular|Previous Smooth Perpendicular	Menu	Corner Tools › Smooth perpendicular	Previous Smooth Perpendicular		Vuông góc trơn trước			vuong goc tron truoc previous smooth perpendicular corner tools › smooth perpendicular
+Menu|Corner Tools › Smooth perpendicular|Next Smooth Perpendicular	Menu	Corner Tools › Smooth perpendicular	Next Smooth Perpendicular		Vuông góc trơn kế tiếp			vuong goc tron ke tiep next smooth perpendicular corner tools › smooth perpendicular
+Menu|Corner Tools › Bevel 1|Bevel	Menu	Corner Tools › Bevel 1	Bevel		Vát góc			vat goc bevel corner tools › bevel 1
+Menu|Corner Tools › Bevel 2|Previous Bevel	Menu	Corner Tools › Bevel 2	Previous Bevel		Vát góc trước			vat goc truoc previous bevel corner tools › bevel 2
+Menu|Corner Tools › Bevel 2|Next Bevel	Menu	Corner Tools › Bevel 2	Next Bevel		Vát góc kế tiếp			vat goc ke tiep next bevel corner tools › bevel 2
+Menu|Corner Tools › Void|Void	Menu	Corner Tools › Void	Void		Góc rỗng (void)			goc rong (void) void corner tools › void
+Menu|Corner Tools › Fillet|Fillet	Menu	Corner Tools › Fillet	Fillet		Bo tròn góc			bo tron goc fillet corner tools › fillet
+Menu|Corner Tools › Mitered|Mitered	Menu	Corner Tools › Mitered	Mitered		Góc vát chéo (mitered)			goc vat cheo (mitered) mitered corner tools › mitered
+Menu|Corner Tools › Mitered Advanced|Mitered Adv.	Menu	Corner Tools › Mitered Advanced	Mitered Adv.		Góc vát chéo nâng cao			goc vat cheo nang cao mitered adv. corner tools › mitered advanced
+Menu|Corner Tools › Mitered V6 (Obsolete)|Mitered V6	Menu	Corner Tools › Mitered V6 (Obsolete)	Mitered V6		Góc vát chéo V6			goc vat cheo v6 mitered v6 corner tools › mitered v6 (obsolete)
+Menu|Corner Tools|Create Corner Tool	Menu	Corner Tools	Create Corner Tool		Tạo công cụ góc			tao cong cu goc create corner tool corner tools
+Menu|Corner Tools|Delete Corner Tool...	Menu	Corner Tools	Delete Corner Tool...		Xóa công cụ góc...			xoa cong cu goc... delete corner tool... corner tools
+Menu|Corner Tools|Save all Corners	Menu	Corner Tools	Save all Corners		Lưu mọi góc			luu moi goc save all corners corner tools
+Menu|Corner Tools|Save Selected Corner	Menu	Corner Tools	Save Selected Corner		Lưu góc đã chọn			luu goc da chon save selected corner corner tools
+Menu|Corner Tools|Replace all Corners	Menu	Corner Tools	Replace all Corners		Thay mọi góc			thay moi goc replace all corners corner tools
+Menu|Corner Tools|Replace Selected Corner	Menu	Corner Tools	Replace Selected Corner		Thay góc đã chọn			thay goc da chon replace selected corner corner tools
+Menu|Display|Scale 1	Menu	Display	Scale 1		Tỉ lệ 1:1			ti le 1:1 scale 1 display
+Menu|Display|Curve Points	Menu	Display	Curve Points	P	Điểm đường cong			diem duong cong curve points display
+Menu|Display|Imprint	Menu	Display	Imprint	~c	In dấu			in dau imprint display
+Menu|Display|FPattern	Menu	Display	FPattern	^P	Rập FPattern			rap fpattern fpattern display
+Menu|Display|Cut Piece	Menu	Display	Cut Piece	~F9	Cắt chi tiết			cat chi tiet cut piece display
+Menu|Display › Seam/Cut|Seam	Menu	Display › Seam/Cut	Seam		Đường may			duong may seam display › seam/cut
+Menu|Display › Seam/Cut|Cut	Menu	Display › Seam/Cut	Cut		Đường cắt			duong cat cut display › seam/cut
+Menu|Display › Seam/Cut|Seam & Cut	Menu	Display › Seam/Cut	Seam & Cut		May & Cắt			may & cat seam & cut display › seam/cut
+Menu|Display|Hide Sym. Obj.	Menu	Display	Hide Sym. Obj.	~o	Ẩn đối tượng đối xứng			an doi tuong doi xung hide sym. obj. display
+Menu|Display|Hide Rot. Obj.	Menu	Display	Hide Rot. Obj.		Ẩn đối tượng xoay			an doi tuong xoay hide rot. obj. display
+Menu|Display › Display Point Names|Point Names	Menu	Display › Display Point Names	Point Names		Tên điểm			ten diem point names display › display point names
+Menu|Display › Display Point Names|Point Matching link names	Menu	Display › Display Point Names	Point Matching link names		Tên liên kết ghép điểm			ten lien ket ghep diem point matching link names display › display point names
+Menu|Display › Display Point Names|No point name	Menu	Display › Display Point Names	No point name		Không tên điểm			khong ten diem no point name display › display point names
+Menu|Display|Hide Measures	Menu	Display	Hide Measures	~j	Ẩn số đo			an so do hide measures display
+Menu|Display|Show Related Measures	Menu	Display	Show Related Measures		Hiện số đo liên quan			hien so do lien quan show related measures display
+Menu|Display|Text on Lines and Folds	Menu	Display	Text on Lines and Folds	}	Chữ trên đường và ly			chu tren duong va ly text on lines and folds display
+Menu|Display|Text on Lines and Folds all Sizes	Menu	Display	Text on Lines and Folds all Sizes		Chữ trên đường và ly mọi size			chu tren duong va ly moi size text on lines and folds all sizes display
+Menu|Display|Pleat Diagrams	Menu	Display	Pleat Diagrams		Sơ đồ ly			so do ly pleat diagrams display
+Menu|Display|Full Nest of Pleats	Menu	Display	Full Nest of Pleats		Chồng size đầy đủ của ly			chong size day du cua ly full nest of pleats display
+Menu|Display|Pleat Marks	Menu	Display	Pleat Marks		Dấu ly			dau ly pleat marks display
+Menu|Display|Hide Logo's Images	Menu	Display	Hide Logo's Images		Ẩn hình logo			an hinh logo hide logo's images display
+Menu|Display|Notches	Menu	Display	Notches		Bấm			bam notches display
+Menu|Display|Handles	Menu	Display	Handles	H	Tay nắm (handles)			tay nam (handles) handles display
+Menu|Display|Sizes	Menu	Display	Sizes	F10	Size			size sizes display
+Menu|Display|3D Substitute Piece	Menu	Display	3D Substitute Piece		Chi tiết thay thế 3D			chi tiet thay the 3d 3d substitute piece display
+Menu|Display|FType	Menu	Display	FType	^K	Loại F (FType)			loai f (ftype) ftype display
+Menu|Display|Shrinkage	Menu	Display	Shrinkage		Độ co vải			do co vai shrinkage display
+Menu|Display|Show/Hide Quality Areas	Menu	Display	Show/Hide Quality Areas	9	Hiện/ẩn vùng chất lượng			hien/an vung chat luong show/hide quality areas display
+Menu|Display|Title Block	Menu	Display	Title Block	^U	Khung tên			khung ten title block display
+Menu|Display › Visualize EVT|Grading	Menu	Display › Visualize EVT	Grading		Nhảy size			nhay size grading display › visualize evt
+Menu|Display › Visualize EVT|Spec. Grad. 1	Menu	Display › Visualize EVT	Spec. Grad. 1		Nhảy size đặc biệt 1			nhay size dac biet 1 spec. grad. 1 display › visualize evt
+Menu|Display › Visualize EVT|Spec. Grad. 2	Menu	Display › Visualize EVT	Spec. Grad. 2		Nhảy size đặc biệt 2			nhay size dac biet 2 spec. grad. 2 display › visualize evt
+Menu|Display|Grid	Menu	Display	Grid	G	Lưới			luoi grid display
+Menu|Display|Scale	Menu	Display	Scale	^H	Tỉ lệ			ti le scale display
+Menu|Display|Scale Origin	Menu	Display	Scale Origin		Gốc tỉ lệ			goc ti le scale origin display
+Menu|Display|Opaque Move	Menu	Display	Opaque Move		Di chuyển hiện đặc			di chuyen hien dac opaque move display
+Menu|Display|Show/Hide Knife Action	Menu	Display	Show/Hide Knife Action		Hiện/ẩn điểm dao			hien/an diem dao show/hide knife action display
+Menu|Display|Show Protected Objects	Menu	Display	Show Protected Objects	6	Hiện đối tượng bảo vệ			hien doi tuong bao ve show protected objects display
+Menu|Display|Display 3D Curves	Menu	Display	Display 3D Curves		Hiện đường 3D			hien duong 3d display 3d curves display
+Menu|Display|Show/Hide Model Sheet	Menu	Display	Show/Hide Model Sheet		Hiện/ẩn tờ mẫu			hien/an to mau show/hide model sheet display
+Menu|Display|Corner Reference	Menu	Display	Corner Reference		Tham chiếu góc			tham chieu goc corner reference display
+Menu|Display › Points|By Type	Menu	Display › Points	By Type		Theo loại			theo loai by type display › points
+Menu|Display › Points|Same Visual Indicators	Menu	Display › Points	Same Visual Indicators		Cùng ký hiệu hiển thị			cung ky hieu hien thi same visual indicators display › points
+Menu|Display › Points|No Point	Menu	Display › Points	No Point		Không điểm			khong diem no point display › points
+Menu|Sizes|Correspondence	Menu	Sizes	Correspondence		Tương ứng size			tuong ung size correspondence sizes
+Menu|Sizes|Model Sizes	Menu	Sizes	Model Sizes		Size của mẫu			size cua mau model sizes sizes
+Menu|Sizes|Show/Hide all Sizes	Menu	Sizes	Show/Hide all Sizes		Hiện/ẩn mọi size			hien/an moi size show/hide all sizes sizes
+Menu|Sizes|Verify Correspondence	Menu	Sizes	Verify Correspondence		Kiểm tra tương ứng size			kiem tra tuong ung size verify correspondence sizes
+Menu|Sizes|Grading	Menu	Sizes	Grading		Nhảy size			nhay size grading sizes
+Menu|Sizes|Spec. Grad. 1	Menu	Sizes	Spec. Grad. 1		Nhảy size đặc biệt 1			nhay size dac biet 1 spec. grad. 1 sizes
+Menu|Sizes|Spec. Grad. 2	Menu	Sizes	Spec. Grad. 2		Nhảy size đặc biệt 2			nhay size dac biet 2 spec. grad. 2 sizes
+Menu|Selection|Sequence	Menu	Selection	Sequence	~z	Chuỗi			chuoi sequence selection
+Menu|Selection|De-Select	Menu	Selection	De-Select	Z	Bỏ chọn			bo chon de-select selection
+Menu|Selection|Select all Sheets	Menu	Selection	Select all Sheets	^A	Chọn mọi tờ			chon moi to select all sheets selection
+Menu|Selection › Object Type|Point	Menu	Selection › Object Type	Point		Điểm			diem point selection › object type
+Menu|Selection › Object Type|Notch	Menu	Selection › Object Type	Notch		Bấm (dấu bấm)			bam (dau bam) notch selection › object type
+Menu|Selection › Object Type|Current Notch	Menu	Selection › Object Type	Current Notch		Bấm hiện tại			bam hien tai current notch selection › object type
+Menu|Selection › Object Type|Line	Menu	Selection › Object Type	Line		Đường			duong line selection › object type
+Menu|Selection › Object Type|Piece	Menu	Selection › Object Type	Piece		Chi tiết			chi tiet piece selection › object type
+Menu|Selection › Object Type|Axis	Menu	Selection › Object Type	Axis		Trục chi tiết			truc chi tiet axis selection › object type
+Menu|Selection › Object Type|Mark	Menu	Selection › Object Type	Mark		Dấu			dau mark selection › object type
+Menu|Selection › Object Type|Current Mark	Menu	Selection › Object Type	Current Mark		Dấu hiện tại			dau hien tai current mark selection › object type
+Menu|Selection › Object Type|Pleat	Menu	Selection › Object Type	Pleat		Ly			ly pleat selection › object type
+Menu|Selection|Filter	Menu	Selection	Filter	Q	Bộ lọc			bo loc filter selection
+Menu|Selection|Naming	Menu	Selection	Naming		Đặt tên			dat ten naming selection
+Menu|Selection|Recall Selection	Menu	Selection	Recall Selection		Gọi lại vùng chọn			goi lai vung chon recall selection selection
+Menu|Selection|Dep. Symmetrical and/or Rotated Lines	Menu	Selection	Dep. Symmetrical and/or Rotated Lines		Đường đối xứng/xoay phụ thuộc			duong doi xung/xoay phu thuoc dep. symmetrical and/or rotated lines selection
+Menu|Selection|Links and constraints	Menu	Selection	Links and constraints		Liên kết và ràng buộc			lien ket va rang buoc links and constraints selection
+Menu|Selection|Notches Filter	Menu	Selection	Notches Filter	C	Lọc bấm			loc bam notches filter selection
+Menu|Selection|Current Notches Filter	Menu	Selection	Current Notches Filter		Lọc bấm hiện tại			loc bam hien tai current notches filter selection
+Menu|Selection|Points Filter	Menu	Selection	Points Filter		Lọc điểm			loc diem points filter selection
+Menu|Selection|Lines Filter	Menu	Selection	Lines Filter		Lọc đường			loc duong lines filter selection
+Menu|Selection|Pieces Filter	Menu	Selection	Pieces Filter		Lọc chi tiết			loc chi tiet pieces filter selection
+Menu|Selection|Axis Filter	Menu	Selection	Axis Filter		Lọc trục			loc truc axis filter selection
+Menu|Selection|Break Sizes	Menu	Selection	Break Sizes	F11	Size ngắt			size ngat break sizes selection
+Menu|Selection|All Sizes	Menu	Selection	All Sizes	F12	Mọi size			moi size all sizes selection
+Menu|Layers|Create	Menu	Layers	Create		Tạo			tao create layers
+Menu|Layers|Rename Layer	Menu	Layers	Rename Layer		Đổi tên lớp			doi ten lop rename layer layers
+Menu|Layers|Insert	Menu	Layers	Insert	Insert	Chèn			chen insert layers
+Menu|Layers|Erase	Menu	Layers	Erase	g	Xóa			xoa erase layers
+Menu|Layers|Isolate Sym. or Rot. Objects	Menu	Layers	Isolate Sym. or Rot. Objects	~i	Tách đối tượng đối xứng/xoay			tach doi tuong doi xung/xoay isolate sym. or rot. objects layers
+Menu|Layers|View all Layers	Menu	Layers	View all Layers	~b	Xem mọi lớp			xem moi lop view all layers layers
+Menu|Layers|Display Layers Colors	Menu	Layers	Display Layers Colors	~x	Hiện màu lớp			hien mau lop display layers colors layers
+Menu|Layers|Display Seam/Cut Lines	Menu	Layers	Display Seam/Cut Lines	~3	Hiện đường may/cắt			hien duong may/cat display seam/cut lines layers
+Menu|Layers|Hidden Objects	Menu	Layers	Hidden Objects	~0	Đối tượng ẩn			doi tuong an hidden objects layers
+Menu|Layers|Construction	Menu	Layers	Construction	~1	Dựng hình			dung hinh construction layers
+Menu|Layers|Base	Menu	Layers	Base	~2	Size gốc			size goc base layers
+Menu|Parameters|Automatic Save	Menu	Parameters	Automatic Save		Tự động lưu			tu dong luu automatic save parameters
+Menu|Parameters|Click Precision	Menu	Parameters	Click Precision		Độ nhạy khi bấm chuột			do nhay khi bam chuot click precision parameters
+Menu|Parameters|No Locks Control	Menu	Parameters	No Locks Control		Không kiểm khóa			khong kiem khoa no locks control parameters
+Menu|Parameters|Associat. Param.	Menu	Parameters	Associat. Param.	k	Tham số liên kết			tham so lien ket associat. param. parameters
+Menu|Parameters|Actu. Associat. Param.	Menu	Parameters	Actu. Associat. Param.	w	Cập nhật tham số liên kết			cap nhat tham so lien ket actu. associat. param. parameters
+Menu|Parameters|Assoc. Param. Clos.	Menu	Parameters	Assoc. Param. Clos.	W	Đóng tham số liên kết			dong tham so lien ket assoc. param. clos. parameters
+Menu|Parameters|Plotter	Menu	Parameters	Plotter		Máy vẽ			may ve plotter parameters
+Menu|Parameters › Length Unit|inches and 16ths (phân số)	Menu	Parameters › Length Unit	inches and 16ths (phân số)		inches and 16ths (phân số)			inches and 16ths (phan so) inches and 16ths (phan so) parameters › length unit
+Menu|Parameters › Length Unit|mm	Menu	Parameters › Length Unit	mm		mm			mm mm parameters › length unit
+Menu|Parameters › Length Unit|1/10 mm	Menu	Parameters › Length Unit	1/10 mm		1/10 mm			1/10 mm 1/10 mm parameters › length unit
+Menu|Parameters › Length Unit|cm	Menu	Parameters › Length Unit	cm		cm			cm cm parameters › length unit
+Menu|Parameters › Length Unit|inch 1/16	Menu	Parameters › Length Unit	inch 1/16		inch 1/16			inch 1/16 inch 1/16 parameters › length unit
+Menu|Parameters › Length Unit|inch 1/32	Menu	Parameters › Length Unit	inch 1/32		inch 1/32			inch 1/32 inch 1/32 parameters › length unit
+Menu|Parameters › Length Unit|inch 1/10	Menu	Parameters › Length Unit	inch 1/10		inch 1/10			inch 1/10 inch 1/10 parameters › length unit
+Menu|Parameters › Angle Unit|độ thập phân (1/10°)	Menu	Parameters › Angle Unit	độ thập phân (1/10°)		độ thập phân (1/10°)			do thap phan (1/10°) do thap phan (1/10°) parameters › angle unit
+Menu|Parameters › Angle Unit|grad	Menu	Parameters › Angle Unit	grad		grad			grad grad parameters › angle unit
+Menu|Parameters › Angle Unit|độ	Menu	Parameters › Angle Unit	độ		độ			do do parameters › angle unit
+Menu|Parameters › Area Unit|inch² phân số	Menu	Parameters › Area Unit	inch² phân số		inch² phân số			inch² phan so inch² phan so parameters › area unit
+Menu|Parameters › Area Unit|mm²	Menu	Parameters › Area Unit	mm²		mm²			mm² mm² parameters › area unit
+Menu|Parameters › Area Unit|1/10 mm²	Menu	Parameters › Area Unit	1/10 mm²		1/10 mm²			1/10 mm² 1/10 mm² parameters › area unit
+Menu|Parameters › Area Unit|cm²	Menu	Parameters › Area Unit	cm²		cm²			cm² cm² parameters › area unit
+Menu|Parameters › Area Unit|dm²	Menu	Parameters › Area Unit	dm²		dm²			dm² dm² parameters › area unit
+Menu|Parameters › Area Unit|inch² 1/16	Menu	Parameters › Area Unit	inch² 1/16		inch² 1/16			inch² 1/16 inch² 1/16 parameters › area unit
+Menu|Parameters › Area Unit|inch² 1/32	Menu	Parameters › Area Unit	inch² 1/32		inch² 1/32			inch² 1/32 inch² 1/32 parameters › area unit
+Menu|Parameters › Area Unit|inch² 1/10	Menu	Parameters › Area Unit	inch² 1/10		inch² 1/10			inch² 1/10 inch² 1/10 parameters › area unit
+Menu|Parameters › Scale Unit|tỉ lệ phân số	Menu	Parameters › Scale Unit	tỉ lệ phân số		tỉ lệ phân số			ti le phan so ti le phan so parameters › scale unit
+Menu|Parameters › Scale Unit|tỉ lệ thực	Menu	Parameters › Scale Unit	tỉ lệ thực		tỉ lệ thực			ti le thuc ti le thuc parameters › scale unit
+Menu|Parameters › Scale Unit|tỉ lệ %	Menu	Parameters › Scale Unit	tỉ lệ %		tỉ lệ %			ti le % ti le % parameters › scale unit
+Menu|Config.|Help Bar on Top of Window	Menu	Config.	Help Bar on Top of Window		Thanh trợ giúp nằm trên cửa sổ			thanh tro giup nam tren cua so help bar on top of window config.
+Menu|Config.|Status Bar on top of Window	Menu	Config.	Status Bar on top of Window		Thanh trạng thái nằm trên cửa sổ			thanh trang thai nam tren cua so status bar on top of window config.
+Menu|Config.|.pst auto	Menu	Config.	.pst auto		Tự động file .pst			tu dong file .pst .pst auto config.
+Menu|Online Help|Help Summary	Menu	Online Help	Help Summary		Tóm tắt trợ giúp			tom tat tro giup help summary online help
+Menu|Online Help|Current Help	Menu	Online Help	Current Help	;	Trợ giúp lệnh hiện tại			tro giup lenh hien tai current help online help
+Menu|Online Help|?	Menu	Online Help	?	?	Trợ giúp (?)			tro giup (?) ? online help
+Menu|Online Help|Version	Menu	Online Help	Version		Phiên bản			phien ban version online help
+Menu|Creation|Model Creation	Menu	Creation	Model Creation		Tạo mẫu			tao mau model creation creation
+Menu|Creation|Piece Article Creation	Menu	Creation	Piece Article Creation		Tạo article chi tiết			tao article chi tiet piece article creation creation
+Menu|Creation|Turn back Facing	Menu	Creation	Turn back Facing		Nẹp gập			nep gap turn back facing creation
+Menu|Creation|Dependent Turn Back Facing	Menu	Creation	Dependent Turn Back Facing		Nẹp gập phụ thuộc			nep gap phu thuoc dependent turn back facing creation
+Menu|Creation|Separate Facing	Menu	Creation	Separate Facing		Nẹp rời			nep roi separate facing creation
+Menu|Creation|Dependent Separate Facing	Menu	Creation	Dependent Separate Facing		Nẹp rời phụ thuộc			nep roi phu thuoc dependent separate facing creation
+Menu|Creation|Separate Parallel Facing	Menu	Creation	Separate Parallel Facing		Nẹp rời song song			nep roi song song separate parallel facing creation
+Menu|Creation|Dependent Separate Parallel Facing	Menu	Creation	Dependent Separate Parallel Facing		Nẹp rời song song phụ thuộc			nep roi song song phu thuoc dependent separate parallel facing creation
+Menu|Creation|Add Dart Cap	Menu	Creation	Add Dart Cap		Thêm nắp pen			them nap pen add dart cap creation
+Menu|Creation|Fitting Dart	Menu	Creation	Fitting Dart		Pen ôm			pen om fitting dart creation
+Menu|Creation|Dependent Fitting Dart	Menu	Creation	Dependent Fitting Dart		Pen ôm phụ thuộc			pen om phu thuoc dependent fitting dart creation
+Menu|Creation|Flat Pattern Reconstruction	Menu	Creation	Flat Pattern Reconstruction		Dựng lại rập phẳng			dung lai rap phang flat pattern reconstruction creation
+Menu|Creation|Line Substitution	Menu	Creation	Line Substitution		Thay thế đường			thay the duong line substitution creation
+Menu|Creation|Partly Dependent Symmetry	Menu	Creation	Partly Dependent Symmetry		Đối xứng phụ thuộc một phần			doi xung phu thuoc mot phan partly dependent symmetry creation
+Menu|Modification|Pieces Renaming	Menu	Modification	Pieces Renaming		Đổi tên chi tiết			doi ten chi tiet pieces renaming modification
+Menu|Modification|Sleeve Head Dimensions Adaptation	Menu	Modification	Sleeve Head Dimensions Adaptation		Điều chỉnh kích thước đầu tay			dieu chinh kich thuoc dau tay sleeve head dimensions adaptation modification
+Menu|Modification|Gathered Sleeve	Menu	Modification	Gathered Sleeve		Tay nhún			tay nhun gathered sleeve modification
+Menu|Modification|Shoulder Parallel Modification	Menu	Modification	Shoulder Parallel Modification		Sửa song song vai			sua song song vai shoulder parallel modification modification
+Menu|Modification|Shoulder Slope Modification	Menu	Modification	Shoulder Slope Modification		Sửa độ dốc vai			sua do doc vai shoulder slope modification modification
+Menu|Modification|Piece Length Modification	Menu	Modification	Piece Length Modification		Sửa chiều dài chi tiết			sua chieu dai chi tiet piece length modification modification
+Menu|Modification|Hem Line Movement and Extension	Menu	Modification	Hem Line Movement and Extension		Dời và nối dài đường lai			doi va noi dai duong lai hem line movement and extension modification
+Menu|Modification|Pleat	Menu	Modification	Pleat		Ly			ly pleat modification
+Menu|Modification|Dependent Pleat	Menu	Modification	Dependent Pleat		Ly phụ thuộc			ly phu thuoc dependent pleat modification
+Menu|Modification|Turn up	Menu	Modification	Turn up		Gập lên (turn up)			gap len (turn up) turn up modification
+Menu|Modification|Dart Rotation	Menu	Modification	Dart Rotation		Xoay pen			xoay pen dart rotation modification
+Menu|Modification|Dart Distribution	Menu	Modification	Dart Distribution		Chia pen			chia pen dart distribution modification
+Menu|Industrialization|Style Line and Derived Pieces Advanced	Menu	Industrialization	Style Line and Derived Pieces Advanced		Đường kiểu và chi tiết phái sinh (nâng cao)			duong kieu va chi tiet phai sinh (nang cao) style line and derived pieces advanced industrialization
+Menu|Industrialization|Style Line and Derived Pieces	Menu	Industrialization	Style Line and Derived Pieces		Đường kiểu và chi tiết phái sinh			duong kieu va chi tiet phai sinh style line and derived pieces industrialization
+Menu|Industrialization|Specific Corner Application	Menu	Industrialization	Specific Corner Application		Áp góc riêng			ap goc rieng specific corner application industrialization
+Menu|Industrialization|Step Shaped Slit Definition	Menu	Industrialization	Step Shaped Slit Definition		Định nghĩa xẻ hình bậc			dinh nghia xe hinh bac step shaped slit definition industrialization
+Menu|Industrialization|Perpendicular Corner Adjustment	Menu	Industrialization	Perpendicular Corner Adjustment		Chỉnh góc vuông			chinh goc vuong perpendicular corner adjustment industrialization
+Menu|Industrialization|Customized Corner Creation	Menu	Industrialization	Customized Corner Creation		Tạo góc tùy chỉnh			tao goc tuy chinh customized corner creation industrialization
+Menu|Industrialization|Notches Distance Adaptation	Menu	Industrialization	Notches Distance Adaptation		Điều chỉnh khoảng cách bấm			dieu chinh khoang cach bam notches distance adaptation industrialization
+Menu|Industrialization|Drill Hole Tool Assignment	Menu	Industrialization	Drill Hole Tool Assignment		Gán dụng cụ đục lỗ			gan dung cu duc lo drill hole tool assignment industrialization
+Menu|Industrialization|Cutline to Seam Line Switch Advanced	Menu	Industrialization	Cutline to Seam Line Switch Advanced		Đổi đường cắt sang đường may (nâng cao)			doi duong cat sang duong may (nang cao) cutline to seam line switch advanced industrialization
+Menu|Industrialization|Cutline to Seam Line Switch	Menu	Industrialization	Cutline to Seam Line Switch		Đổi đường cắt sang đường may			doi duong cat sang duong may cutline to seam line switch industrialization
+Menu|Industrialization|Internal Cut Extension to Cutline	Menu	Industrialization	Internal Cut Extension to Cutline		Kéo đường cắt trong tới đường cắt			keo duong cat trong toi duong cat internal cut extension to cutline industrialization
+Menu|Industrialization|Internal Cut Hollowing out	Menu	Industrialization	Internal Cut Hollowing out		Khoét đường cắt trong			khoet duong cat trong internal cut hollowing out industrialization
+Menu|Industrialization|Symmetrical Piece Cut Preparation	Menu	Industrialization	Symmetrical Piece Cut Preparation		Chuẩn bị cắt chi tiết đối xứng			chuan bi cat chi tiet doi xung symmetrical piece cut preparation industrialization
+Menu|Grading|Numerical Size Addition	Menu	Grading	Numerical Size Addition		Thêm size số			them size so numerical size addition grading
+Menu|Grading|Alpha Size Addition	Menu	Grading	Alpha Size Addition		Thêm size chữ			them size chu alpha size addition grading
+Menu|Grading|Special Grading Size Preparation	Menu	Grading	Special Grading Size Preparation		Chuẩn bị size nhảy đặc biệt			chuan bi size nhay dac biet special grading size preparation grading
+Menu|Grading|Nest Merge	Menu	Grading	Nest Merge		Gộp chồng cỡ			gop chong co nest merge grading
+Menu|Grading|Grading Copy	Menu	Grading	Grading Copy		Chép nhảy size			chep nhay size grading copy grading
+Menu|Grading|Shoulder Parallel Grading	Menu	Grading	Shoulder Parallel Grading		Nhảy size song song vai			nhay size song song vai shoulder parallel grading grading
+Menu|Grading|Copying Grading by Sequence	Menu	Grading	Copying Grading by Sequence		Chép nhảy size theo chuỗi			chep nhay size theo chuoi copying grading by sequence grading
+Menu|Grading|Piece Insertion with Different Sizes	Menu	Grading	Piece Insertion with Different Sizes		Chèn chi tiết khác size			chen chi tiet khac size piece insertion with different sizes grading
+Bảng con|New|Only load default layers	Bảng con	New	Only load default layers		Chỉ mở lớp mặc định	Tùy chọn trong bảng con của lệnh New		chi mo lop mac dinh only load default layers new
+Bảng con|Open Model › Open|Infocard	Bảng con	Open Model › Open	Infocard		Thẻ thông tin	Tùy chọn trong bảng con của lệnh Open Model		the thong tin infocard open model › open
+Bảng con|Open Model › Open|Only load default layers	Bảng con	Open Model › Open	Only load default layers		Chỉ mở lớp mặc định	Tùy chọn trong bảng con của lệnh Open Model		chi mo lop mac dinh only load default layers open model › open
+Bảng con|Insert Model › Insert model|Deactivate coherency warning message	Bảng con	Insert Model › Insert model	Deactivate coherency warning message		Tắt cảnh báo không khớp	Tùy chọn trong bảng con của lệnh Insert Model		tat canh bao khong khop deactivate coherency warning message insert model › insert model
+Bảng con|Insert Model › Insert model|Model Insert Directory	Bảng con	Insert Model › Insert model	Model Insert Directory		Thư mục chèn mẫu	Tùy chọn trong bảng con của lệnh Insert Model		thu muc chen mau model insert directory insert model › insert model
+Bảng con|Save|Model Save Directory	Bảng con	Save	Model Save Directory		Thư mục lưu mẫu	Tùy chọn trong bảng con của lệnh Save		thu muc luu mau model save directory save
+Bảng con|Save|Save under source dir.	Bảng con	Save	Save under source dir.		Lưu vào thư mục gốc	Tùy chọn trong bảng con của lệnh Save		luu vao thu muc goc save under source dir. save
+Bảng con|Save|Upper Case .MDL	Bảng con	Save	Upper Case .MDL		Tên .MDL viết hoa	Tùy chọn trong bảng con của lệnh Save		ten .mdl viet hoa upper case .mdl save
+Bảng con|Save|Save Imprint	Bảng con	Save	Save Imprint		Lưu dấu in	Tùy chọn trong bảng con của lệnh Save		luu dau in save imprint save
+Bảng con|Save as...|Upper Case .MDL	Bảng con	Save as...	Upper Case .MDL		Tên .MDL viết hoa	Tùy chọn trong bảng con của lệnh Save as...		ten .mdl viet hoa upper case .mdl save as...
+Bảng con|Save as...|Save Imprint	Bảng con	Save as...	Save Imprint		Lưu dấu in	Tùy chọn trong bảng con của lệnh Save as...		luu dau in save imprint save as...
+Bảng con|Save Selection|Model Save Directory	Bảng con	Save Selection	Model Save Directory		Thư mục lưu mẫu	Tùy chọn trong bảng con của lệnh Save Selection		thu muc luu mau model save directory save selection
+Bảng con|Save Selection|Upper Case .MDL	Bảng con	Save Selection	Upper Case .MDL		Tên .MDL viết hoa	Tùy chọn trong bảng con của lệnh Save Selection		ten .mdl viet hoa upper case .mdl save selection
+Bảng con|Save Selection|Save Imprint	Bảng con	Save Selection	Save Imprint		Lưu dấu in	Tùy chọn trong bảng con của lệnh Save Selection		luu dau in save imprint save selection
+Bảng con|Save Restricted Model|All Sizes Precision	Bảng con	Save Restricted Model	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Save Restricted Model		do chinh xac moi size all sizes precision save restricted model
+Bảng con|Export...|All Sizes Precision	Bảng con	Export...	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Export...		do chinh xac moi size all sizes precision export...
+Bảng con|Export AAMA Format › AAMA Export Options|AAMA Export Directory	Bảng con	Export AAMA Format › AAMA Export Options	AAMA Export Directory		Thư mục xuất AAMA	Tùy chọn trong bảng con của lệnh Export AAMA Format		thu muc xuat aama aama export directory export aama format › aama export options
+Bảng con|Export AAMA Format › AAMA Export Options|Rule mode	Bảng con	Export AAMA Format › AAMA Export Options	Rule mode		Chế độ luật	Tùy chọn trong bảng con của lệnh Export AAMA Format		che do luat rule mode export aama format › aama export options
+Bảng con|Export AAMA Format › AAMA Export Options|All Sizes Precision	Bảng con	Export AAMA Format › AAMA Export Options	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Export AAMA Format		do chinh xac moi size all sizes precision export aama format › aama export options
+Bảng con|Export AAMA Format › AAMA Export Options|Add smoothing points	Bảng con	Export AAMA Format › AAMA Export Options	Add smoothing points		Thêm điểm làm trơn	Tùy chọn trong bảng con của lệnh Export AAMA Format		them diem lam tron add smoothing points export aama format › aama export options
+Bảng con|Export AAMA Format › AAMA Export Options|Detach notches	Bảng con	Export AAMA Format › AAMA Export Options	Detach notches		Tách bấm	Tùy chọn trong bảng con của lệnh Export AAMA Format		tach bam detach notches export aama format › aama export options
+Bảng con|Export AAMA Format › AAMA Export Options|Generate information report	Bảng con	Export AAMA Format › AAMA Export Options	Generate information report		Tạo báo cáo thông tin	Tùy chọn trong bảng con của lệnh Export AAMA Format		tao bao cao thong tin generate information report export aama format › aama export options
+Bảng con|Export AAMA Format › AAMA Export Options|Unfolded Seam	Bảng con	Export AAMA Format › AAMA Export Options	Unfolded Seam		Đường may mở	Tùy chọn trong bảng con của lệnh Export AAMA Format		duong may mo unfolded seam export aama format › aama export options
+Bảng con|Export ASTM Format › ASTM Export Options|ASTM Export Directory	Bảng con	Export ASTM Format › ASTM Export Options	ASTM Export Directory		Thư mục xuất ASTM	Tùy chọn trong bảng con của lệnh Export ASTM Format		thu muc xuat astm astm export directory export astm format › astm export options
+Bảng con|Export ASTM Format › ASTM Export Options|Rule mode	Bảng con	Export ASTM Format › ASTM Export Options	Rule mode		Chế độ luật	Tùy chọn trong bảng con của lệnh Export ASTM Format		che do luat rule mode export astm format › astm export options
+Bảng con|Export ASTM Format › ASTM Export Options|All Sizes Precision	Bảng con	Export ASTM Format › ASTM Export Options	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Export ASTM Format		do chinh xac moi size all sizes precision export astm format › astm export options
+Bảng con|Export ASTM Format › ASTM Export Options|Add smoothing points	Bảng con	Export ASTM Format › ASTM Export Options	Add smoothing points		Thêm điểm làm trơn	Tùy chọn trong bảng con của lệnh Export ASTM Format		them diem lam tron add smoothing points export astm format › astm export options
+Bảng con|Export ASTM Format › ASTM Export Options|Generate information report	Bảng con	Export ASTM Format › ASTM Export Options	Generate information report		Tạo báo cáo thông tin	Tùy chọn trong bảng con của lệnh Export ASTM Format		tao bao cao thong tin generate information report export astm format › astm export options
+Bảng con|Export ASTM Format › ASTM Export Options|Unfolded Seam	Bảng con	Export ASTM Format › ASTM Export Options	Unfolded Seam		Đường may mở	Tùy chọn trong bảng con của lệnh Export ASTM Format		duong may mo unfolded seam export astm format › astm export options
+Bảng con|Model Validation|Validation->Plot	Bảng con	Model Validation	Validation->Plot		Kiểm định → in	Tùy chọn trong bảng con của lệnh Model Validation		kiem dinh → in validation->plot model validation
+Bảng con|Model Validation|Form Sheet as Validating	Bảng con	Model Validation	Form Sheet as Validating		Phiếu thông tin khi kiểm định	Tùy chọn trong bảng con của lệnh Model Validation		phieu thong tin khi kiem dinh form sheet as validating model validation
+Bảng con|Model Validation|Form Sheet as Saving	Bảng con	Model Validation	Form Sheet as Saving		Phiếu thông tin khi lưu	Tùy chọn trong bảng con của lệnh Model Validation		phieu thong tin khi luu form sheet as saving model validation
+Bảng con|Model Validation|Form Sheet as Saving Selection	Bảng con	Model Validation	Form Sheet as Saving Selection		Phiếu thông tin khi lưu phần chọn	Tùy chọn trong bảng con của lệnh Model Validation		phieu thong tin khi luu phan chon form sheet as saving selection model validation
+Bảng con|Model Validation|Flat Pattern File	Bảng con	Model Validation	Flat Pattern File		File rập phẳng	Tùy chọn trong bảng con của lệnh Model Validation		file rap phang flat pattern file model validation
+Bảng con|Model Validation|Piece File	Bảng con	Model Validation	Piece File		File chi tiết	Tùy chọn trong bảng con của lệnh Model Validation		file chi tiet piece file model validation
+Bảng con|Model Validation|Verify Notches (All Sizes)	Bảng con	Model Validation	Verify Notches (All Sizes)		Kiểm bấm (mọi size)	Tùy chọn trong bảng con của lệnh Model Validation		kiem bam (moi size) verify notches (all sizes) model validation
+Bảng con|Model Validation|Verify Notches Overlap	Bảng con	Model Validation	Verify Notches Overlap		Kiểm bấm chồng nhau	Tùy chọn trong bảng con của lệnh Model Validation		kiem bam chong nhau verify notches overlap model validation
+Bảng con|Model Validation|Verify Piece Articles	Bảng con	Model Validation	Verify Piece Articles		Kiểm article chi tiết	Tùy chọn trong bảng con của lệnh Model Validation		kiem article chi tiet verify piece articles model validation
+Bảng con|Model Validation|Verify Multi-Base Variants	Bảng con	Model Validation	Verify Multi-Base Variants		Kiểm biến thể nhiều size gốc	Tùy chọn trong bảng con của lệnh Model Validation		kiem bien the nhieu size goc verify multi-base variants model validation
+Bảng con|Model Validation|Verify CAM information	Bảng con	Model Validation	Verify CAM information		Kiểm tra thông tin CAM	Tùy chọn trong bảng con của lệnh Model Validation		kiem tra thong tin cam verify cam information model validation
+Bảng con|Model Validation|Verify Nesting Code	Bảng con	Model Validation	Verify Nesting Code		Kiểm mã chồng size	Tùy chọn trong bảng con của lệnh Model Validation		kiem ma chong size verify nesting code model validation
+Bảng con|Model Validation|Verify Invalid Matching Links	Bảng con	Model Validation	Verify Invalid Matching Links		Kiểm liên kết ghép lỗi	Tùy chọn trong bảng con của lệnh Model Validation		kiem lien ket ghep loi verify invalid matching links model validation
+Bảng con|Model Validation|Validation Leather	Bảng con	Model Validation	Validation Leather		Kiểm định da	Tùy chọn trong bảng con của lệnh Model Validation		kiem dinh da validation leather model validation
+Bảng con|Model Validation|Activate first knife action	Bảng con	Model Validation	Activate first knife action		Bật điểm dao cắt đầu tiên	Tùy chọn trong bảng con của lệnh Model Validation		bat diem dao cat dau tien activate first knife action model validation
+Bảng con|Model Validation|Quality Precision	Bảng con	Model Validation	Quality Precision		Độ chính xác chất lượng	Tùy chọn trong bảng con của lệnh Model Validation		do chinh xac chat luong quality precision model validation
+Bảng con|Model Validation|All Sizes Precision	Bảng con	Model Validation	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Model Validation		do chinh xac moi size all sizes precision model validation
+Bảng con|Model Validation|Variant File	Bảng con	Model Validation	Variant File		File biến thể	Tùy chọn trong bảng con của lệnh Model Validation		file bien the variant file model validation
+Bảng con|Model Validation|File by Size	Bảng con	Model Validation	File by Size		File theo size	Tùy chọn trong bảng con của lệnh Model Validation		file theo size file by size model validation
+Bảng con|Model Validation|HTML file	Bảng con	Model Validation	HTML file		File HTML	Tùy chọn trong bảng con của lệnh Model Validation		file html html file model validation
+Bảng con|Model Validation|Model Validation	Bảng con	Model Validation	Model Validation	V	Kiểm định mẫu	Tùy chọn trong bảng con của lệnh Model Validation		kiem dinh mau model validation model validation
+Bảng con|Model Validation|Model Validation Directory	Bảng con	Model Validation	Model Validation Directory		Thư mục kiểm định mẫu	Tùy chọn trong bảng con của lệnh Model Validation		thu muc kiem dinh mau model validation directory model validation
+Bảng con|Model Validation|Variant Validation Directory	Bảng con	Model Validation	Variant Validation Directory		Thư mục kiểm định biến thể	Tùy chọn trong bảng con của lệnh Model Validation		thu muc kiem dinh bien the variant validation directory model validation
+Bảng con|Model Validation|Mass Export Directory	Bảng con	Model Validation	Mass Export Directory		Thư mục xuất hàng loạt	Tùy chọn trong bảng con của lệnh Model Validation		thu muc xuat hang loat mass export directory model validation
+Bảng con|Model Validation|Upper Case .MDL	Bảng con	Model Validation	Upper Case .MDL		Tên .MDL viết hoa	Tùy chọn trong bảng con của lệnh Model Validation		ten .mdl viet hoa upper case .mdl model validation
+Bảng con|Model Validation|No message when validation file already exists	Bảng con	Model Validation	No message when validation file already exists		Không báo khi đã có file kiểm định	Tùy chọn trong bảng con của lệnh Model Validation		khong bao khi da co file kiem dinh no message when validation file already exists model validation
+Bảng con|Model Validation|Export AAMA Format	Bảng con	Model Validation	Export AAMA Format		Xuất định dạng AAMA	Tùy chọn trong bảng con của lệnh Model Validation		xuat dinh dang aama export aama format model validation
+Bảng con|Model Validation|Export ASTM Format	Bảng con	Model Validation	Export ASTM Format		Xuất định dạng ASTM	Tùy chọn trong bảng con của lệnh Model Validation		xuat dinh dang astm export astm format model validation
+Bảng con|Model Validation|Export GT Format	Bảng con	Model Validation	Export GT Format		Xuất định dạng GT	Tùy chọn trong bảng con của lệnh Model Validation		xuat dinh dang gt export gt format model validation
+Bảng con|Model Validation|Export LUMIERE Format	Bảng con	Model Validation	Export LUMIERE Format		Xuất định dạng LUMIERE	Tùy chọn trong bảng con của lệnh Model Validation		xuat dinh dang lumiere export lumiere format model validation
+Bảng con|Model Validation|Export TIIP Format	Bảng con	Model Validation	Export TIIP Format		Xuất định dạng TIIP	Tùy chọn trong bảng con của lệnh Model Validation		xuat dinh dang tiip export tiip format model validation
+Bảng con|Verify Notches Overlap › *TXT_COM_CONTROLE_CRANS_SUP|*TXT_ECART	Bảng con	Verify Notches Overlap › *TXT_COM_CONTROLE_CRANS_SUP	*TXT_ECART		Độ lệch	Tùy chọn trong bảng con của lệnh Verify Notches Overlap		do lech *txt_ecart verify notches overlap › *txt_com_controle_crans_sup
+Bảng con|Split Piece › Reference|Reference Save Directory	Bảng con	Split Piece › Reference	Reference Save Directory		Thư mục lưu tham chiếu	Tùy chọn trong bảng con của lệnh Split Piece		thu muc luu tham chieu reference save directory split piece › reference
+Bảng con|Split Piece › Reference|Flat Pattern mode	Bảng con	Split Piece › Reference	Flat Pattern mode		Chế độ rập phẳng	Tùy chọn trong bảng con của lệnh Split Piece		che do rap phang flat pattern mode split piece › reference
+Bảng con|Split Piece › Reference|Suppress warning	Bảng con	Split Piece › Reference	Suppress warning		Tắt cảnh báo	Tùy chọn trong bảng con của lệnh Split Piece		tat canh bao suppress warning split piece › reference
+Bảng con|Split Piece › Reference|Upper Case .MDL	Bảng con	Split Piece › Reference	Upper Case .MDL		Tên .MDL viết hoa	Tùy chọn trong bảng con của lệnh Split Piece		ten .mdl viet hoa upper case .mdl split piece › reference
+Bảng con|Split Model › Reference|Reference Save Directory	Bảng con	Split Model › Reference	Reference Save Directory		Thư mục lưu tham chiếu	Tùy chọn trong bảng con của lệnh Split Model		thu muc luu tham chieu reference save directory split model › reference
+Bảng con|Split Model › Reference|Model Save Directory	Bảng con	Split Model › Reference	Model Save Directory		Thư mục lưu mẫu	Tùy chọn trong bảng con của lệnh Split Model		thu muc luu mau model save directory split model › reference
+Bảng con|Split Model › Reference|Suppress warning	Bảng con	Split Model › Reference	Suppress warning		Tắt cảnh báo	Tùy chọn trong bảng con của lệnh Split Model		tat canh bao suppress warning split model › reference
+Bảng con|Split Model › Reference|Upper Case .MDL	Bảng con	Split Model › Reference	Upper Case .MDL		Tên .MDL viết hoa	Tùy chọn trong bảng con của lệnh Split Model		ten .mdl viet hoa upper case .mdl split model › reference
+Bảng con|Print Variants|Reduced Print	Bảng con	Print Variants	Reduced Print		In thu nhỏ	Tùy chọn trong bảng con của lệnh Print Variants		in thu nho reduced print print variants
+Bảng con|Selection Drawing › Plotter|Plotter	Bảng con	Selection Drawing › Plotter	Plotter		Máy vẽ	Tùy chọn trong bảng con của lệnh Selection Drawing		may ve plotter selection drawing › plotter
+Bảng con|Selection Drawing › Plotter|JustPrint Activities	Bảng con	Selection Drawing › Plotter	JustPrint Activities		Hoạt động JustPrint	Tùy chọn trong bảng con của lệnh Selection Drawing		hoat dong justprint justprint activities selection drawing › plotter
+Bảng con|Quit|Don't confirm quit	Bảng con	Quit	Don't confirm quit		Không hỏi khi thoát	Tùy chọn trong bảng con của lệnh Quit		khong hoi khi thoat don't confirm quit quit
+Bảng con|Text on Line › Text on Lines|Text Height	Bảng con	Text on Line › Text on Lines	Text Height	^~F6	Cỡ chữ	Tùy chọn trong bảng con của lệnh Text on Line		co chu text height text on line › text on lines
+Bảng con|Text on Fold|Text Height	Bảng con	Text on Fold	Text Height		Cỡ chữ	Tùy chọn trong bảng con của lệnh Text on Fold		co chu text height text on fold
+Bảng con|Undo › History|Nb. Undo	Bảng con	Undo › History	Nb. Undo		Số lần hoàn tác	Tùy chọn trong bảng con của lệnh Undo		so lan hoan tac nb. undo undo › history
+Bảng con|Undo › History|Zoom History	Bảng con	Undo › History	Zoom History		Lịch sử phóng to	Tùy chọn trong bảng con của lệnh Undo		lich su phong to zoom history undo › history
+Bảng con|Redo › History|Nb. Undo	Bảng con	Redo › History	Nb. Undo		Số lần hoàn tác	Tùy chọn trong bảng con của lệnh Redo		so lan hoan tac nb. undo redo › history
+Bảng con|Redo › History|Zoom History	Bảng con	Redo › History	Zoom History		Lịch sử phóng to	Tùy chọn trong bảng con của lệnh Redo		lich su phong to zoom history redo › history
+Bảng con|Copy › Copy Sheet|Flat-pattern only	Bảng con	Copy › Copy Sheet	Flat-pattern only		Chỉ rập phẳng	Tùy chọn trong bảng con của lệnh Copy		chi rap phang flat-pattern only copy › copy sheet
+Bảng con|Recenter › Focusing|Focusing on Sheet	Bảng con	Recenter › Focusing	Focusing on Sheet	%	Tập trung vào tờ	Tùy chọn trong bảng con của lệnh Recenter		tap trung vao to focusing on sheet recenter › focusing
+Bảng con|Recenter › Focusing|Focusing on Geometry	Bảng con	Recenter › Focusing	Focusing on Geometry	~Home	Tập trung vào hình	Tùy chọn trong bảng con của lệnh Recenter		tap trung vao hinh focusing on geometry recenter › focusing
+Bảng con|Recenter › Focusing|No Focus	Bảng con	Recenter › Focusing	No Focus		Không tập trung	Tùy chọn trong bảng con của lệnh Recenter		khong tap trung no focus recenter › focusing
+Bảng con|Next › Focusing|Focusing on Sheet	Bảng con	Next › Focusing	Focusing on Sheet	%	Tập trung vào tờ	Tùy chọn trong bảng con của lệnh Next		tap trung vao to focusing on sheet next › focusing
+Bảng con|Next › Focusing|Focusing on Geometry	Bảng con	Next › Focusing	Focusing on Geometry	~Home	Tập trung vào hình	Tùy chọn trong bảng con của lệnh Next		tap trung vao hinh focusing on geometry next › focusing
+Bảng con|Next › Focusing|No Focus	Bảng con	Next › Focusing	No Focus		Không tập trung	Tùy chọn trong bảng con của lệnh Next		khong tap trung no focus next › focusing
+Bảng con|Previous › Focusing|Focusing on Sheet	Bảng con	Previous › Focusing	Focusing on Sheet	%	Tập trung vào tờ	Tùy chọn trong bảng con của lệnh Previous		tap trung vao to focusing on sheet previous › focusing
+Bảng con|Previous › Focusing|Focusing on Geometry	Bảng con	Previous › Focusing	Focusing on Geometry	~Home	Tập trung vào hình	Tùy chọn trong bảng con của lệnh Previous		tap trung vao hinh focusing on geometry previous › focusing
+Bảng con|Previous › Focusing|No Focus	Bảng con	Previous › Focusing	No Focus		Không tập trung	Tùy chọn trong bảng con của lệnh Previous		khong tap trung no focus previous › focusing
+Bảng con|Create Corner Tool › Create Corner Tool...|Save Corner	Bảng con	Create Corner Tool › Create Corner Tool...	Save Corner		Lưu góc	Tùy chọn trong bảng con của lệnh Create Corner Tool		luu goc save corner create corner tool › create corner tool...
+Bảng con|Imprint|Cumulative	Bảng con	Imprint	Cumulative		Cộng dồn	Tùy chọn trong bảng con của lệnh Imprint		cong don cumulative imprint
+Bảng con|Grid|Grid Values	Bảng con	Grid	Grid Values		Giá trị lưới	Tùy chọn trong bảng con của lệnh Grid		gia tri luoi grid values grid
+Bảng con|Grid|Grid Gravity	Bảng con	Grid	Grid Gravity		Hút theo lưới	Tùy chọn trong bảng con của lệnh Grid		hut theo luoi grid gravity grid
+Bảng con|Verify Correspondence › Correspondence|Check Always	Bảng con	Verify Correspondence › Correspondence	Check Always		Luôn kiểm tra	Tùy chọn trong bảng con của lệnh Verify Correspondence		luon kiem tra check always verify correspondence › correspondence
+Bảng con|Links and constraints|Display Charts	Bảng con	Links and constraints	Display Charts		Hiện bảng thông số	Tùy chọn trong bảng con của lệnh Links and constraints		hien bang thong so display charts links and constraints
+Bảng con|Links and constraints|Measure Name Max. Length	Bảng con	Links and constraints	Measure Name Max. Length		Độ dài tối đa tên số đo	Tùy chọn trong bảng con của lệnh Links and constraints		do dai toi da ten so do measure name max. length links and constraints
+Bảng con|Insert|Apply to Displayed Layers	Bảng con	Insert	Apply to Displayed Layers		Áp dụng cho các lớp đang hiện	Tùy chọn trong bảng con của lệnh Insert		ap dung cho cac lop dang hien apply to displayed layers insert
+Bảng con|Erase|Apply to Displayed Layers	Bảng con	Erase	Apply to Displayed Layers		Áp dụng cho các lớp đang hiện	Tùy chọn trong bảng con của lệnh Erase		ap dung cho cac lop dang hien apply to displayed layers erase
+Bảng con|Isolate Sym. or Rot. Objects|Transfer to another layer	Bảng con	Isolate Sym. or Rot. Objects	Transfer to another layer		Chuyển sang lớp khác	Tùy chọn trong bảng con của lệnh Isolate Sym. or Rot. Objects		chuyen sang lop khac transfer to another layer isolate sym. or rot. objects
+Bảng con|View all Layers|For all displayed sheets	Bảng con	View all Layers	For all displayed sheets		Cho mọi tờ đang hiện	Tùy chọn trong bảng con của lệnh View all Layers		cho moi to dang hien for all displayed sheets view all layers
+Bảng con|Associat. Param. › Associated Parameters|Multi. Param. Box	Bảng con	Associat. Param. › Associated Parameters	Multi. Param. Box		Hộp nhiều tham số	Tùy chọn trong bảng con của lệnh Associat. Param.		hop nhieu tham so multi. param. box associat. param. › associated parameters
+Bảng con|Actu. Associat. Param. › Associated Parameters|Multi. Param. Box	Bảng con	Actu. Associat. Param. › Associated Parameters	Multi. Param. Box		Hộp nhiều tham số	Tùy chọn trong bảng con của lệnh Actu. Associat. Param.		hop nhieu tham so multi. param. box actu. associat. param. › associated parameters
+Bảng con|F1 › Developed Series|No Mark	Bảng con	F1 › Developed Series	No Mark		Không dấu	Tùy chọn trong bảng con của lệnh Developed Series		khong dau no mark f1 › developed series
+Bảng con|F1 › Developed Series|Mark Tools	Bảng con	F1 › Developed Series	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Developed Series		cong cu dau mark tools f1 › developed series
+Bảng con|F1 › Developed Series|Mark Tools #2	Bảng con	F1 › Developed Series	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Developed Series		cong cu dau mark tools f1 › developed series
+Bảng con|F1 › Developed Series|Mark Tools #3	Bảng con	F1 › Developed Series	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Developed Series		cong cu dau mark tools f1 › developed series
+Bảng con|F1 › Developed Series|Mark Tools #4	Bảng con	F1 › Developed Series	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Developed Series		cong cu dau mark tools f1 › developed series
+Bảng con|F1 › Developed Series|Motif Verti. Weft	Bảng con	F1 › Developed Series	Motif Verti. Weft		Họa tiết sợi ngang thẳng đứng	Tùy chọn trong bảng con của lệnh Developed Series		hoa tiet soi ngang thang dung motif verti. weft f1 › developed series
+Bảng con|F1 › Developed Series|Motif Horiz. Weft	Bảng con	F1 › Developed Series	Motif Horiz. Weft		Họa tiết sợi ngang nằm ngang	Tùy chọn trong bảng con của lệnh Developed Series		hoa tiet soi ngang nam ngang motif horiz. weft f1 › developed series
+Bảng con|F1 › Developed Series|Vert. Horiz. Weft	Bảng con	F1 › Developed Series	Vert. Horiz. Weft		Sợi ngang đứng/ngang	Tùy chọn trong bảng con của lệnh Developed Series		soi ngang dung/ngang vert. horiz. weft f1 › developed series
+Bảng con|F1 › Developed Series|Vertical Weft	Bảng con	F1 › Developed Series	Vertical Weft		Sợi ngang thẳng đứng	Tùy chọn trong bảng con của lệnh Developed Series		soi ngang thang dung vertical weft f1 › developed series
+Bảng con|F1 › Developed Series|Horizontal Weft	Bảng con	F1 › Developed Series	Horizontal Weft		Sợi ngang nằm ngang	Tùy chọn trong bảng con của lệnh Developed Series		soi ngang nam ngang horizontal weft f1 › developed series
+Bảng con|F1 › Developed Series|Default Motif Type	Bảng con	F1 › Developed Series	Default Motif Type		Kiểu họa tiết mặc định	Tùy chọn trong bảng con của lệnh Developed Series		kieu hoa tiet mac dinh default motif type f1 › developed series
+Bảng con|F1 › Developed Series|Put Notches on Developed Series	Bảng con	F1 › Developed Series	Put Notches on Developed Series		Đặt bấm trên chuỗi trải	Tùy chọn trong bảng con của lệnh Developed Series		dat bam tren chuoi trai put notches on developed series f1 › developed series
+Bảng con|F1 › Linked › Linked Point|No Mark	Bảng con	F1 › Linked › Linked Point	No Mark		Không dấu	Tùy chọn trong bảng con của lệnh Linked		khong dau no mark f1 › linked › linked point
+Bảng con|F1 › Linked › Linked Point|Mark Tools	Bảng con	F1 › Linked › Linked Point	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Linked		cong cu dau mark tools f1 › linked › linked point
+Bảng con|F1 › Linked › Linked Point|Mark Tools #2	Bảng con	F1 › Linked › Linked Point	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Linked		cong cu dau mark tools f1 › linked › linked point
+Bảng con|F1 › Linked › Linked Point|Mark Tools #3	Bảng con	F1 › Linked › Linked Point	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Linked		cong cu dau mark tools f1 › linked › linked point
+Bảng con|F1 › Linked › Linked Point|Mark Tools #4	Bảng con	F1 › Linked › Linked Point	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Linked		cong cu dau mark tools f1 › linked › linked point
+Bảng con|F1 › Linked › Linked Point|Motif Verti. Weft	Bảng con	F1 › Linked › Linked Point	Motif Verti. Weft		Họa tiết sợi ngang thẳng đứng	Tùy chọn trong bảng con của lệnh Linked		hoa tiet soi ngang thang dung motif verti. weft f1 › linked › linked point
+Bảng con|F1 › Linked › Linked Point|Motif Horiz. Weft	Bảng con	F1 › Linked › Linked Point	Motif Horiz. Weft		Họa tiết sợi ngang nằm ngang	Tùy chọn trong bảng con của lệnh Linked		hoa tiet soi ngang nam ngang motif horiz. weft f1 › linked › linked point
+Bảng con|F1 › Linked › Linked Point|Vert. Horiz. Weft	Bảng con	F1 › Linked › Linked Point	Vert. Horiz. Weft		Sợi ngang đứng/ngang	Tùy chọn trong bảng con của lệnh Linked		soi ngang dung/ngang vert. horiz. weft f1 › linked › linked point
+Bảng con|F1 › Linked › Linked Point|Vertical Weft	Bảng con	F1 › Linked › Linked Point	Vertical Weft		Sợi ngang thẳng đứng	Tùy chọn trong bảng con của lệnh Linked		soi ngang thang dung vertical weft f1 › linked › linked point
+Bảng con|F1 › Linked › Linked Point|Horizontal Weft	Bảng con	F1 › Linked › Linked Point	Horizontal Weft		Sợi ngang nằm ngang	Tùy chọn trong bảng con của lệnh Linked		soi ngang nam ngang horizontal weft f1 › linked › linked point
+Bảng con|F1 › Linked › Linked Point|Default Motif Type	Bảng con	F1 › Linked › Linked Point	Default Motif Type		Kiểu họa tiết mặc định	Tùy chọn trong bảng con của lệnh Linked		kieu hoa tiet mac dinh default motif type f1 › linked › linked point
+Bảng con|F1 › Linked › Linked Point|No line	Bảng con	F1 › Linked › Linked Point	No line		Không đường	Tùy chọn trong bảng con của lệnh Linked		khong duong no line f1 › linked › linked point
+Bảng con|F1 › Linked › Linked Point|Bezier	Bảng con	F1 › Linked › Linked Point	Bezier		Đường cong Bezier	Tùy chọn trong bảng con của lệnh Linked		duong cong bezier bezier f1 › linked › linked point
+Bảng con|F1 › Linked › Linked Point|Semicircular	Bảng con	F1 › Linked › Linked Point	Semicircular		Nửa đường tròn	Tùy chọn trong bảng con của lệnh Linked		nua duong tron semicircular f1 › linked › linked point
+Bảng con|F1 › Relative point › Marking|No Mark	Bảng con	F1 › Relative point › Marking	No Mark		Không dấu	Tùy chọn trong bảng con của lệnh Relative point		khong dau no mark f1 › relative point › marking
+Bảng con|F1 › Relative point › Marking|Mark Tools	Bảng con	F1 › Relative point › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Relative point		cong cu dau mark tools f1 › relative point › marking
+Bảng con|F1 › Relative point › Marking|Mark Tools #2	Bảng con	F1 › Relative point › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Relative point		cong cu dau mark tools f1 › relative point › marking
+Bảng con|F1 › Relative point › Marking|Mark Tools #3	Bảng con	F1 › Relative point › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Relative point		cong cu dau mark tools f1 › relative point › marking
+Bảng con|F1 › Relative point › Marking|Mark Tools #4	Bảng con	F1 › Relative point › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Relative point		cong cu dau mark tools f1 › relative point › marking
+Bảng con|F1 › Relative point › Marking|Motif Verti. Weft	Bảng con	F1 › Relative point › Marking	Motif Verti. Weft		Họa tiết sợi ngang thẳng đứng	Tùy chọn trong bảng con của lệnh Relative point		hoa tiet soi ngang thang dung motif verti. weft f1 › relative point › marking
+Bảng con|F1 › Relative point › Marking|Motif Horiz. Weft	Bảng con	F1 › Relative point › Marking	Motif Horiz. Weft		Họa tiết sợi ngang nằm ngang	Tùy chọn trong bảng con của lệnh Relative point		hoa tiet soi ngang nam ngang motif horiz. weft f1 › relative point › marking
+Bảng con|F1 › Relative point › Marking|Vert. Horiz. Weft	Bảng con	F1 › Relative point › Marking	Vert. Horiz. Weft		Sợi ngang đứng/ngang	Tùy chọn trong bảng con của lệnh Relative point		soi ngang dung/ngang vert. horiz. weft f1 › relative point › marking
+Bảng con|F1 › Relative point › Marking|Vertical Weft	Bảng con	F1 › Relative point › Marking	Vertical Weft		Sợi ngang thẳng đứng	Tùy chọn trong bảng con của lệnh Relative point		soi ngang thang dung vertical weft f1 › relative point › marking
+Bảng con|F1 › Relative point › Marking|Horizontal Weft	Bảng con	F1 › Relative point › Marking	Horizontal Weft		Sợi ngang nằm ngang	Tùy chọn trong bảng con của lệnh Relative point		soi ngang nam ngang horizontal weft f1 › relative point › marking
+Bảng con|F1 › Relative point › Marking|Default Motif Type	Bảng con	F1 › Relative point › Marking	Default Motif Type		Kiểu họa tiết mặc định	Tùy chọn trong bảng con của lệnh Relative point		kieu hoa tiet mac dinh default motif type f1 › relative point › marking
+Bảng con|F1 › Division › Marking|No Mark	Bảng con	F1 › Division › Marking	No Mark		Không dấu	Tùy chọn trong bảng con của lệnh Division		khong dau no mark f1 › division › marking
+Bảng con|F1 › Division › Marking|Mark Tools	Bảng con	F1 › Division › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Division		cong cu dau mark tools f1 › division › marking
+Bảng con|F1 › Division › Marking|Mark Tools #2	Bảng con	F1 › Division › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Division		cong cu dau mark tools f1 › division › marking
+Bảng con|F1 › Division › Marking|Mark Tools #3	Bảng con	F1 › Division › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Division		cong cu dau mark tools f1 › division › marking
+Bảng con|F1 › Division › Marking|Mark Tools #4	Bảng con	F1 › Division › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Division		cong cu dau mark tools f1 › division › marking
+Bảng con|F1 › Division › Marking|Motif Verti. Weft	Bảng con	F1 › Division › Marking	Motif Verti. Weft		Họa tiết sợi ngang thẳng đứng	Tùy chọn trong bảng con của lệnh Division		hoa tiet soi ngang thang dung motif verti. weft f1 › division › marking
+Bảng con|F1 › Division › Marking|Motif Horiz. Weft	Bảng con	F1 › Division › Marking	Motif Horiz. Weft		Họa tiết sợi ngang nằm ngang	Tùy chọn trong bảng con của lệnh Division		hoa tiet soi ngang nam ngang motif horiz. weft f1 › division › marking
+Bảng con|F1 › Division › Marking|Vert. Horiz. Weft	Bảng con	F1 › Division › Marking	Vert. Horiz. Weft		Sợi ngang đứng/ngang	Tùy chọn trong bảng con của lệnh Division		soi ngang dung/ngang vert. horiz. weft f1 › division › marking
+Bảng con|F1 › Division › Marking|Vertical Weft	Bảng con	F1 › Division › Marking	Vertical Weft		Sợi ngang thẳng đứng	Tùy chọn trong bảng con của lệnh Division		soi ngang thang dung vertical weft f1 › division › marking
+Bảng con|F1 › Division › Marking|Horizontal Weft	Bảng con	F1 › Division › Marking	Horizontal Weft		Sợi ngang nằm ngang	Tùy chọn trong bảng con của lệnh Division		soi ngang nam ngang horizontal weft f1 › division › marking
+Bảng con|F1 › Division › Marking|Default Motif Type	Bảng con	F1 › Division › Marking	Default Motif Type		Kiểu họa tiết mặc định	Tùy chọn trong bảng con của lệnh Division		kieu hoa tiet mac dinh default motif type f1 › division › marking
+Bảng con|F1 › Straight › Constraint on Created Points|Maximum Constraint	Bảng con	F1 › Straight › Constraint on Created Points	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Straight		rang buoc toi da maximum constraint f1 › straight › constraint on created points
+Bảng con|F1 › Straight › Constraint on Created Points|Magnetism	Bảng con	F1 › Straight › Constraint on Created Points	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Straight		hut diem (nam cham) magnetism f1 › straight › constraint on created points
+Bảng con|F1 › Straight › Constraint on Created Points|No Constraint	Bảng con	F1 › Straight › Constraint on Created Points	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Straight		khong rang buoc no constraint f1 › straight › constraint on created points
+Bảng con|F1 › Parallel › Parall./Sym./Slanted|Curve with Constraint	Bảng con	F1 › Parallel › Parall./Sym./Slanted	Curve with Constraint		Đường có ràng buộc	Tùy chọn trong bảng con của lệnh Parallel		duong co rang buoc curve with constraint f1 › parallel › parall./sym./slanted
+Bảng con|F1 › Parallel › Parall./Sym./Slanted|All Sizes Precision	Bảng con	F1 › Parallel › Parall./Sym./Slanted	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Parallel		do chinh xac moi size all sizes precision f1 › parallel › parall./sym./slanted
+Bảng con|F1 › Slanted › Parall./Sym./Slanted|Curve with Constraint	Bảng con	F1 › Slanted › Parall./Sym./Slanted	Curve with Constraint		Đường có ràng buộc	Tùy chọn trong bảng con của lệnh Slanted		duong co rang buoc curve with constraint f1 › slanted › parall./sym./slanted
+Bảng con|F1 › Slanted › Parall./Sym./Slanted|All Sizes Precision	Bảng con	F1 › Slanted › Parall./Sym./Slanted	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Slanted		do chinh xac moi size all sizes precision f1 › slanted › parall./sym./slanted
+Bảng con|F1 › Bezier › Constraint on Created Points|Maximum Constraint	Bảng con	F1 › Bezier › Constraint on Created Points	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Bezier		rang buoc toi da maximum constraint f1 › bezier › constraint on created points
+Bảng con|F1 › Bezier › Constraint on Created Points|Magnetism	Bảng con	F1 › Bezier › Constraint on Created Points	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Bezier		hut diem (nam cham) magnetism f1 › bezier › constraint on created points
+Bảng con|F1 › Bezier › Constraint on Created Points|No Constraint	Bảng con	F1 › Bezier › Constraint on Created Points	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Bezier		khong rang buoc no constraint f1 › bezier › constraint on created points
+Bảng con|F1 › Semicircular › Constraint on Created Points|Maximum Constraint	Bảng con	F1 › Semicircular › Constraint on Created Points	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Semicircular		rang buoc toi da maximum constraint f1 › semicircular › constraint on created points
+Bảng con|F1 › Semicircular › Constraint on Created Points|Magnetism	Bảng con	F1 › Semicircular › Constraint on Created Points	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Semicircular		hut diem (nam cham) magnetism f1 › semicircular › constraint on created points
+Bảng con|F1 › Semicircular › Constraint on Created Points|No Constraint	Bảng con	F1 › Semicircular › Constraint on Created Points	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Semicircular		khong rang buoc no constraint f1 › semicircular › constraint on created points
+Bảng con|F1 › Trace › Digit. Param.|Digit. Precision	Bảng con	F1 › Trace › Digit. Param.	Digit. Precision		Độ chính xác số hóa	Tùy chọn trong bảng con của lệnh Trace		do chinh xac so hoa digit. precision f1 › trace › digit. param.
+Bảng con|F1 › Trace › Digit. Param.|Digit. Bezier c.	Bảng con	F1 › Trace › Digit. Param.	Digit. Bezier c.		Số hóa đường Bezier	Tùy chọn trong bảng con của lệnh Trace		so hoa duong bezier digit. bezier c. f1 › trace › digit. param.
+Bảng con|F1 › Trace › Digit. Param.|No Flat Pat.	Bảng con	F1 › Trace › Digit. Param.	No Flat Pat.		Không rập phẳng	Tùy chọn trong bảng con của lệnh Trace		khong rap phang no flat pat. f1 › trace › digit. param.
+Bảng con|F1 › Trace › Digit. Param.|Select Digit.	Bảng con	F1 › Trace › Digit. Param.	Select Digit.		Chọn bàn số hoá	Tùy chọn trong bảng con của lệnh Trace		chon ban so hoa select digit. f1 › trace › digit. param.
+Bảng con|F1 › Trace › Digit. Param.|Grab Digit.	Bảng con	F1 › Trace › Digit. Param.	Grab Digit.		Lấy bàn số hoá	Tùy chọn trong bảng con của lệnh Trace		lay ban so hoa grab digit. f1 › trace › digit. param.
+Bảng con|F1 › Trace › Digit. Param.|Grab Button Box	Bảng con	F1 › Trace › Digit. Param.	Grab Button Box		Lấy hộp nút	Tùy chọn trong bảng con của lệnh Trace		lay hop nut grab button box f1 › trace › digit. param.
+Bảng con|F1 › Symmetrize › Parall./Sym./Slanted|Curve with Constraint	Bảng con	F1 › Symmetrize › Parall./Sym./Slanted	Curve with Constraint		Đường có ràng buộc	Tùy chọn trong bảng con của lệnh Symmetrize		duong co rang buoc curve with constraint f1 › symmetrize › parall./sym./slanted
+Bảng con|F1 › Symmetrize › Parall./Sym./Slanted|All Sizes Precision	Bảng con	F1 › Symmetrize › Parall./Sym./Slanted	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Symmetrize		do chinh xac moi size all sizes precision f1 › symmetrize › parall./sym./slanted
+Bảng con|F1 › Symmetrize › Parall./Sym./Slanted|Isolate in current working layer	Bảng con	F1 › Symmetrize › Parall./Sym./Slanted	Isolate in current working layer		Tách vào lớp đang làm	Tùy chọn trong bảng con của lệnh Symmetrize		tach vao lop dang lam isolate in current working layer f1 › symmetrize › parall./sym./slanted
+Bảng con|F1 › Rot. Axis › Constraint on Created Points|Curve with Constraint	Bảng con	F1 › Rot. Axis › Constraint on Created Points	Curve with Constraint		Đường có ràng buộc	Tùy chọn trong bảng con của lệnh Rot. Axis		duong co rang buoc curve with constraint f1 › rot. axis › constraint on created points
+Bảng con|F1 › Rot. Axis › Constraint on Created Points|Maximum Constraint	Bảng con	F1 › Rot. Axis › Constraint on Created Points	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Rot. Axis		rang buoc toi da maximum constraint f1 › rot. axis › constraint on created points
+Bảng con|F1 › Rot. Axis › Constraint on Created Points|Magnetism	Bảng con	F1 › Rot. Axis › Constraint on Created Points	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Rot. Axis		hut diem (nam cham) magnetism f1 › rot. axis › constraint on created points
+Bảng con|F1 › Rot. Axis › Constraint on Created Points|No Constraint	Bảng con	F1 › Rot. Axis › Constraint on Created Points	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Rot. Axis		khong rang buoc no constraint f1 › rot. axis › constraint on created points
+Bảng con|F1 › Rot. Axis › Constraint on Created Points|Add to Measurement Chart	Bảng con	F1 › Rot. Axis › Constraint on Created Points	Add to Measurement Chart		Thêm vào bảng thông số	Tùy chọn trong bảng con của lệnh Rot. Axis		them vao bang thong so add to measurement chart f1 › rot. axis › constraint on created points
+Bảng con|F1 › Rot. Axis › Constraint on Created Points|Name Result Measure	Bảng con	F1 › Rot. Axis › Constraint on Created Points	Name Result Measure		Đặt tên số đo kết quả	Tùy chọn trong bảng con của lệnh Rot. Axis		dat ten so do ket qua name result measure f1 › rot. axis › constraint on created points
+Bảng con|F1 › Rotate › Parall./Sym./Slanted|Curve with Constraint	Bảng con	F1 › Rotate › Parall./Sym./Slanted	Curve with Constraint		Đường có ràng buộc	Tùy chọn trong bảng con của lệnh Rotate		duong co rang buoc curve with constraint f1 › rotate › parall./sym./slanted
+Bảng con|F1 › Rotate › Parall./Sym./Slanted|All Sizes Precision	Bảng con	F1 › Rotate › Parall./Sym./Slanted	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Rotate		do chinh xac moi size all sizes precision f1 › rotate › parall./sym./slanted
+Bảng con|F1 › Rotate › Parall./Sym./Slanted|Isolate in current working layer	Bảng con	F1 › Rotate › Parall./Sym./Slanted	Isolate in current working layer		Tách vào lớp đang làm	Tùy chọn trong bảng con của lệnh Rotate		tach vao lop dang lam isolate in current working layer f1 › rotate › parall./sym./slanted
+Bảng con|F1 › Duplicate|Add to Working Layer	Bảng con	F1 › Duplicate	Add to Working Layer		Thêm vào lớp đang làm	Tùy chọn trong bảng con của lệnh Duplicate		them vao lop dang lam add to working layer f1 › duplicate
+Bảng con|F1 › Duplicate|Insert into Working Layer Only	Bảng con	F1 › Duplicate	Insert into Working Layer Only		Chỉ chèn vào lớp đang làm	Tùy chọn trong bảng con của lệnh Duplicate		chi chen vao lop dang lam insert into working layer only f1 › duplicate
+Bảng con|F1 › Sequence Division|Put Notches on Sequence	Bảng con	F1 › Sequence Division	Put Notches on Sequence		Đặt bấm theo chuỗi	Tùy chọn trong bảng con của lệnh Sequence Division		dat bam theo chuoi put notches on sequence f1 › sequence division
+Bảng con|F1 › Digit › Digit. Param.|Digit. Precision	Bảng con	F1 › Digit › Digit. Param.	Digit. Precision		Độ chính xác số hóa	Tùy chọn trong bảng con của lệnh Digit		do chinh xac so hoa digit. precision f1 › digit › digit. param.
+Bảng con|F1 › Digit › Digit. Param.|Digit. Bezier c.	Bảng con	F1 › Digit › Digit. Param.	Digit. Bezier c.		Số hóa đường Bezier	Tùy chọn trong bảng con của lệnh Digit		so hoa duong bezier digit. bezier c. f1 › digit › digit. param.
+Bảng con|F1 › Digit › Digit. Param.|No Flat Pat.	Bảng con	F1 › Digit › Digit. Param.	No Flat Pat.		Không rập phẳng	Tùy chọn trong bảng con của lệnh Digit		khong rap phang no flat pat. f1 › digit › digit. param.
+Bảng con|F1 › Digit › Digit. Param.|Select Digit.	Bảng con	F1 › Digit › Digit. Param.	Select Digit.		Chọn bàn số hoá	Tùy chọn trong bảng con của lệnh Digit		chon ban so hoa select digit. f1 › digit › digit. param.
+Bảng con|F1 › Digit › Digit. Param.|Grab Digit.	Bảng con	F1 › Digit › Digit. Param.	Grab Digit.		Lấy bàn số hoá	Tùy chọn trong bảng con của lệnh Digit		lay ban so hoa grab digit. f1 › digit › digit. param.
+Bảng con|F1 › Digit › Digit. Param.|Grab Button Box	Bảng con	F1 › Digit › Digit. Param.	Grab Button Box		Lấy hộp nút	Tùy chọn trong bảng con của lệnh Digit		lay hop nut grab button box f1 › digit › digit. param.
+Bảng con|F1 › Recover Digit. › Digit. Param.|Digit. Precision	Bảng con	F1 › Recover Digit. › Digit. Param.	Digit. Precision		Độ chính xác số hóa	Tùy chọn trong bảng con của lệnh Recover Digit.		do chinh xac so hoa digit. precision f1 › recover digit. › digit. param.
+Bảng con|F1 › Recover Digit. › Digit. Param.|Digit. Bezier c.	Bảng con	F1 › Recover Digit. › Digit. Param.	Digit. Bezier c.		Số hóa đường Bezier	Tùy chọn trong bảng con của lệnh Recover Digit.		so hoa duong bezier digit. bezier c. f1 › recover digit. › digit. param.
+Bảng con|F1 › Recover Digit. › Digit. Param.|No Flat Pat.	Bảng con	F1 › Recover Digit. › Digit. Param.	No Flat Pat.		Không rập phẳng	Tùy chọn trong bảng con của lệnh Recover Digit.		khong rap phang no flat pat. f1 › recover digit. › digit. param.
+Bảng con|F1 › Recover Digit. › Digit. Param.|Select Digit.	Bảng con	F1 › Recover Digit. › Digit. Param.	Select Digit.		Chọn bàn số hoá	Tùy chọn trong bảng con của lệnh Recover Digit.		chon ban so hoa select digit. f1 › recover digit. › digit. param.
+Bảng con|F1 › Recover Digit. › Digit. Param.|Grab Digit.	Bảng con	F1 › Recover Digit. › Digit. Param.	Grab Digit.		Lấy bàn số hoá	Tùy chọn trong bảng con của lệnh Recover Digit.		lay ban so hoa grab digit. f1 › recover digit. › digit. param.
+Bảng con|F1 › Recover Digit. › Digit. Param.|Grab Button Box	Bảng con	F1 › Recover Digit. › Digit. Param.	Grab Button Box		Lấy hộp nút	Tùy chọn trong bảng con của lệnh Recover Digit.		lay hop nut grab button box f1 › recover digit. › digit. param.
+Bảng con|F2 › Orientation › Constraint on Created Points|Maximum Constraint	Bảng con	F2 › Orientation › Constraint on Created Points	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Orientation		rang buoc toi da maximum constraint f2 › orientation › constraint on created points
+Bảng con|F2 › Orientation › Constraint on Created Points|Magnetism	Bảng con	F2 › Orientation › Constraint on Created Points	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Orientation		hut diem (nam cham) magnetism f2 › orientation › constraint on created points
+Bảng con|F2 › Orientation › Constraint on Created Points|No Constraint	Bảng con	F2 › Orientation › Constraint on Created Points	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Orientation		khong rang buoc no constraint f2 › orientation › constraint on created points
+Bảng con|F2 › Marking|No Mark	Bảng con	F2 › Marking	No Mark		Không dấu	Tùy chọn trong bảng con của lệnh Marking		khong dau no mark f2 › marking
+Bảng con|F2 › Marking|Mark Tools	Bảng con	F2 › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Marking		cong cu dau mark tools f2 › marking
+Bảng con|F2 › Marking|Mark Tools #2	Bảng con	F2 › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Marking		cong cu dau mark tools f2 › marking
+Bảng con|F2 › Marking|Mark Tools #3	Bảng con	F2 › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Marking		cong cu dau mark tools f2 › marking
+Bảng con|F2 › Marking|Mark Tools #4	Bảng con	F2 › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Marking		cong cu dau mark tools f2 › marking
+Bảng con|F2 › Marking|Motif Verti. Weft	Bảng con	F2 › Marking	Motif Verti. Weft		Họa tiết sợi ngang thẳng đứng	Tùy chọn trong bảng con của lệnh Marking		hoa tiet soi ngang thang dung motif verti. weft f2 › marking
+Bảng con|F2 › Marking|Motif Horiz. Weft	Bảng con	F2 › Marking	Motif Horiz. Weft		Họa tiết sợi ngang nằm ngang	Tùy chọn trong bảng con của lệnh Marking		hoa tiet soi ngang nam ngang motif horiz. weft f2 › marking
+Bảng con|F2 › Marking|Vert. Horiz. Weft	Bảng con	F2 › Marking	Vert. Horiz. Weft		Sợi ngang đứng/ngang	Tùy chọn trong bảng con của lệnh Marking		soi ngang dung/ngang vert. horiz. weft f2 › marking
+Bảng con|F2 › Marking|Vertical Weft	Bảng con	F2 › Marking	Vertical Weft		Sợi ngang thẳng đứng	Tùy chọn trong bảng con của lệnh Marking		soi ngang thang dung vertical weft f2 › marking
+Bảng con|F2 › Marking|Horizontal Weft	Bảng con	F2 › Marking	Horizontal Weft		Sợi ngang nằm ngang	Tùy chọn trong bảng con của lệnh Marking		soi ngang nam ngang horizontal weft f2 › marking
+Bảng con|F2 › Marking|Default Motif Type	Bảng con	F2 › Marking	Default Motif Type		Kiểu họa tiết mặc định	Tùy chọn trong bảng con của lệnh Marking		kieu hoa tiet mac dinh default motif type f2 › marking
+Bảng con|F2 › Grain/Cross Marking › Marking|No Mark	Bảng con	F2 › Grain/Cross Marking › Marking	No Mark		Không dấu	Tùy chọn trong bảng con của lệnh Grain/Cross Marking		khong dau no mark f2 › grain/cross marking › marking
+Bảng con|F2 › Grain/Cross Marking › Marking|Mark Tools	Bảng con	F2 › Grain/Cross Marking › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Grain/Cross Marking		cong cu dau mark tools f2 › grain/cross marking › marking
+Bảng con|F2 › Grain/Cross Marking › Marking|Mark Tools #2	Bảng con	F2 › Grain/Cross Marking › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Grain/Cross Marking		cong cu dau mark tools f2 › grain/cross marking › marking
+Bảng con|F2 › Grain/Cross Marking › Marking|Mark Tools #3	Bảng con	F2 › Grain/Cross Marking › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Grain/Cross Marking		cong cu dau mark tools f2 › grain/cross marking › marking
+Bảng con|F2 › Grain/Cross Marking › Marking|Mark Tools #4	Bảng con	F2 › Grain/Cross Marking › Marking	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Grain/Cross Marking		cong cu dau mark tools f2 › grain/cross marking › marking
+Bảng con|F2 › Grain/Cross Marking › Marking|Motif Verti. Weft	Bảng con	F2 › Grain/Cross Marking › Marking	Motif Verti. Weft		Họa tiết sợi ngang thẳng đứng	Tùy chọn trong bảng con của lệnh Grain/Cross Marking		hoa tiet soi ngang thang dung motif verti. weft f2 › grain/cross marking › marking
+Bảng con|F2 › Grain/Cross Marking › Marking|Motif Horiz. Weft	Bảng con	F2 › Grain/Cross Marking › Marking	Motif Horiz. Weft		Họa tiết sợi ngang nằm ngang	Tùy chọn trong bảng con của lệnh Grain/Cross Marking		hoa tiet soi ngang nam ngang motif horiz. weft f2 › grain/cross marking › marking
+Bảng con|F2 › Grain/Cross Marking › Marking|Vert. Horiz. Weft	Bảng con	F2 › Grain/Cross Marking › Marking	Vert. Horiz. Weft		Sợi ngang đứng/ngang	Tùy chọn trong bảng con của lệnh Grain/Cross Marking		soi ngang dung/ngang vert. horiz. weft f2 › grain/cross marking › marking
+Bảng con|F2 › Grain/Cross Marking › Marking|Vertical Weft	Bảng con	F2 › Grain/Cross Marking › Marking	Vertical Weft		Sợi ngang thẳng đứng	Tùy chọn trong bảng con của lệnh Grain/Cross Marking		soi ngang thang dung vertical weft f2 › grain/cross marking › marking
+Bảng con|F2 › Grain/Cross Marking › Marking|Horizontal Weft	Bảng con	F2 › Grain/Cross Marking › Marking	Horizontal Weft		Sợi ngang nằm ngang	Tùy chọn trong bảng con của lệnh Grain/Cross Marking		soi ngang nam ngang horizontal weft f2 › grain/cross marking › marking
+Bảng con|F2 › Grain/Cross Marking › Marking|Default Motif Type	Bảng con	F2 › Grain/Cross Marking › Marking	Default Motif Type		Kiểu họa tiết mặc định	Tùy chọn trong bảng con của lệnh Grain/Cross Marking		kieu hoa tiet mac dinh default motif type f2 › grain/cross marking › marking
+Bảng con|F2 › Rectangle › Constraint on Created Points|Maximum Constraint	Bảng con	F2 › Rectangle › Constraint on Created Points	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Rectangle		rang buoc toi da maximum constraint f2 › rectangle › constraint on created points
+Bảng con|F2 › Rectangle › Constraint on Created Points|Magnetism	Bảng con	F2 › Rectangle › Constraint on Created Points	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Rectangle		hut diem (nam cham) magnetism f2 › rectangle › constraint on created points
+Bảng con|F2 › Rectangle › Constraint on Created Points|No Constraint	Bảng con	F2 › Rectangle › Constraint on Created Points	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Rectangle		khong rang buoc no constraint f2 › rectangle › constraint on created points
+Bảng con|F2 › Circle|Curve with Constraint	Bảng con	F2 › Circle	Curve with Constraint		Đường có ràng buộc	Tùy chọn trong bảng con của lệnh Circle		duong co rang buoc curve with constraint f2 › circle
+Bảng con|F2 › Circle|No Mark	Bảng con	F2 › Circle	No Mark		Không dấu	Tùy chọn trong bảng con của lệnh Circle		khong dau no mark f2 › circle
+Bảng con|F2 › Circle|Mark Tools	Bảng con	F2 › Circle	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Circle		cong cu dau mark tools f2 › circle
+Bảng con|F2 › Circle|Mark Tools #2	Bảng con	F2 › Circle	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Circle		cong cu dau mark tools f2 › circle
+Bảng con|F2 › Circle|Mark Tools #3	Bảng con	F2 › Circle	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Circle		cong cu dau mark tools f2 › circle
+Bảng con|F2 › Circle|Mark Tools #4	Bảng con	F2 › Circle	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Circle		cong cu dau mark tools f2 › circle
+Bảng con|F2 › Circle|Motif Verti. Weft	Bảng con	F2 › Circle	Motif Verti. Weft		Họa tiết sợi ngang thẳng đứng	Tùy chọn trong bảng con của lệnh Circle		hoa tiet soi ngang thang dung motif verti. weft f2 › circle
+Bảng con|F2 › Circle|Motif Horiz. Weft	Bảng con	F2 › Circle	Motif Horiz. Weft		Họa tiết sợi ngang nằm ngang	Tùy chọn trong bảng con của lệnh Circle		hoa tiet soi ngang nam ngang motif horiz. weft f2 › circle
+Bảng con|F2 › Circle|Vert. Horiz. Weft	Bảng con	F2 › Circle	Vert. Horiz. Weft		Sợi ngang đứng/ngang	Tùy chọn trong bảng con của lệnh Circle		soi ngang dung/ngang vert. horiz. weft f2 › circle
+Bảng con|F2 › Circle|Vertical Weft	Bảng con	F2 › Circle	Vertical Weft		Sợi ngang thẳng đứng	Tùy chọn trong bảng con của lệnh Circle		soi ngang thang dung vertical weft f2 › circle
+Bảng con|F2 › Circle|Horizontal Weft	Bảng con	F2 › Circle	Horizontal Weft		Sợi ngang nằm ngang	Tùy chọn trong bảng con của lệnh Circle		soi ngang nam ngang horizontal weft f2 › circle
+Bảng con|F2 › Circle|Default Motif Type	Bảng con	F2 › Circle	Default Motif Type		Kiểu họa tiết mặc định	Tùy chọn trong bảng con của lệnh Circle		kieu hoa tiet mac dinh default motif type f2 › circle
+Bảng con|F2 › Circle|Maximum Constraint	Bảng con	F2 › Circle	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Circle		rang buoc toi da maximum constraint f2 › circle
+Bảng con|F2 › Circle|Magnetism	Bảng con	F2 › Circle	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Circle		hut diem (nam cham) magnetism f2 › circle
+Bảng con|F2 › Circle|No Constraint	Bảng con	F2 › Circle	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Circle		khong rang buoc no constraint f2 › circle
+Bảng con|F2 › Oval › Constraint on Created Points|Maximum Constraint	Bảng con	F2 › Oval › Constraint on Created Points	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Oval		rang buoc toi da maximum constraint f2 › oval › constraint on created points
+Bảng con|F2 › Oval › Constraint on Created Points|Magnetism	Bảng con	F2 › Oval › Constraint on Created Points	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Oval		hut diem (nam cham) magnetism f2 › oval › constraint on created points
+Bảng con|F2 › Oval › Constraint on Created Points|No Constraint	Bảng con	F2 › Oval › Constraint on Created Points	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Oval		khong rang buoc no constraint f2 › oval › constraint on created points
+Bảng con|F2 › Slotted Hole|Curve with Constraint	Bảng con	F2 › Slotted Hole	Curve with Constraint		Đường có ràng buộc	Tùy chọn trong bảng con của lệnh Slotted Hole		duong co rang buoc curve with constraint f2 › slotted hole
+Bảng con|F2 › Slotted Hole|Maximum Constraint	Bảng con	F2 › Slotted Hole	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Slotted Hole		rang buoc toi da maximum constraint f2 › slotted hole
+Bảng con|F2 › Slotted Hole|Magnetism	Bảng con	F2 › Slotted Hole	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Slotted Hole		hut diem (nam cham) magnetism f2 › slotted hole
+Bảng con|F2 › Slotted Hole|No Constraint	Bảng con	F2 › Slotted Hole	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Slotted Hole		khong rang buoc no constraint f2 › slotted hole
+Bảng con|F2 › Arc Arrow › Constraint on Created Points|Maximum Constraint	Bảng con	F2 › Arc Arrow › Constraint on Created Points	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Arc Arrow		rang buoc toi da maximum constraint f2 › arc arrow › constraint on created points
+Bảng con|F2 › Arc Arrow › Constraint on Created Points|Magnetism	Bảng con	F2 › Arc Arrow › Constraint on Created Points	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Arc Arrow		hut diem (nam cham) magnetism f2 › arc arrow › constraint on created points
+Bảng con|F2 › Arc Arrow › Constraint on Created Points|No Constraint	Bảng con	F2 › Arc Arrow › Constraint on Created Points	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Arc Arrow		khong rang buoc no constraint f2 › arc arrow › constraint on created points
+Bảng con|F2 › Arc Radius › Constraint on Created Points|Maximum Constraint	Bảng con	F2 › Arc Radius › Constraint on Created Points	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Arc Radius		rang buoc toi da maximum constraint f2 › arc radius › constraint on created points
+Bảng con|F2 › Arc Radius › Constraint on Created Points|Magnetism	Bảng con	F2 › Arc Radius › Constraint on Created Points	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Arc Radius		hut diem (nam cham) magnetism f2 › arc radius › constraint on created points
+Bảng con|F2 › Arc Radius › Constraint on Created Points|No Constraint	Bảng con	F2 › Arc Radius › Constraint on Created Points	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Arc Radius		khong rang buoc no constraint f2 › arc radius › constraint on created points
+Bảng con|F2 › Tangent Arc|Curve with Constraint	Bảng con	F2 › Tangent Arc	Curve with Constraint		Đường có ràng buộc	Tùy chọn trong bảng con của lệnh Tangent Arc		duong co rang buoc curve with constraint f2 › tangent arc
+Bảng con|F3 › Move › Move/Stretch.|Basic Size Movement	Bảng con	F3 › Move › Move/Stretch.	Basic Size Movement		Dời size gốc	Tùy chọn trong bảng con của lệnh Move		doi size goc basic size movement f3 › move › move/stretch.
+Bảng con|F3 › Move › Move/Stretch.|Size by Size Movement	Bảng con	F3 › Move › Move/Stretch.	Size by Size Movement		Dời từng size	Tùy chọn trong bảng con của lệnh Move		doi tung size size by size movement f3 › move › move/stretch.
+Bảng con|F3 › Move › Move/Stretch.|All Sizes	Bảng con	F3 › Move › Move/Stretch.	All Sizes		Mọi size	Tùy chọn trong bảng con của lệnh Move		moi size all sizes f3 › move › move/stretch.
+Bảng con|F3 › Move › Move/Stretch.|Size Selection	Bảng con	F3 › Move › Move/Stretch.	Size Selection		Chọn size	Tùy chọn trong bảng con của lệnh Move		chon size size selection f3 › move › move/stretch.
+Bảng con|F3 › Move › Move/Stretch.|All Evolution Types	Bảng con	F3 › Move › Move/Stretch.	All Evolution Types		Tất cả kiểu nhảy size	Tùy chọn trong bảng con của lệnh Move		tat ca kieu nhay size all evolution types f3 › move › move/stretch.
+Bảng con|F3 › Move › Move/Stretch.|Grading Unchanged	Bảng con	F3 › Move › Move/Stretch.	Grading Unchanged		Giữ nguyên nhảy size	Tùy chọn trong bảng con của lệnh Move		giu nguyen nhay size grading unchanged f3 › move › move/stretch.
+Bảng con|F3 › Move › Move/Stretch.|Rotate Grading	Bảng con	F3 › Move › Move/Stretch.	Rotate Grading		Xoay nhảy size	Tùy chọn trong bảng con của lệnh Move		xoay nhay size rotate grading f3 › move › move/stretch.
+Bảng con|F3 › Move › Move/Stretch.|Rotate/Stretch Grading	Bảng con	F3 › Move › Move/Stretch.	Rotate/Stretch Grading		Xoay/kéo nhảy size	Tùy chọn trong bảng con của lệnh Move		xoay/keo nhay size rotate/stretch grading f3 › move › move/stretch.
+Bảng con|F3 › Move › Move/Stretch.|Strict Movement	Bảng con	F3 › Move › Move/Stretch.	Strict Movement		Dời chính xác	Tùy chọn trong bảng con của lệnh Move		doi chinh xac strict movement f3 › move › move/stretch.
+Bảng con|F3 › Move › Move/Stretch.|Total Movement	Bảng con	F3 › Move › Move/Stretch.	Total Movement		Dời toàn bộ	Tùy chọn trong bảng con của lệnh Move		doi toan bo total movement f3 › move › move/stretch.
+Bảng con|F3 › Stretch › Move/Stretch.|Basic Size Movement	Bảng con	F3 › Stretch › Move/Stretch.	Basic Size Movement		Dời size gốc	Tùy chọn trong bảng con của lệnh Stretch		doi size goc basic size movement f3 › stretch › move/stretch.
+Bảng con|F3 › Stretch › Move/Stretch.|Size by Size Movement	Bảng con	F3 › Stretch › Move/Stretch.	Size by Size Movement		Dời từng size	Tùy chọn trong bảng con của lệnh Stretch		doi tung size size by size movement f3 › stretch › move/stretch.
+Bảng con|F3 › Stretch › Move/Stretch.|All Sizes	Bảng con	F3 › Stretch › Move/Stretch.	All Sizes		Mọi size	Tùy chọn trong bảng con của lệnh Stretch		moi size all sizes f3 › stretch › move/stretch.
+Bảng con|F3 › Stretch › Move/Stretch.|Size Selection	Bảng con	F3 › Stretch › Move/Stretch.	Size Selection		Chọn size	Tùy chọn trong bảng con của lệnh Stretch		chon size size selection f3 › stretch › move/stretch.
+Bảng con|F3 › Stretch › Move/Stretch.|All Evolution Types	Bảng con	F3 › Stretch › Move/Stretch.	All Evolution Types		Tất cả kiểu nhảy size	Tùy chọn trong bảng con của lệnh Stretch		tat ca kieu nhay size all evolution types f3 › stretch › move/stretch.
+Bảng con|F3 › Stretch › Move/Stretch.|Grading Unchanged	Bảng con	F3 › Stretch › Move/Stretch.	Grading Unchanged		Giữ nguyên nhảy size	Tùy chọn trong bảng con của lệnh Stretch		giu nguyen nhay size grading unchanged f3 › stretch › move/stretch.
+Bảng con|F3 › Stretch › Move/Stretch.|Rotate Grading	Bảng con	F3 › Stretch › Move/Stretch.	Rotate Grading		Xoay nhảy size	Tùy chọn trong bảng con của lệnh Stretch		xoay nhay size rotate grading f3 › stretch › move/stretch.
+Bảng con|F3 › Stretch › Move/Stretch.|Rotate/Stretch Grading	Bảng con	F3 › Stretch › Move/Stretch.	Rotate/Stretch Grading		Xoay/kéo nhảy size	Tùy chọn trong bảng con của lệnh Stretch		xoay/keo nhay size rotate/stretch grading f3 › stretch › move/stretch.
+Bảng con|F3 › Stretch › Move/Stretch.|Strict Movement	Bảng con	F3 › Stretch › Move/Stretch.	Strict Movement		Dời chính xác	Tùy chọn trong bảng con của lệnh Stretch		doi chinh xac strict movement f3 › stretch › move/stretch.
+Bảng con|F3 › Stretch › Move/Stretch.|Total Movement	Bảng con	F3 › Stretch › Move/Stretch.	Total Movement		Dời toàn bộ	Tùy chọn trong bảng con của lệnh Stretch		doi toan bo total movement f3 › stretch › move/stretch.
+Bảng con|F3 › Adjust 2 Lines|Delete last Point	Bảng con	F3 › Adjust 2 Lines	Delete last Point		Xóa điểm cuối	Tùy chọn trong bảng con của lệnh Adjust 2 Lines		xoa diem cuoi delete last point f3 › adjust 2 lines
+Bảng con|F3 › Adjust 2 Lines|All Sizes Precision	Bảng con	F3 › Adjust 2 Lines	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Adjust 2 Lines		do chinh xac moi size all sizes precision f3 › adjust 2 lines
+Bảng con|F3 › Shrinkage|All Size Shrinkage	Bảng con	F3 › Shrinkage	All Size Shrinkage		Co rút mọi size	Tùy chọn trong bảng con của lệnh Shrinkage		co rut moi size all size shrinkage f3 › shrinkage
+Bảng con|F3 › Intersect Dep. Parall.|Curve with Constraint	Bảng con	F3 › Intersect Dep. Parall.	Curve with Constraint		Đường có ràng buộc	Tùy chọn trong bảng con của lệnh Intersect Dep. Parall.		duong co rang buoc curve with constraint f3 › intersect dep. parall.
+Bảng con|F3 › Intersect Dep. Parall.|Add to Measurement Chart	Bảng con	F3 › Intersect Dep. Parall.	Add to Measurement Chart		Thêm vào bảng thông số	Tùy chọn trong bảng con của lệnh Intersect Dep. Parall.		them vao bang thong so add to measurement chart f3 › intersect dep. parall.
+Bảng con|F3 › Intersect Dep. Parall.|Name Result Measure	Bảng con	F3 › Intersect Dep. Parall.	Name Result Measure		Đặt tên số đo kết quả	Tùy chọn trong bảng con của lệnh Intersect Dep. Parall.		dat ten so do ket qua name result measure f3 › intersect dep. parall.
+Bảng con|F3 › Section|All Sizes Precision	Bảng con	F3 › Section	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Section		do chinh xac moi size all sizes precision f3 › section
+Bảng con|F3 › Section|Deactivate the seam value dependency message.	Bảng con	F3 › Section	Deactivate the seam value dependency message.		Tắt thông báo phụ thuộc đường may	Tùy chọn trong bảng con của lệnh Section		tat thong bao phu thuoc duong may deactivate the seam value dependency message. f3 › section
+Bảng con|F3 › Merge|Deactivate the seam value dependency message.	Bảng con	F3 › Merge	Deactivate the seam value dependency message.		Tắt thông báo phụ thuộc đường may	Tùy chọn trong bảng con của lệnh Merge		tat thong bao phu thuoc duong may deactivate the seam value dependency message. f3 › merge
+Bảng con|F3 › Link to a Constant Measure|Add to Measurement Chart	Bảng con	F3 › Link to a Constant Measure	Add to Measurement Chart		Thêm vào bảng thông số	Tùy chọn trong bảng con của lệnh Link to a Constant Measure		them vao bang thong so add to measurement chart f3 › link to a constant measure
+Bảng con|F3 › Link to a Constant Measure|Name Result Measure	Bảng con	F3 › Link to a Constant Measure	Name Result Measure		Đặt tên số đo kết quả	Tùy chọn trong bảng con của lệnh Link to a Constant Measure		dat ten so do ket qua name result measure f3 › link to a constant measure
+Bảng con|F3 › Link to a Constant Measure|Restricting the measurement names to the current chart	Bảng con	F3 › Link to a Constant Measure	Restricting the measurement names to the current chart		Chỉ dùng tên số đo của bảng hiện tại	Tùy chọn trong bảng con của lệnh Link to a Constant Measure		chi dung ten so do cua bang hien tai restricting the measurement names to the current chart f3 › link to a constant measure
+Bảng con|F3 › Link to a Constant Measure|Limit measure list to charts	Bảng con	F3 › Link to a Constant Measure	Limit measure list to charts		Giới hạn số đo theo bảng	Tùy chọn trong bảng con của lệnh Link to a Constant Measure		gioi han so do theo bang limit measure list to charts f3 › link to a constant measure
+Bảng con|F3 › Link seam val. to const. meas.|Add to Measurement Chart	Bảng con	F3 › Link seam val. to const. meas.	Add to Measurement Chart		Thêm vào bảng thông số	Tùy chọn trong bảng con của lệnh Link seam val. to const. meas.		them vao bang thong so add to measurement chart f3 › link seam val. to const. meas.
+Bảng con|F3 › Link seam val. to const. meas.|Name Result Measure	Bảng con	F3 › Link seam val. to const. meas.	Name Result Measure		Đặt tên số đo kết quả	Tùy chọn trong bảng con của lệnh Link seam val. to const. meas.		dat ten so do ket qua name result measure f3 › link seam val. to const. meas.
+Bảng con|F3 › Link seam val. to const. meas.|Restricting the measurement names to the current chart	Bảng con	F3 › Link seam val. to const. meas.	Restricting the measurement names to the current chart		Chỉ dùng tên số đo của bảng hiện tại	Tùy chọn trong bảng con của lệnh Link seam val. to const. meas.		chi dung ten so do cua bang hien tai restricting the measurement names to the current chart f3 › link seam val. to const. meas.
+Bảng con|F3 › Link seam val. to const. meas.|Limit measure list to charts	Bảng con	F3 › Link seam val. to const. meas.	Limit measure list to charts		Giới hạn số đo theo bảng	Tùy chọn trong bảng con của lệnh Link seam val. to const. meas.		gioi han so do theo bang limit measure list to charts f3 › link seam val. to const. meas.
+Bảng con|F3 › Constraint by Measure|Add to Measurement Chart	Bảng con	F3 › Constraint by Measure	Add to Measurement Chart		Thêm vào bảng thông số	Tùy chọn trong bảng con của lệnh Constraint by Measure		them vao bang thong so add to measurement chart f3 › constraint by measure
+Bảng con|F3 › Constraint by Measure|Name Result Measure	Bảng con	F3 › Constraint by Measure	Name Result Measure		Đặt tên số đo kết quả	Tùy chọn trong bảng con của lệnh Constraint by Measure		dat ten so do ket qua name result measure f3 › constraint by measure
+Bảng con|F3 › Constraint by Measure|Restricting the measurement names to the current chart	Bảng con	F3 › Constraint by Measure	Restricting the measurement names to the current chart		Chỉ dùng tên số đo của bảng hiện tại	Tùy chọn trong bảng con của lệnh Constraint by Measure		chi dung ten so do cua bang hien tai restricting the measurement names to the current chart f3 › constraint by measure
+Bảng con|F3 › Constraint by Measure|Limit measure list to charts	Bảng con	F3 › Constraint by Measure	Limit measure list to charts		Giới hạn số đo theo bảng	Tùy chọn trong bảng con của lệnh Constraint by Measure		gioi han so do theo bang limit measure list to charts f3 › constraint by measure
+Bảng con|F3 › Delete Constraint|All Sizes Precision	Bảng con	F3 › Delete Constraint	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Delete Constraint		do chinh xac moi size all sizes precision f3 › delete constraint
+Bảng con|F3 › Deletion|All Sizes Precision	Bảng con	F3 › Deletion	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Deletion		do chinh xac moi size all sizes precision f3 › deletion
+Bảng con|F3 › Deletion|Warning message when deleting a line with curve dependencies	Bảng con	F3 › Deletion	Warning message when deleting a line with curve dependencies		Cảnh báo khi xóa đường có phụ thuộc	Tùy chọn trong bảng con của lệnh Deletion		canh bao khi xoa duong co phu thuoc warning message when deleting a line with curve dependencies f3 › deletion
+Bảng con|F4 › Line Seam › Seam Values|Default Seam Values	Bảng con	F4 › Line Seam › Seam Values	Default Seam Values		Độ rộng đường may mặc định	Tùy chọn trong bảng con của lệnh Line Seam		do rong duong may mac dinh default seam values f4 › line seam › seam values
+Bảng con|F4 › Piece Seam › Seam Values|Default Seam Values	Bảng con	F4 › Piece Seam › Seam Values	Default Seam Values		Độ rộng đường may mặc định	Tùy chọn trong bảng con của lệnh Piece Seam		do rong duong may mac dinh default seam values f4 › piece seam › seam values
+Bảng con|F4 › Axis|Other Axis	Bảng con	F4 › Axis	Other Axis		Trục khác	Tùy chọn trong bảng con của lệnh Axis		truc khac other axis f4 › axis
+Bảng con|F4 › Axis|Grain Line Axis 'DF'	Bảng con	F4 › Axis	Grain Line Axis 'DF'	"	Trục canh sợi dọc (DF)	Tùy chọn trong bảng con của lệnh Axis		truc canh soi doc (df) grain line axis 'df' f4 › axis
+Bảng con|F4 › Axis|Cross Line Axis 'TR'	Bảng con	F4 › Axis	Cross Line Axis 'TR'		Trục ngang sợi (TR)	Tùy chọn trong bảng con của lệnh Axis		truc ngang soi (tr) cross line axis 'tr' f4 › axis
+Bảng con|F4 › Axis|Comment Axis 'CM'	Bảng con	F4 › Axis	Comment Axis 'CM'		Trục ghi chú (CM)	Tùy chọn trong bảng con của lệnh Axis		truc ghi chu (cm) comment axis 'cm' f4 › axis
+Bảng con|F4 › Axis|Grading Axis 'GR'	Bảng con	F4 › Axis	Grading Axis 'GR'		Trục nhảy size (GR)	Tùy chọn trong bảng con của lệnh Axis		truc nhay size (gr) grading axis 'gr' f4 › axis
+Bảng con|F4 › Axis|Ref. Axis 'REF'	Bảng con	F4 › Axis	Ref. Axis 'REF'		Trục tham chiếu (REF)	Tùy chọn trong bảng con của lệnh Axis		truc tham chieu (ref) ref. axis 'ref' f4 › axis
+Bảng con|F4 › Axis|Special Axis 'SPE'	Bảng con	F4 › Axis	Special Axis 'SPE'		Trục đặc biệt (SPE)	Tùy chọn trong bảng con của lệnh Axis		truc dac biet (spe) special axis 'spe' f4 › axis
+Bảng con|F4 › Axis|Positioning Axis 'POS'	Bảng con	F4 › Axis	Positioning Axis 'POS'		Trục định vị (POS)	Tùy chọn trong bảng con của lệnh Axis		truc dinh vi (pos) positioning axis 'pos' f4 › axis
+Bảng con|F4 › Axis|Maximum Constraint	Bảng con	F4 › Axis	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Axis		rang buoc toi da maximum constraint f4 › axis
+Bảng con|F4 › Axis|Magnetism	Bảng con	F4 › Axis	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Axis		hut diem (nam cham) magnetism f4 › axis
+Bảng con|F4 › Axis|No Constraint	Bảng con	F4 › Axis	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Axis		khong rang buoc no constraint f4 › axis
+Bảng con|F4 › Add Corner › Change Corner|Default	Bảng con	F4 › Add Corner › Change Corner	Default		Mặc định	Tùy chọn trong bảng con của lệnh Add Corner		mac dinh default f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Crossing	Bảng con	F4 › Add Corner › Change Corner	Crossing		Góc giao nhau	Tùy chọn trong bảng con của lệnh Add Corner		goc giao nhau crossing f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Step	Bảng con	F4 › Add Corner › Change Corner	Step		Góc bậc (step)	Tùy chọn trong bảng con của lệnh Add Corner		goc bac (step) step f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Previous Symmetry	Bảng con	F4 › Add Corner › Change Corner	Previous Symmetry		Đối xứng trước	Tùy chọn trong bảng con của lệnh Add Corner		doi xung truoc previous symmetry f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Next Symmetry	Bảng con	F4 › Add Corner › Change Corner	Next Symmetry		Đối xứng kế tiếp	Tùy chọn trong bảng con của lệnh Add Corner		doi xung ke tiep next symmetry f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Previous Turn up	Bảng con	F4 › Add Corner › Change Corner	Previous Turn up		Gập lên trước	Tùy chọn trong bảng con của lệnh Add Corner		gap len truoc previous turn up f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Next Turn up	Bảng con	F4 › Add Corner › Change Corner	Next Turn up		Gập lên kế tiếp	Tùy chọn trong bảng con của lệnh Add Corner		gap len ke tiep next turn up f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Previous Perpendicular	Bảng con	F4 › Add Corner › Change Corner	Previous Perpendicular		Vuông góc trước	Tùy chọn trong bảng con của lệnh Add Corner		vuong goc truoc previous perpendicular f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Next Perpendicular	Bảng con	F4 › Add Corner › Change Corner	Next Perpendicular		Vuông góc kế tiếp	Tùy chọn trong bảng con của lệnh Add Corner		vuong goc ke tiep next perpendicular f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Previous Variable Perpendicular	Bảng con	F4 › Add Corner › Change Corner	Previous Variable Perpendicular		Vuông góc thay đổi trước	Tùy chọn trong bảng con của lệnh Add Corner		vuong goc thay doi truoc previous variable perpendicular f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Next Variable Perpendicular	Bảng con	F4 › Add Corner › Change Corner	Next Variable Perpendicular		Vuông góc thay đổi kế tiếp	Tùy chọn trong bảng con của lệnh Add Corner		vuong goc thay doi ke tiep next variable perpendicular f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Previous Smooth Perpendicular	Bảng con	F4 › Add Corner › Change Corner	Previous Smooth Perpendicular		Vuông góc trơn trước	Tùy chọn trong bảng con của lệnh Add Corner		vuong goc tron truoc previous smooth perpendicular f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Next Smooth Perpendicular	Bảng con	F4 › Add Corner › Change Corner	Next Smooth Perpendicular		Vuông góc trơn kế tiếp	Tùy chọn trong bảng con của lệnh Add Corner		vuong goc tron ke tiep next smooth perpendicular f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Bevel	Bảng con	F4 › Add Corner › Change Corner	Bevel		Vát góc	Tùy chọn trong bảng con của lệnh Add Corner		vat goc bevel f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Previous Bevel	Bảng con	F4 › Add Corner › Change Corner	Previous Bevel		Vát góc trước	Tùy chọn trong bảng con của lệnh Add Corner		vat goc truoc previous bevel f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Next Bevel	Bảng con	F4 › Add Corner › Change Corner	Next Bevel		Vát góc kế tiếp	Tùy chọn trong bảng con của lệnh Add Corner		vat goc ke tiep next bevel f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Void	Bảng con	F4 › Add Corner › Change Corner	Void		Góc rỗng (void)	Tùy chọn trong bảng con của lệnh Add Corner		goc rong (void) void f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Fillet	Bảng con	F4 › Add Corner › Change Corner	Fillet		Bo tròn góc	Tùy chọn trong bảng con của lệnh Add Corner		bo tron goc fillet f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Mitered	Bảng con	F4 › Add Corner › Change Corner	Mitered		Góc vát chéo (mitered)	Tùy chọn trong bảng con của lệnh Add Corner		goc vat cheo (mitered) mitered f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Mitered Adv.	Bảng con	F4 › Add Corner › Change Corner	Mitered Adv.		Góc vát chéo nâng cao	Tùy chọn trong bảng con của lệnh Add Corner		goc vat cheo nang cao mitered adv. f4 › add corner › change corner
+Bảng con|F4 › Add Corner › Change Corner|Mitered V6	Bảng con	F4 › Add Corner › Change Corner	Mitered V6		Góc vát chéo V6	Tùy chọn trong bảng con của lệnh Add Corner		goc vat cheo v6 mitered v6 f4 › add corner › change corner
+Bảng con|F4 › Change Corner|Default	Bảng con	F4 › Change Corner	Default		Mặc định	Tùy chọn trong bảng con của lệnh Change Corner		mac dinh default f4 › change corner
+Bảng con|F4 › Change Corner|Crossing	Bảng con	F4 › Change Corner	Crossing		Góc giao nhau	Tùy chọn trong bảng con của lệnh Change Corner		goc giao nhau crossing f4 › change corner
+Bảng con|F4 › Change Corner|Step	Bảng con	F4 › Change Corner	Step		Góc bậc (step)	Tùy chọn trong bảng con của lệnh Change Corner		goc bac (step) step f4 › change corner
+Bảng con|F4 › Change Corner|Previous Symmetry	Bảng con	F4 › Change Corner	Previous Symmetry		Đối xứng trước	Tùy chọn trong bảng con của lệnh Change Corner		doi xung truoc previous symmetry f4 › change corner
+Bảng con|F4 › Change Corner|Next Symmetry	Bảng con	F4 › Change Corner	Next Symmetry		Đối xứng kế tiếp	Tùy chọn trong bảng con của lệnh Change Corner		doi xung ke tiep next symmetry f4 › change corner
+Bảng con|F4 › Change Corner|Previous Turn up	Bảng con	F4 › Change Corner	Previous Turn up		Gập lên trước	Tùy chọn trong bảng con của lệnh Change Corner		gap len truoc previous turn up f4 › change corner
+Bảng con|F4 › Change Corner|Next Turn up	Bảng con	F4 › Change Corner	Next Turn up		Gập lên kế tiếp	Tùy chọn trong bảng con của lệnh Change Corner		gap len ke tiep next turn up f4 › change corner
+Bảng con|F4 › Change Corner|Previous Perpendicular	Bảng con	F4 › Change Corner	Previous Perpendicular		Vuông góc trước	Tùy chọn trong bảng con của lệnh Change Corner		vuong goc truoc previous perpendicular f4 › change corner
+Bảng con|F4 › Change Corner|Next Perpendicular	Bảng con	F4 › Change Corner	Next Perpendicular		Vuông góc kế tiếp	Tùy chọn trong bảng con của lệnh Change Corner		vuong goc ke tiep next perpendicular f4 › change corner
+Bảng con|F4 › Change Corner|Previous Variable Perpendicular	Bảng con	F4 › Change Corner	Previous Variable Perpendicular		Vuông góc thay đổi trước	Tùy chọn trong bảng con của lệnh Change Corner		vuong goc thay doi truoc previous variable perpendicular f4 › change corner
+Bảng con|F4 › Change Corner|Next Variable Perpendicular	Bảng con	F4 › Change Corner	Next Variable Perpendicular		Vuông góc thay đổi kế tiếp	Tùy chọn trong bảng con của lệnh Change Corner		vuong goc thay doi ke tiep next variable perpendicular f4 › change corner
+Bảng con|F4 › Change Corner|Previous Smooth Perpendicular	Bảng con	F4 › Change Corner	Previous Smooth Perpendicular		Vuông góc trơn trước	Tùy chọn trong bảng con của lệnh Change Corner		vuong goc tron truoc previous smooth perpendicular f4 › change corner
+Bảng con|F4 › Change Corner|Next Smooth Perpendicular	Bảng con	F4 › Change Corner	Next Smooth Perpendicular		Vuông góc trơn kế tiếp	Tùy chọn trong bảng con của lệnh Change Corner		vuong goc tron ke tiep next smooth perpendicular f4 › change corner
+Bảng con|F4 › Change Corner|Bevel	Bảng con	F4 › Change Corner	Bevel		Vát góc	Tùy chọn trong bảng con của lệnh Change Corner		vat goc bevel f4 › change corner
+Bảng con|F4 › Change Corner|Previous Bevel	Bảng con	F4 › Change Corner	Previous Bevel		Vát góc trước	Tùy chọn trong bảng con của lệnh Change Corner		vat goc truoc previous bevel f4 › change corner
+Bảng con|F4 › Change Corner|Next Bevel	Bảng con	F4 › Change Corner	Next Bevel		Vát góc kế tiếp	Tùy chọn trong bảng con của lệnh Change Corner		vat goc ke tiep next bevel f4 › change corner
+Bảng con|F4 › Change Corner|Void	Bảng con	F4 › Change Corner	Void		Góc rỗng (void)	Tùy chọn trong bảng con của lệnh Change Corner		goc rong (void) void f4 › change corner
+Bảng con|F4 › Change Corner|Fillet	Bảng con	F4 › Change Corner	Fillet		Bo tròn góc	Tùy chọn trong bảng con của lệnh Change Corner		bo tron goc fillet f4 › change corner
+Bảng con|F4 › Change Corner|Mitered	Bảng con	F4 › Change Corner	Mitered		Góc vát chéo (mitered)	Tùy chọn trong bảng con của lệnh Change Corner		goc vat cheo (mitered) mitered f4 › change corner
+Bảng con|F4 › Change Corner|Mitered Adv.	Bảng con	F4 › Change Corner	Mitered Adv.		Góc vát chéo nâng cao	Tùy chọn trong bảng con của lệnh Change Corner		goc vat cheo nang cao mitered adv. f4 › change corner
+Bảng con|F4 › Change Corner|Mitered V6	Bảng con	F4 › Change Corner	Mitered V6		Góc vát chéo V6	Tùy chọn trong bảng con của lệnh Change Corner		goc vat cheo v6 mitered v6 f4 › change corner
+Bảng con|F4 › Pattern Hook Hole|Pattern Hook Hole Diameter	Bảng con	F4 › Pattern Hook Hole	Pattern Hook Hole Diameter		Đường kính lỗ treo rập	Tùy chọn trong bảng con của lệnh Pattern Hook Hole		duong kinh lo treo rap pattern hook hole diameter f4 › pattern hook hole
+Bảng con|F4 › Pattern Hook Hole|Maximum Constraint	Bảng con	F4 › Pattern Hook Hole	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Pattern Hook Hole		rang buoc toi da maximum constraint f4 › pattern hook hole
+Bảng con|F4 › Pattern Hook Hole|Magnetism	Bảng con	F4 › Pattern Hook Hole	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Pattern Hook Hole		hut diem (nam cham) magnetism f4 › pattern hook hole
+Bảng con|F4 › Pattern Hook Hole|No Constraint	Bảng con	F4 › Pattern Hook Hole	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Pattern Hook Hole		khong rang buoc no constraint f4 › pattern hook hole
+Bảng con|F4 › Seam › Piece|Curve Prolongation	Bảng con	F4 › Seam › Piece	Curve Prolongation		Kéo dài đường cong	Tùy chọn trong bảng con của lệnh Seam		keo dai duong cong curve prolongation f4 › seam › piece
+Bảng con|F4 › Seam › Piece|Extraction with Dependency	Bảng con	F4 › Seam › Piece	Extraction with Dependency		Trích chi tiết có phụ thuộc	Tùy chọn trong bảng con của lệnh Seam		trich chi tiet co phu thuoc extraction with dependency f4 › seam › piece
+Bảng con|F4 › Seam › Piece|Respect Béziers and slide Points	Bảng con	F4 › Seam › Piece	Respect Béziers and slide Points		Giữ Bezier và điểm trượt	Tùy chọn trong bảng con của lệnh Seam		giu bezier va diem truot respect beziers and slide points f4 › seam › piece
+Bảng con|F4 › Seam › Piece|Center axis	Bảng con	F4 › Seam › Piece	Center axis		Trục giữa	Tùy chọn trong bảng con của lệnh Seam		truc giua center axis f4 › seam › piece
+Bảng con|F4 › Seam › Piece|Limited to Working Layer Only	Bảng con	F4 › Seam › Piece	Limited to Working Layer Only		Chỉ trong lớp đang làm	Tùy chọn trong bảng con của lệnh Seam		chi trong lop dang lam limited to working layer only f4 › seam › piece
+Bảng con|F4 › Seam › Piece|All Sizes Precision	Bảng con	F4 › Seam › Piece	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Seam		do chinh xac moi size all sizes precision f4 › seam › piece
+Bảng con|F4 › Seam › Piece|Copy the Contour Text on Lines	Bảng con	F4 › Seam › Piece	Copy the Contour Text on Lines		Sao chép chữ trên đường bao	Tùy chọn trong bảng con của lệnh Seam		sao chep chu tren duong bao copy the contour text on lines f4 › seam › piece
+Bảng con|F4 › Seam › Piece|Keep Corners	Bảng con	F4 › Seam › Piece	Keep Corners		Giữ góc	Tùy chọn trong bảng con của lệnh Seam		giu goc keep corners f4 › seam › piece
+Bảng con|F4 › Cut › Piece|Curve Prolongation	Bảng con	F4 › Cut › Piece	Curve Prolongation		Kéo dài đường cong	Tùy chọn trong bảng con của lệnh Cut		keo dai duong cong curve prolongation f4 › cut › piece
+Bảng con|F4 › Cut › Piece|Extraction with Dependency	Bảng con	F4 › Cut › Piece	Extraction with Dependency		Trích chi tiết có phụ thuộc	Tùy chọn trong bảng con của lệnh Cut		trich chi tiet co phu thuoc extraction with dependency f4 › cut › piece
+Bảng con|F4 › Cut › Piece|Respect Béziers and slide Points	Bảng con	F4 › Cut › Piece	Respect Béziers and slide Points		Giữ Bezier và điểm trượt	Tùy chọn trong bảng con của lệnh Cut		giu bezier va diem truot respect beziers and slide points f4 › cut › piece
+Bảng con|F4 › Cut › Piece|Center axis	Bảng con	F4 › Cut › Piece	Center axis		Trục giữa	Tùy chọn trong bảng con của lệnh Cut		truc giua center axis f4 › cut › piece
+Bảng con|F4 › Cut › Piece|Limited to Working Layer Only	Bảng con	F4 › Cut › Piece	Limited to Working Layer Only		Chỉ trong lớp đang làm	Tùy chọn trong bảng con của lệnh Cut		chi trong lop dang lam limited to working layer only f4 › cut › piece
+Bảng con|F4 › Cut › Piece|All Sizes Precision	Bảng con	F4 › Cut › Piece	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Cut		do chinh xac moi size all sizes precision f4 › cut › piece
+Bảng con|F4 › Cut › Piece|Copy the Contour Text on Lines	Bảng con	F4 › Cut › Piece	Copy the Contour Text on Lines		Sao chép chữ trên đường bao	Tùy chọn trong bảng con của lệnh Cut		sao chep chu tren duong bao copy the contour text on lines f4 › cut › piece
+Bảng con|F4 › Man. Seam Extr. › Piece|Curve Prolongation	Bảng con	F4 › Man. Seam Extr. › Piece	Curve Prolongation		Kéo dài đường cong	Tùy chọn trong bảng con của lệnh Man. Seam Extr.		keo dai duong cong curve prolongation f4 › man. seam extr. › piece
+Bảng con|F4 › Man. Seam Extr. › Piece|Extraction with Dependency	Bảng con	F4 › Man. Seam Extr. › Piece	Extraction with Dependency		Trích chi tiết có phụ thuộc	Tùy chọn trong bảng con của lệnh Man. Seam Extr.		trich chi tiet co phu thuoc extraction with dependency f4 › man. seam extr. › piece
+Bảng con|F4 › Man. Seam Extr. › Piece|Respect Béziers and slide Points	Bảng con	F4 › Man. Seam Extr. › Piece	Respect Béziers and slide Points		Giữ Bezier và điểm trượt	Tùy chọn trong bảng con của lệnh Man. Seam Extr.		giu bezier va diem truot respect beziers and slide points f4 › man. seam extr. › piece
+Bảng con|F4 › Man. Seam Extr. › Piece|Center axis	Bảng con	F4 › Man. Seam Extr. › Piece	Center axis		Trục giữa	Tùy chọn trong bảng con của lệnh Man. Seam Extr.		truc giua center axis f4 › man. seam extr. › piece
+Bảng con|F4 › Man. Seam Extr. › Piece|Limited to Working Layer Only	Bảng con	F4 › Man. Seam Extr. › Piece	Limited to Working Layer Only		Chỉ trong lớp đang làm	Tùy chọn trong bảng con của lệnh Man. Seam Extr.		chi trong lop dang lam limited to working layer only f4 › man. seam extr. › piece
+Bảng con|F4 › Man. Seam Extr. › Piece|All Sizes Precision	Bảng con	F4 › Man. Seam Extr. › Piece	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Man. Seam Extr.		do chinh xac moi size all sizes precision f4 › man. seam extr. › piece
+Bảng con|F4 › Man. Seam Extr. › Piece|Copy the Contour Text on Lines	Bảng con	F4 › Man. Seam Extr. › Piece	Copy the Contour Text on Lines		Sao chép chữ trên đường bao	Tùy chọn trong bảng con của lệnh Man. Seam Extr.		sao chep chu tren duong bao copy the contour text on lines f4 › man. seam extr. › piece
+Bảng con|F4 › Man. Seam Extr. › Piece|Keep Corners	Bảng con	F4 › Man. Seam Extr. › Piece	Keep Corners		Giữ góc	Tùy chọn trong bảng con của lệnh Man. Seam Extr.		giu goc keep corners f4 › man. seam extr. › piece
+Bảng con|F4 › Man. Cut Extr. › Piece|Curve Prolongation	Bảng con	F4 › Man. Cut Extr. › Piece	Curve Prolongation		Kéo dài đường cong	Tùy chọn trong bảng con của lệnh Man. Cut Extr.		keo dai duong cong curve prolongation f4 › man. cut extr. › piece
+Bảng con|F4 › Man. Cut Extr. › Piece|Extraction with Dependency	Bảng con	F4 › Man. Cut Extr. › Piece	Extraction with Dependency		Trích chi tiết có phụ thuộc	Tùy chọn trong bảng con của lệnh Man. Cut Extr.		trich chi tiet co phu thuoc extraction with dependency f4 › man. cut extr. › piece
+Bảng con|F4 › Man. Cut Extr. › Piece|Respect Béziers and slide Points	Bảng con	F4 › Man. Cut Extr. › Piece	Respect Béziers and slide Points		Giữ Bezier và điểm trượt	Tùy chọn trong bảng con của lệnh Man. Cut Extr.		giu bezier va diem truot respect beziers and slide points f4 › man. cut extr. › piece
+Bảng con|F4 › Man. Cut Extr. › Piece|Center axis	Bảng con	F4 › Man. Cut Extr. › Piece	Center axis		Trục giữa	Tùy chọn trong bảng con của lệnh Man. Cut Extr.		truc giua center axis f4 › man. cut extr. › piece
+Bảng con|F4 › Man. Cut Extr. › Piece|Limited to Working Layer Only	Bảng con	F4 › Man. Cut Extr. › Piece	Limited to Working Layer Only		Chỉ trong lớp đang làm	Tùy chọn trong bảng con của lệnh Man. Cut Extr.		chi trong lop dang lam limited to working layer only f4 › man. cut extr. › piece
+Bảng con|F4 › Man. Cut Extr. › Piece|All Sizes Precision	Bảng con	F4 › Man. Cut Extr. › Piece	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Man. Cut Extr.		do chinh xac moi size all sizes precision f4 › man. cut extr. › piece
+Bảng con|F4 › Man. Cut Extr. › Piece|Copy the Contour Text on Lines	Bảng con	F4 › Man. Cut Extr. › Piece	Copy the Contour Text on Lines		Sao chép chữ trên đường bao	Tùy chọn trong bảng con của lệnh Man. Cut Extr.		sao chep chu tren duong bao copy the contour text on lines f4 › man. cut extr. › piece
+Bảng con|F4 › Seam Creation|All Sizes Precision	Bảng con	F4 › Seam Creation	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Seam Creation		do chinh xac moi size all sizes precision f4 › seam creation
+Bảng con|F4 › Cut Creation|All Sizes Precision	Bảng con	F4 › Cut Creation	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Cut Creation		do chinh xac moi size all sizes precision f4 › cut creation
+Bảng con|F4 › Exchange|All Sizes Precision	Bảng con	F4 › Exchange	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Exchange		do chinh xac moi size all sizes precision f4 › exchange
+Bảng con|F4 › Piece Shrink Adjust › Piece shrink adjust|Xshrink	Bảng con	F4 › Piece Shrink Adjust › Piece shrink adjust	Xshrink		Co rút X	Tùy chọn trong bảng con của lệnh Piece Shrink Adjust		co rut x xshrink f4 › piece shrink adjust › piece shrink adjust
+Bảng con|F4 › Piece Shrink Adjust › Piece shrink adjust|Yshrink	Bảng con	F4 › Piece Shrink Adjust › Piece shrink adjust	Yshrink		Co rút Y	Tùy chọn trong bảng con của lệnh Piece Shrink Adjust		co rut y yshrink f4 › piece shrink adjust › piece shrink adjust
+Bảng con|F5 › Cut Straight › Derived Pieces|Extraction with Dependency	Bảng con	F5 › Cut Straight › Derived Pieces	Extraction with Dependency		Trích chi tiết có phụ thuộc	Tùy chọn trong bảng con của lệnh Cut Straight		trich chi tiet co phu thuoc extraction with dependency f5 › cut straight › derived pieces
+Bảng con|F5 › Cut Straight › Derived Pieces|Respect Béziers and slide Points	Bảng con	F5 › Cut Straight › Derived Pieces	Respect Béziers and slide Points		Giữ Bezier và điểm trượt	Tùy chọn trong bảng con của lệnh Cut Straight		giu bezier va diem truot respect beziers and slide points f5 › cut straight › derived pieces
+Bảng con|F5 › Cut Straight › Derived Pieces|All Sizes Precision	Bảng con	F5 › Cut Straight › Derived Pieces	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Cut Straight		do chinh xac moi size all sizes precision f5 › cut straight › derived pieces
+Bảng con|F5 › Cut Straight › Derived Pieces|Center axis	Bảng con	F5 › Cut Straight › Derived Pieces	Center axis		Trục giữa	Tùy chọn trong bảng con của lệnh Cut Straight		truc giua center axis f5 › cut straight › derived pieces
+Bảng con|F5 › Cut 2Pts › Derived Pieces|Extraction with Dependency	Bảng con	F5 › Cut 2Pts › Derived Pieces	Extraction with Dependency		Trích chi tiết có phụ thuộc	Tùy chọn trong bảng con của lệnh Cut 2Pts		trich chi tiet co phu thuoc extraction with dependency f5 › cut 2pts › derived pieces
+Bảng con|F5 › Cut 2Pts › Derived Pieces|Respect Béziers and slide Points	Bảng con	F5 › Cut 2Pts › Derived Pieces	Respect Béziers and slide Points		Giữ Bezier và điểm trượt	Tùy chọn trong bảng con của lệnh Cut 2Pts		giu bezier va diem truot respect beziers and slide points f5 › cut 2pts › derived pieces
+Bảng con|F5 › Cut 2Pts › Derived Pieces|All Sizes Precision	Bảng con	F5 › Cut 2Pts › Derived Pieces	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Cut 2Pts		do chinh xac moi size all sizes precision f5 › cut 2pts › derived pieces
+Bảng con|F5 › Cut 2Pts › Derived Pieces|Center axis	Bảng con	F5 › Cut 2Pts › Derived Pieces	Center axis		Trục giữa	Tùy chọn trong bảng con của lệnh Cut 2Pts		truc giua center axis f5 › cut 2pts › derived pieces
+Bảng con|F5 › Cut 2Pts › Derived Pieces|Maximum Constraint	Bảng con	F5 › Cut 2Pts › Derived Pieces	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Cut 2Pts		rang buoc toi da maximum constraint f5 › cut 2pts › derived pieces
+Bảng con|F5 › Cut 2Pts › Derived Pieces|Magnetism	Bảng con	F5 › Cut 2Pts › Derived Pieces	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Cut 2Pts		hut diem (nam cham) magnetism f5 › cut 2pts › derived pieces
+Bảng con|F5 › Cut 2Pts › Derived Pieces|No Constraint	Bảng con	F5 › Cut 2Pts › Derived Pieces	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Cut 2Pts		khong rang buoc no constraint f5 › cut 2pts › derived pieces
+Bảng con|F5 › Cut Plot › Derived Pieces|Extraction with Dependency	Bảng con	F5 › Cut Plot › Derived Pieces	Extraction with Dependency		Trích chi tiết có phụ thuộc	Tùy chọn trong bảng con của lệnh Cut Plot		trich chi tiet co phu thuoc extraction with dependency f5 › cut plot › derived pieces
+Bảng con|F5 › Cut Plot › Derived Pieces|Respect Béziers and slide Points	Bảng con	F5 › Cut Plot › Derived Pieces	Respect Béziers and slide Points		Giữ Bezier và điểm trượt	Tùy chọn trong bảng con của lệnh Cut Plot		giu bezier va diem truot respect beziers and slide points f5 › cut plot › derived pieces
+Bảng con|F5 › Cut Plot › Derived Pieces|All Sizes Precision	Bảng con	F5 › Cut Plot › Derived Pieces	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Cut Plot		do chinh xac moi size all sizes precision f5 › cut plot › derived pieces
+Bảng con|F5 › Cut Plot › Derived Pieces|Center axis	Bảng con	F5 › Cut Plot › Derived Pieces	Center axis		Trục giữa	Tùy chọn trong bảng con của lệnh Cut Plot		truc giua center axis f5 › cut plot › derived pieces
+Bảng con|F5 › Join|Join Seam/Cut	Bảng con	F5 › Join	Join Seam/Cut		Nối đường may/cắt	Tùy chọn trong bảng con của lệnh Join		noi duong may/cat join seam/cut f5 › join
+Bảng con|F5 › Join|Join Seam	Bảng con	F5 › Join	Join Seam		Nối đường may	Tùy chọn trong bảng con của lệnh Join		noi duong may join seam f5 › join
+Bảng con|F5 › Join|Join Cut	Bảng con	F5 › Join	Join Cut		Nối đường cắt	Tùy chọn trong bảng con của lệnh Join		noi duong cat join cut f5 › join
+Bảng con|F5 › Join|Center axis	Bảng con	F5 › Join	Center axis		Trục giữa	Tùy chọn trong bảng con của lệnh Join		truc giua center axis f5 › join
+Bảng con|F5 › Join|All Sizes Precision	Bảng con	F5 › Join	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Join		do chinh xac moi size all sizes precision f5 › join
+Bảng con|F5 › Sym 2Pts › Derived Pieces|Mirror Piece	Bảng con	F5 › Sym 2Pts › Derived Pieces	Mirror Piece		Chi tiết soi gương	Tùy chọn trong bảng con của lệnh Sym 2Pts		chi tiet soi guong mirror piece f5 › sym 2pts › derived pieces
+Bảng con|F5 › Sym 2Pts › Derived Pieces|Respect Béziers and slide Points	Bảng con	F5 › Sym 2Pts › Derived Pieces	Respect Béziers and slide Points		Giữ Bezier và điểm trượt	Tùy chọn trong bảng con của lệnh Sym 2Pts		giu bezier va diem truot respect beziers and slide points f5 › sym 2pts › derived pieces
+Bảng con|F5 › Sym 2Pts › Derived Pieces|All Sizes Precision	Bảng con	F5 › Sym 2Pts › Derived Pieces	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Sym 2Pts		do chinh xac moi size all sizes precision f5 › sym 2pts › derived pieces
+Bảng con|F5 › Sym 2Pts › Derived Pieces|Center axis	Bảng con	F5 › Sym 2Pts › Derived Pieces	Center axis		Trục giữa	Tùy chọn trong bảng con của lệnh Sym 2Pts		truc giua center axis f5 › sym 2pts › derived pieces
+Bảng con|F5 › Sym 2Pts › Derived Pieces|Maximum Constraint	Bảng con	F5 › Sym 2Pts › Derived Pieces	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Sym 2Pts		rang buoc toi da maximum constraint f5 › sym 2pts › derived pieces
+Bảng con|F5 › Sym 2Pts › Derived Pieces|Magnetism	Bảng con	F5 › Sym 2Pts › Derived Pieces	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Sym 2Pts		hut diem (nam cham) magnetism f5 › sym 2pts › derived pieces
+Bảng con|F5 › Sym 2Pts › Derived Pieces|No Constraint	Bảng con	F5 › Sym 2Pts › Derived Pieces	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Sym 2Pts		khong rang buoc no constraint f5 › sym 2pts › derived pieces
+Bảng con|F5 › Effective Pleat › Folds Options|Keep Seam Line	Bảng con	F5 › Effective Pleat › Folds Options	Keep Seam Line		Giữ đường may	Tùy chọn trong bảng con của lệnh Effective Pleat		giu duong may keep seam line f5 › effective pleat › folds options
+Bảng con|F5 › Effective Pleat › Folds Options|Fold Notches	Bảng con	F5 › Effective Pleat › Folds Options	Fold Notches		Bấm ly	Tùy chọn trong bảng con của lệnh Effective Pleat		bam ly fold notches f5 › effective pleat › folds options
+Bảng con|F5 › Effective Pleat › Folds Options|All Sizes Precision	Bảng con	F5 › Effective Pleat › Folds Options	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Effective Pleat		do chinh xac moi size all sizes precision f5 › effective pleat › folds options
+Bảng con|F5 › Effective Pleat › Folds Options|Maximum Constraint	Bảng con	F5 › Effective Pleat › Folds Options	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Effective Pleat		rang buoc toi da maximum constraint f5 › effective pleat › folds options
+Bảng con|F5 › Effective Pleat › Folds Options|Magnetism	Bảng con	F5 › Effective Pleat › Folds Options	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Effective Pleat		hut diem (nam cham) magnetism f5 › effective pleat › folds options
+Bảng con|F5 › Effective Pleat › Folds Options|No Constraint	Bảng con	F5 › Effective Pleat › Folds Options	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Effective Pleat		khong rang buoc no constraint f5 › effective pleat › folds options
+Bảng con|F5 › Create Pleat › MultiPleats, Constraints...|Fold Notches	Bảng con	F5 › Create Pleat › MultiPleats, Constraints...	Fold Notches		Bấm ly	Tùy chọn trong bảng con của lệnh Create Pleat		bam ly fold notches f5 › create pleat › multipleats, constraints...
+Bảng con|F5 › Create Pleat › MultiPleats, Constraints...|Maximum Constraint	Bảng con	F5 › Create Pleat › MultiPleats, Constraints...	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Create Pleat		rang buoc toi da maximum constraint f5 › create pleat › multipleats, constraints...
+Bảng con|F5 › Create Pleat › MultiPleats, Constraints...|Magnetism	Bảng con	F5 › Create Pleat › MultiPleats, Constraints...	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Create Pleat		hut diem (nam cham) magnetism f5 › create pleat › multipleats, constraints...
+Bảng con|F5 › Create Pleat › MultiPleats, Constraints...|No Constraint	Bảng con	F5 › Create Pleat › MultiPleats, Constraints...	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Create Pleat		khong rang buoc no constraint f5 › create pleat › multipleats, constraints...
+Bảng con|F5 › Rotating Dart › Folds Options|Keep Seam Line	Bảng con	F5 › Rotating Dart › Folds Options	Keep Seam Line		Giữ đường may	Tùy chọn trong bảng con của lệnh Rotating Dart		giu duong may keep seam line f5 › rotating dart › folds options
+Bảng con|F5 › Rotating Dart › Folds Options|All Sizes Precision	Bảng con	F5 › Rotating Dart › Folds Options	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Rotating Dart		do chinh xac moi size all sizes precision f5 › rotating dart › folds options
+Bảng con|F5 › Dart Cap › Folds Options|Keep Seam Line	Bảng con	F5 › Dart Cap › Folds Options	Keep Seam Line		Giữ đường may	Tùy chọn trong bảng con của lệnh Dart Cap		giu duong may keep seam line f5 › dart cap › folds options
+Bảng con|F5 › Dart Cap › Folds Options|All Sizes Precision	Bảng con	F5 › Dart Cap › Folds Options	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Dart Cap		do chinh xac moi size all sizes precision f5 › dart cap › folds options
+Bảng con|F5 › Dart Cap › Folds Options|Fold Notches	Bảng con	F5 › Dart Cap › Folds Options	Fold Notches		Bấm ly	Tùy chọn trong bảng con của lệnh Dart Cap		bam ly fold notches f5 › dart cap › folds options
+Bảng con|F5 › Dart Cap › Folds Options|Maximum Constraint	Bảng con	F5 › Dart Cap › Folds Options	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Dart Cap		rang buoc toi da maximum constraint f5 › dart cap › folds options
+Bảng con|F5 › Dart Cap › Folds Options|Magnetism	Bảng con	F5 › Dart Cap › Folds Options	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Dart Cap		hut diem (nam cham) magnetism f5 › dart cap › folds options
+Bảng con|F5 › Dart Cap › Folds Options|No Constraint	Bảng con	F5 › Dart Cap › Folds Options	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Dart Cap		khong rang buoc no constraint f5 › dart cap › folds options
+Bảng con|F5 › Dep. Dart Cap › Folds Options|Fold Notches	Bảng con	F5 › Dep. Dart Cap › Folds Options	Fold Notches		Bấm ly	Tùy chọn trong bảng con của lệnh Dep. Dart Cap		bam ly fold notches f5 › dep. dart cap › folds options
+Bảng con|F5 › Dep. Dart Cap › Folds Options|Isolate or Insert in current working layer	Bảng con	F5 › Dep. Dart Cap › Folds Options	Isolate or Insert in current working layer		Tách hoặc chèn vào lớp đang làm	Tùy chọn trong bảng con của lệnh Dep. Dart Cap		tach hoac chen vao lop dang lam isolate or insert in current working layer f5 › dep. dart cap › folds options
+Bảng con|F5 › Quality Area|Initial Quality Values	Bảng con	F5 › Quality Area	Initial Quality Values		Giá trị chất lượng ban đầu	Tùy chọn trong bảng con của lệnh Quality Area		gia tri chat luong ban dau initial quality values f5 › quality area
+Bảng con|F5 › Quality Area|Maximum Constraint	Bảng con	F5 › Quality Area	Maximum Constraint		Ràng buộc tối đa	Tùy chọn trong bảng con của lệnh Quality Area		rang buoc toi da maximum constraint f5 › quality area
+Bảng con|F5 › Quality Area|Magnetism	Bảng con	F5 › Quality Area	Magnetism		Hút điểm (nam châm)	Tùy chọn trong bảng con của lệnh Quality Area		hut diem (nam cham) magnetism f5 › quality area
+Bảng con|F5 › Quality Area|No Constraint	Bảng con	F5 › Quality Area	No Constraint		Không ràng buộc	Tùy chọn trong bảng con của lệnh Quality Area		khong rang buoc no constraint f5 › quality area
+Bảng con|F6 › Pantograph|Automatic	Bảng con	F6 › Pantograph	Automatic		Tự động	Tùy chọn trong bảng con của lệnh Pantograph		tu dong automatic f6 › pantograph
+Bảng con|F6 › Pantograph|Scale Step	Bảng con	F6 › Pantograph	Scale Step		Bước tỉ lệ	Tùy chọn trong bảng con của lệnh Pantograph		buoc ti le scale step f6 › pantograph
+Bảng con|F6 › Pantograph|Size by Size Scale	Bảng con	F6 › Pantograph	Size by Size Scale		Tỉ lệ từng size	Tùy chọn trong bảng con của lệnh Pantograph		ti le tung size size by size scale f6 › pantograph
+Bảng con|F6 › Pantograph|Direct	Bảng con	F6 › Pantograph	Direct		Trực tiếp	Tùy chọn trong bảng con của lệnh Pantograph		truc tiep direct f6 › pantograph
+Bảng con|F6 › Pantograph|XY Axis	Bảng con	F6 › Pantograph	XY Axis		Trục XY	Tùy chọn trong bảng con của lệnh Pantograph		truc xy xy axis f6 › pantograph
+Bảng con|F6 › Pantograph|X Axis	Bảng con	F6 › Pantograph	X Axis		Trục X	Tùy chọn trong bảng con của lệnh Pantograph		truc x x axis f6 › pantograph
+Bảng con|F6 › Pantograph|Y Axis	Bảng con	F6 › Pantograph	Y Axis		Trục Y	Tùy chọn trong bảng con của lệnh Pantograph		truc y y axis f6 › pantograph
+Bảng con|F6 › Save Rule › Rules Access|Generate NREG.alf	Bảng con	F6 › Save Rule › Rules Access	Generate NREG.alf		Tạo NREG.alf	Tùy chọn trong bảng con của lệnh Save Rule		tao nreg.alf generate nreg.alf f6 › save rule › rules access
+Bảng con|F7 › Imp. EVT|Deactivate warning message	Bảng con	F7 › Imp. EVT	Deactivate warning message		Tắt thông báo cảnh báo	Tùy chọn trong bảng con của lệnh Imp. EVT		tat thong bao canh bao deactivate warning message f7 › imp. evt
+Bảng con|F8 › Length Measurement|Add to Measurement Chart	Bảng con	F8 › Length Measurement	Add to Measurement Chart		Thêm vào bảng thông số	Tùy chọn trong bảng con của lệnh Length Measurement		them vao bang thong so add to measurement chart f8 › length measurement
+Bảng con|F8 › Length Measurement|Name Result Measure	Bảng con	F8 › Length Measurement	Name Result Measure		Đặt tên số đo kết quả	Tùy chọn trong bảng con của lệnh Length Measurement		dat ten so do ket qua name result measure f8 › length measurement
+Bảng con|F8 › Create measurement|Deactivate message for measurement creation confirmation	Bảng con	F8 › Create measurement	Deactivate message for measurement creation confirmation		Tắt hỏi xác nhận khi tạo số đo	Tùy chọn trong bảng con của lệnh Create measurement		tat hoi xac nhan khi tao so do deactivate message for measurement creation confirmation f8 › create measurement
+Bảng con|F8 › Angle Measurement|Add to Measurement Chart	Bảng con	F8 › Angle Measurement	Add to Measurement Chart		Thêm vào bảng thông số	Tùy chọn trong bảng con của lệnh Angle Measurement		them vao bang thong so add to measurement chart f8 › angle measurement
+Bảng con|F8 › Angle Measurement|Name Result Measure	Bảng con	F8 › Angle Measurement	Name Result Measure		Đặt tên số đo kết quả	Tùy chọn trong bảng con của lệnh Angle Measurement		dat ten so do ket qua name result measure f8 › angle measurement
+Bảng con|F8 › Create Measurement Chart › Insert Sizes|All	Bảng con	F8 › Create Measurement Chart › Insert Sizes	All		Tất cả	Tùy chọn trong bảng con của lệnh Create Measurement Chart		tat ca all f8 › create measurement chart › insert sizes
+Bảng con|F8 › Create Measurement Chart › Insert Sizes|Break	Bảng con	F8 › Create Measurement Chart › Insert Sizes	Break		Ngắt bước nhảy	Tùy chọn trong bảng con của lệnh Create Measurement Chart		ngat buoc nhay break f8 › create measurement chart › insert sizes
+Bảng con|F8 › Create Measurement Chart › Insert Sizes|Basic	Bảng con	F8 › Create Measurement Chart › Insert Sizes	Basic		Cơ bản	Tùy chọn trong bảng con của lệnh Create Measurement Chart		co ban basic f8 › create measurement chart › insert sizes
+Bảng con|F8 › Add Measurement|Rename measurement	Bảng con	F8 › Add Measurement	Rename measurement		Đổi tên số đo	Tùy chọn trong bảng con của lệnh Add Measurement		doi ten so do rename measurement f8 › add measurement
+Bảng con|F8 › Add Mark › Marks on Marriage|Mark all Marriages	Bảng con	F8 › Add Mark › Marks on Marriage	Mark all Marriages		Đánh dấu mọi ghép	Tùy chọn trong bảng con của lệnh Add Mark		danh dau moi ghep mark all marriages f8 › add mark › marks on marriage
+Bảng con|~F1 › Check 3D Fitting|Display Fitting Imprints	Bảng con	~F1 › Check 3D Fitting	Display Fitting Imprints		Hiện dấu in mặc thử	Tùy chọn trong bảng con của lệnh Check 3D Fitting		hien dau in mac thu display fitting imprints ~f1 › check 3d fitting
+Bảng con|~F1 › Apply Logo › Logos' Import Options|Logo's Directory	Bảng con	~F1 › Apply Logo › Logos' Import Options	Logo's Directory		Thư mục logo	Tùy chọn trong bảng con của lệnh Apply Logo		thu muc logo logo's directory ~f1 › apply logo › logos' import options
+Bảng con|~F1 › Apply Logo › Logos' Import Options|Image format (instead of vectorial)	Bảng con	~F1 › Apply Logo › Logos' Import Options	Image format (instead of vectorial)		Dạng ảnh (thay vì vector)	Tùy chọn trong bảng con của lệnh Apply Logo		dang anh (thay vi vector) image format (instead of vectorial) ~f1 › apply logo › logos' import options
+Bảng con|Imprint|Cumulative #2	Bảng con	Imprint	Cumulative		Cộng dồn	Tùy chọn trong bảng con của lệnh Imprint		cong don cumulative imprint
+Bảng con|Break the Dependencies|Generate Whole Contours	Bảng con	Break the Dependencies	Generate Whole Contours		Tạo đủ đường bao	Tùy chọn trong bảng con của lệnh Break the Dependencies		tao du duong bao generate whole contours break the dependencies
+Bảng con|Export Garment › Export|Seam Generation	Bảng con	Export Garment › Export	Seam Generation		Tạo đường may	Tùy chọn trong bảng con của lệnh Export Garment		tao duong may seam generation export garment › export
+Bảng con|Export Garment › Export|Generate Seam as Internal Cut Line	Bảng con	Export Garment › Export	Generate Seam as Internal Cut Line		Tạo đường may thành đường cắt trong	Tùy chọn trong bảng con của lệnh Export Garment		tao duong may thanh duong cat trong generate seam as internal cut line export garment › export
+Bảng con|Export Garment › Export|Internal Lines Generation (channel)	Bảng con	Export Garment › Export	Internal Lines Generation (channel)		Tạo đường trong (channel)	Tùy chọn trong bảng con của lệnh Export Garment		tao duong trong (channel) internal lines generation (channel) export garment › export
+Bảng con|Export Garment › Export|Generate lines to be Plotted as Internal Cut Lines	Bảng con	Export Garment › Export	Generate lines to be Plotted as Internal Cut Lines		Đường cần vẽ thành đường cắt trong	Tùy chọn trong bảng con của lệnh Export Garment		duong can ve thanh duong cat trong generate lines to be plotted as internal cut lines export garment › export
+Bảng con|Export Garment › Export|Generation old GL/CL	Bảng con	Export Garment › Export	Generation old GL/CL		Tạo GL/CL kiểu cũ	Tùy chọn trong bảng con của lệnh Export Garment		tao gl/cl kieu cu generation old gl/cl export garment › export
+Bảng con|Export Garment › Export|Notches Generation on Internal Lines	Bảng con	Export Garment › Export	Notches Generation on Internal Lines		Tạo bấm trên đường trong	Tùy chọn trong bảng con của lệnh Export Garment		tao bam tren duong trong notches generation on internal lines export garment › export
+Bảng con|Export Garment › Export|Automatic .ALF	Bảng con	Export Garment › Export	Automatic .ALF		Tự động .ALF	Tùy chọn trong bảng con của lệnh Export Garment		tu dong .alf automatic .alf export garment › export
+Bảng con|Export Garment › Export|Numerical Sizes	Bảng con	Export Garment › Export	Numerical Sizes		Size số	Tùy chọn trong bảng con của lệnh Export Garment		size so numerical sizes export garment › export
+Bảng con|Export Garment › Export|Forced .ALF	Bảng con	Export Garment › Export	Forced .ALF		Bắt buộc .ALF	Tùy chọn trong bảng con của lệnh Export Garment		bat buoc .alf forced .alf export garment › export
+Bảng con|Export Garment › Export|Keep Standard BI	Bảng con	Export Garment › Export	Keep Standard BI		Giữ BI chuẩn	Tùy chọn trong bảng con của lệnh Export Garment		giu bi chuan keep standard bi export garment › export
+Bảng con|Export Garment › Export|All BI	Bảng con	Export Garment › Export	All BI		Tất cả BI	Tùy chọn trong bảng con của lệnh Export Garment		tat ca bi all bi export garment › export
+Bảng con|Export Garment › Export|All Sizes Precision	Bảng con	Export Garment › Export	All Sizes Precision		Độ chính xác mọi size	Tùy chọn trong bảng con của lệnh Export Garment		do chinh xac moi size all sizes precision export garment › export
+Bảng con|Export Garment › Export|Export->Plot	Bảng con	Export Garment › Export	Export->Plot		Xuất → in	Tùy chọn trong bảng con của lệnh Export Garment		xuat → in export->plot export garment › export
+Bảng con|Export Garment › Export|No Mark	Bảng con	Export Garment › Export	No Mark		Không dấu	Tùy chọn trong bảng con của lệnh Export Garment		khong dau no mark export garment › export
+Bảng con|Export Garment › Export|Mark Tools	Bảng con	Export Garment › Export	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Export Garment		cong cu dau mark tools export garment › export
+Bảng con|Export Garment › Export|Mark Tools #2	Bảng con	Export Garment › Export	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Export Garment		cong cu dau mark tools export garment › export
+Bảng con|Export Garment › Export|Mark Tools #3	Bảng con	Export Garment › Export	Mark Tools		Công cụ dấu	Tùy chọn trong bảng con của lệnh Export Garment		cong cu dau mark tools export garment › export
+Bảng con|Export Garment › Export|No BI display	Bảng con	Export Garment › Export	No BI display		Không hiện BI	Tùy chọn trong bảng con của lệnh Export Garment		khong hien bi no bi display export garment › export
+Bảng con|Export Garment › Export|No BI file control	Bảng con	Export Garment › Export	No BI file control		Không kiểm file BI	Tùy chọn trong bảng con của lệnh Export Garment		khong kiem file bi no bi file control export garment › export
+Bảng con|Export Garment › Export|Garment Save Directory	Bảng con	Export Garment › Export	Garment Save Directory		Thư mục lưu sản phẩm	Tùy chọn trong bảng con của lệnh Export Garment		thu muc luu san pham garment save directory export garment › export
+Bảng con|Export Garment › Export|Export Garment	Bảng con	Export Garment › Export	Export Garment		Xuất sản phẩm (garment)	Tùy chọn trong bảng con của lệnh Export Garment		xuat san pham (garment) export garment export garment › export
+Bảng con|Change End|Fabric Edge	Bảng con	Change End	Fabric Edge		Biên vải	Tùy chọn trong bảng con của lệnh Change End		bien vai fabric edge change end
+Bảng con|Change End|Full Fabric	Bảng con	Change End	Full Fabric		Khổ vải đầy đủ	Tùy chọn trong bảng con của lệnh Change End		kho vai day du full fabric change end
+Bảng con|Change End|Zip	Bảng con	Change End	Zip		Zip	Tùy chọn trong bảng con của lệnh Change End		zip zip change end
+Bảng con|Import BI, Garment › Import|Internal cut lines as lines to be plotted	Bảng con	Import BI, Garment › Import	Internal cut lines as lines to be plotted		Đường cắt trong thành đường vẽ	Tùy chọn trong bảng con của lệnh Import BI, Garment		duong cat trong thanh duong ve internal cut lines as lines to be plotted import bi, garment › import
+Bảng con|Import BI, Garment › Import|Labels	Bảng con	Import BI, Garment › Import	Labels		Nhãn	Tùy chọn trong bảng con của lệnh Import BI, Garment		nhan labels import bi, garment › import
+Bảng con|Import BI, Garment › Import|No Red Devel. Point Ref.	Bảng con	Import BI, Garment › Import	No Red Devel. Point Ref.		Không tham chiếu điểm trải đỏ	Tùy chọn trong bảng con của lệnh Import BI, Garment		khong tham chieu diem trai do no red devel. point ref. import bi, garment › import
+Bảng con|Import BI, Garment › Import|Import Line Marks as Notches	Bảng con	Import BI, Garment › Import	Import Line Marks as Notches		Nhập dấu trên đường thành bấm	Tùy chọn trong bảng con của lệnh Import BI, Garment		nhap dau tren duong thanh bam import line marks as notches import bi, garment › import
+Bảng con|Import BI, Garment › Import|Type 4 as plot line	Bảng con	Import BI, Garment › Import	Type 4 as plot line		Loại 4 thành đường vẽ	Tùy chọn trong bảng con của lệnh Import BI, Garment		loai 4 thanh duong ve type 4 as plot line import bi, garment › import
+Bảng con|Import BI, Garment › Import|Type 9 Tolerance	Bảng con	Import BI, Garment › Import	Type 9 Tolerance		Dung sai loại 9	Tùy chọn trong bảng con của lệnh Import BI, Garment		dung sai loai 9 type 9 tolerance import bi, garment › import
+Bảng con|Import BI, Garment › Import|Default Notch Tool	Bảng con	Import BI, Garment › Import	Default Notch Tool		Kiểu bấm mặc định	Tùy chọn trong bảng con của lệnh Import BI, Garment		kieu bam mac dinh default notch tool import bi, garment › import
+Bảng con|Import BI, Garment › Import|Default Notch Tool #2	Bảng con	Import BI, Garment › Import	Default Notch Tool		Kiểu bấm mặc định	Tùy chọn trong bảng con của lệnh Import BI, Garment		kieu bam mac dinh default notch tool import bi, garment › import
+Bảng con|Import BI, Garment › Import|Default Notch Tool #3	Bảng con	Import BI, Garment › Import	Default Notch Tool		Kiểu bấm mặc định	Tùy chọn trong bảng con của lệnh Import BI, Garment		kieu bam mac dinh default notch tool import bi, garment › import
+Bảng con|Import BI, Garment › Import|Default Notch Tool #4	Bảng con	Import BI, Garment › Import	Default Notch Tool		Kiểu bấm mặc định	Tùy chọn trong bảng con của lệnh Import BI, Garment		kieu bam mac dinh default notch tool import bi, garment › import
+Bảng con|Import BI, Garment › Import|Import BI, Garment	Bảng con	Import BI, Garment › Import	Import BI, Garment		Nhập BI, sản phẩm	Tùy chọn trong bảng con của lệnh Import BI, Garment		nhap bi, san pham import bi, garment import bi, garment › import
+Bảng con|Print|Reduced Print	Bảng con	Print	Reduced Print		In thu nhỏ	Tùy chọn trong bảng con của lệnh Print		in thu nho reduced print print
+Bảng con|Paste Matching Links|Quantity	Bảng con	Paste Matching Links	Quantity		Số lượng	Tùy chọn trong bảng con của lệnh Paste Matching Links		so luong quantity paste matching links
+Bảng con|Paste Matching Links|Rotation	Bảng con	Paste Matching Links	Rotation		Xoay	Tùy chọn trong bảng con của lệnh Paste Matching Links		xoay rotation paste matching links
+Bảng con|Paste Matching Links|Symmetry	Bảng con	Paste Matching Links	Symmetry		Góc đối xứng	Tùy chọn trong bảng con của lệnh Paste Matching Links		goc doi xung symmetry paste matching links
+Bảng con|Paste Matching Links|Entire Group	Bảng con	Paste Matching Links	Entire Group		Cả nhóm	Tùy chọn trong bảng con của lệnh Paste Matching Links		ca nhom entire group paste matching links
+Bảng con|Modaris Asset Manager|Flat Pattern without Pieces	Bảng con	Modaris Asset Manager	Flat Pattern without Pieces		Rập phẳng không kèm chi tiết	Tùy chọn trong bảng con của lệnh Modaris Asset Manager		rap phang khong kem chi tiet flat pattern without pieces modaris asset manager
+Bảng con|Modaris Asset Manager|Keep Model Pieces	Bảng con	Modaris Asset Manager	Keep Model Pieces		Giữ chi tiết của mẫu	Tùy chọn trong bảng con của lệnh Modaris Asset Manager		giu chi tiet cua mau keep model pieces modaris asset manager
+Bảng con|Cumulative measurements|Add to Measurement Chart	Bảng con	Cumulative measurements	Add to Measurement Chart		Thêm vào bảng thông số	Tùy chọn trong bảng con của lệnh Cumulative measurements		them vao bang thong so add to measurement chart cumulative measurements
+Bảng con|Cumulative measurements|Name Result Measure	Bảng con	Cumulative measurements	Name Result Measure		Đặt tên số đo kết quả	Tùy chọn trong bảng con của lệnh Cumulative measurements		dat ten so do ket qua name result measure cumulative measurements
+Bảng con|Import/Export BI, garment|Import BI, Garment	Bảng con	Import/Export BI, garment	Import BI, Garment		Nhập BI, sản phẩm	Tùy chọn trong bảng con của lệnh Import/Export BI, garment		nhap bi, san pham import bi, garment import/export bi, garment
+Bảng con|Import/Export BI, garment|Export Garment	Bảng con	Import/Export BI, garment	Export Garment		Xuất sản phẩm (garment)	Tùy chọn trong bảng con của lệnh Import/Export BI, garment		xuat san pham (garment) export garment import/export bi, garment
+Bảng con|Simplify a Variant|Rotation	Bảng con	Simplify a Variant	Rotation		Xoay	Tùy chọn trong bảng con của lệnh Simplify a Variant		xoay rotation simplify a variant
+Bảng con|Text File|Header Export	Bảng con	Text File	Header Export		Xuất phần đầu	Tùy chọn trong bảng con của lệnh Text File		xuat phan dau header export text file
+Bảng con|Selection › Curve Prolongation|Curve Prolongation	Bảng con	Selection › Curve Prolongation	Curve Prolongation		Kéo dài đường cong	Tùy chọn trong bảng con của lệnh Selection		keo dai duong cong curve prolongation selection › curve prolongation
+Bảng con|Selection › Curve Prolongation|Curve Prolongation #2	Bảng con	Selection › Curve Prolongation	Curve Prolongation		Kéo dài đường cong	Tùy chọn trong bảng con của lệnh Selection		keo dai duong cong curve prolongation selection › curve prolongation
+Bảng con|Selection › Curve Prolongation|Contour points included	Bảng con	Selection › Curve Prolongation	Contour points included		Gồm cả điểm đường bao	Tùy chọn trong bảng con của lệnh Selection		gom ca diem duong bao contour points included selection › curve prolongation
+Bảng con|Launch Easy Grading|Grain Line Axis Transmission	Bảng con	Launch Easy Grading	Grain Line Axis Transmission		Truyền trục canh sợi	Tùy chọn trong bảng con của lệnh Launch Easy Grading		truyen truc canh soi grain line axis transmission launch easy grading
+Bảng con|Launch Easy Grading|Cross Line Axis Transmission	Bảng con	Launch Easy Grading	Cross Line Axis Transmission		Truyền trục ngang sợi	Tùy chọn trong bảng con của lệnh Launch Easy Grading		truyen truc ngang soi cross line axis transmission launch easy grading
+Bảng con|Launch Easy Grading|Comment Axis Transmission	Bảng con	Launch Easy Grading	Comment Axis Transmission		Truyền trục ghi chú	Tùy chọn trong bảng con của lệnh Launch Easy Grading		truyen truc ghi chu comment axis transmission launch easy grading
+Bảng con|Launch Easy Grading|Grading Axis Transmission	Bảng con	Launch Easy Grading	Grading Axis Transmission		Truyền trục nhảy size	Tùy chọn trong bảng con của lệnh Launch Easy Grading		truyen truc nhay size grading axis transmission launch easy grading
+Bảng con|Launch Easy Grading|Ref.Axis Transmission	Bảng con	Launch Easy Grading	Ref.Axis Transmission		Truyền trục tham chiếu	Tùy chọn trong bảng con của lệnh Launch Easy Grading		truyen truc tham chieu ref.axis transmission launch easy grading
+Bảng con|Launch Easy Grading|Special Axis Transmission	Bảng con	Launch Easy Grading	Special Axis Transmission		Truyền trục đặc biệt	Tùy chọn trong bảng con của lệnh Launch Easy Grading		truyen truc dac biet special axis transmission launch easy grading
+Bảng con|Launch Easy Grading|Other Axis Transmission	Bảng con	Launch Easy Grading	Other Axis Transmission		Truyền trục khác	Tùy chọn trong bảng con của lệnh Launch Easy Grading		truyen truc khac other axis transmission launch easy grading
+Bảng con|Launch Easy Grading|Seam and Cut Transmission	Bảng con	Launch Easy Grading	Seam and Cut Transmission		Truyền đường may và cắt	Tùy chọn trong bảng con của lệnh Launch Easy Grading		truyen duong may va cat seam and cut transmission launch easy grading
+Bảng con|Launch Easy Grading|Name Transmission	Bảng con	Launch Easy Grading	Name Transmission		Truyền tên	Tùy chọn trong bảng con của lệnh Launch Easy Grading		truyen ten name transmission launch easy grading
+Bảng con|Launch Easy Grading|Commentary Transmission	Bảng con	Launch Easy Grading	Commentary Transmission		Truyền ghi chú	Tùy chọn trong bảng con của lệnh Launch Easy Grading		truyen ghi chu commentary transmission launch easy grading
+Bảng con|Launch Easy Grading|ACD Transmission	Bảng con	Launch Easy Grading	ACD Transmission		Truyền ACD	Tùy chọn trong bảng con của lệnh Launch Easy Grading		truyen acd acd transmission launch easy grading
+Bảng con|Launch Easy Grading|Reference Transmission	Bảng con	Launch Easy Grading	Reference Transmission		Truyền tham chiếu	Tùy chọn trong bảng con của lệnh Launch Easy Grading		truyen tham chieu reference transmission launch easy grading
+Bảng con|Show/Hide Mark › Working Motif Type|Default Motif Type	Bảng con	Show/Hide Mark › Working Motif Type	Default Motif Type		Kiểu họa tiết mặc định	Tùy chọn trong bảng con của lệnh Show/Hide Mark		kieu hoa tiet mac dinh default motif type show/hide mark › working motif type
+Bảng con|Motif type update › Updating Motif Type|Default Motif Type	Bảng con	Motif type update › Updating Motif Type	Default Motif Type		Kiểu họa tiết mặc định	Tùy chọn trong bảng con của lệnh Motif type update		kieu hoa tiet mac dinh default motif type motif type update › updating motif type
+Bảng con|Visu. Selec.|Update visualization	Bảng con	Visu. Selec.	Update visualization		Cập nhật hiển thị	Tùy chọn trong bảng con của lệnh Visu. Selec.		cap nhat hien thi update visualization visu. selec.

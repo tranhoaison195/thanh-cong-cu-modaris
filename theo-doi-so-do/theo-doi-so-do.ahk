@@ -1,0 +1,587 @@
+#Requires AutoHotkey v2.0
+#SingleInstance Force
+; ============================================================
+;  THEO DÕI SƠ ĐỒ DIAMINO
+;  Chạy ngầm, canh các thư mục sơ đồ. Mỗi lần anh bấm Lưu trong Diamino,
+;  file .PLX được đọc lại và một bảng nhỏ hiện ở góc phải dưới:
+;  khổ, dài, hiệu suất, định mức/SP, so với lần lưu trước và với mục tiêu.
+;  Chỉ ĐỌC file, không sửa sơ đồ, không cần quyền admin.
+;  Mọi lần lưu được ghi vào lich-su-so-do.tsv (mở bằng Excel được).
+; ============================================================
+Persistent
+FileEncoding "UTF-8"
+#Include doc-man-hinh.ahk
+#Include cap-nhat-so-do.ahk
+
+INI := A_ScriptDir "\theo-doi-so-do.ini"
+LICH_SU := A_ScriptDir "\lich-su-so-do.tsv"
+DaThay := Map()          ; đường dẫn file → thời gian sửa lần cuối đã đọc
+GanNhat := Map()         ; tên sơ đồ → {dai, hs} lần đọc trước
+gBang := 0
+
+; ---------- cài đặt ----------
+ThuMuc() {
+    s := IniRead(INI, "chung", "thu_muc", "")
+    ds := []
+    for t in StrSplit(s, "|")
+        if (t := Trim(t)) != "" && DirExist(t)
+            ds.Push(t)
+    return ds
+}
+So(x) => IsNumber(x) ? Number(x) : 0
+MucTieu() => So(IniRead(INI, "chung", "muc_tieu", "80"))
+SoCap() => So(IniRead(INI, "chung", "so_cap_thu_muc_con", "3"))
+
+; ---------- đọc file PLX ----------
+; File .PLX của Diamino V6R3 là file chữ. Mỗi nhóm dữ liệu có dòng chú thích "# TÊN:cột:cột…"
+; rồi các dòng "số:giá trị:…". Số nhóm thay đổi theo từng file, nên đọc theo TÊN nhóm:
+;   PLC = tên sơ đồ · PSTA = dài, hiệu suất · LEZ = khổ · VART = số lượng biến thể
+;   VMDL = size của biến thể · IBA = từng chi tiết (tên, biến thể) · IGEO = vị trí chi tiết
+; Đơn vị dài/khổ: 1/10 mm. Hiệu suất: phần trăm × 100.
+; Chi tiết chưa đặt lên sơ đồ nằm quanh gốc toạ độ (toạ độ âm).
+DocPLX(duong) {
+    try txt := FileRead(duong, "CP1252")
+    catch
+        return 0
+    nhom := Map(), dong := Map(), cur := ""
+    Loop Parse, txt, "`n", "`r" {
+        d := A_LoopField
+        if (d = "")
+            continue
+        if RegExMatch(d, "^# ([A-Z]+):", &m) {
+            cur := m[1]
+            continue
+        }
+        if (SubStr(d, 1, 1) = "#")
+            continue
+        c := StrSplit(d, ":")
+        if !IsInteger(c[1])
+            continue
+        if (!nhom.Has(c[1]) && cur != "")
+            nhom[c[1]] := cur
+        ten := nhom.Has(c[1]) ? nhom[c[1]] : "?"
+        if !dong.Has(ten)
+            dong[ten] := []
+        dong[ten].Push(c)
+    }
+    L(t) => dong.Has(t) ? dong[t] : []
+    kq := {ten: "", kho: 0, dai: 0, hs: 0, sp: 0, size: "", duong: duong, khoTen: 0
+        , soCT: 0, chuaDat: [], thieu: ""}
+    for c in L("PLC")
+        if (c.Length >= 4) {
+            kq.ten := c[4]
+            break
+        }
+    for c in L("PSTA")
+        if (c.Length >= 6) {
+            kq.dai := So(c[4]) / 10000, kq.hs := So(c[6]) / 100
+            break
+        }
+    for c in L("LEZ")
+        if (c.Length >= 3) {
+            kq.kho := So(c[3]) / 10000
+            break
+        }
+    for c in L("VART")
+        if (c.Length >= 4)
+            kq.sp += So(c[4])
+    sizeCua := Map(), dsSize := []
+    for c in L("VMDL")
+        if (c.Length >= 4) {
+            sizeCua[c[2]] := c[4]
+            daCo := false
+            for x in dsSize
+                if (x = c[4])
+                    daCo := true
+            if (!daCo && c[4] != "")
+                dsSize.Push(c[4])
+        }
+    for s in dsSize
+        kq.size .= (A_Index > 1 ? " " : "") s
+    viTri := Map()
+    for c in L("IGEO")
+        if (c.Length >= 5)
+            viTri[c[2]] := (So(c[3]) >= 0 && So(c[5]) >= 0)
+    demSize := Map()
+    for c in L("IBA")
+        if (c.Length >= 7) {
+            kq.soCT++
+            sz := sizeCua.Has(c[3]) ? sizeCua[c[3]] : "?"
+            demSize[sz] := (demSize.Has(sz) ? demSize[sz] : 0) + 1
+            if !(viTri.Has(c[2]) && viTri[c[2]])
+                kq.chuaDat.Push(Trim(c[7]) " (" sz ")")
+        }
+    ; size nào ít chi tiết hơn size nhiều nhất → có thể thiếu chi tiết
+    nhieu := 0
+    for sz, n in demSize
+        nhieu := Max(nhieu, n)
+    for sz, n in demSize
+        if (n < nhieu)
+            kq.thieu .= (kq.thieu = "" ? "" : ", ") sz " (" n "/" nhieu ")"
+    if (kq.ten = "")
+        SplitPath(duong, , , , &tenFile), kq.ten := tenFile
+    ; cách đặt tên của anh: ...=3K142 → 3 sản phẩm, khổ 142 cm. Số trong tên được ưu tiên.
+    if RegExMatch(kq.ten, "i)(\d+)\s*K\s*(\d{2,3}(?:[.,]\d+)?)\s*$", &m) {
+        kq.sp := Integer(m[1])
+        kq.khoTen := So(StrReplace(m[2], ",", ".")) / 100
+    }
+    return kq
+}
+
+; ---------- canh thư mục ----------
+Quet(ghiNhan := true) {
+    global DaThay
+    for goc in ThuMuc() {
+        Loop Files, goc "\*.plx", "R" {
+            ; bỏ qua thư mục quá sâu
+            StrReplace(SubStr(A_LoopFileDir, StrLen(goc) + 1), "\", "", , &cap)
+            if (cap > SoCap())
+                continue
+            t := A_LoopFileTimeModified
+            if DaThay.Has(A_LoopFileFullPath) && DaThay[A_LoopFileFullPath] = t
+                continue
+            moi := !DaThay.Has(A_LoopFileFullPath)
+            DaThay[A_LoopFileFullPath] := t
+            if (!ghiNhan) {   ; lần quét đầu: chỉ nhớ số cũ để so sánh
+                if (kq := DocPLX(A_LoopFileFullPath)) && kq.dai
+                    GanNhat[kq.ten] := kq
+                continue
+            }
+            Sleep 400   ; chờ Diamino ghi xong
+            if !(kq := DocPLX(A_LoopFileFullPath)) || !kq.dai
+                continue
+            BaoMoi(kq, moi)
+        }
+    }
+}
+
+; ---------- bám theo sơ đồ đang mở trong Diamino ----------
+; Đọc tiêu đề cửa sổ "MarkerMaking@MÁY _ TÊN.PLX" (đọc được dù Diamino chạy quyền admin).
+; Tìm file đó (trong thư mục canh, nếu chưa có thì tìm trên các ổ đĩa rồi tự thêm thư mục),
+; sau đó canh riêng file đó mỗi giây: bấm Lưu là bảng cập nhật ngay.
+TenDangMo := "", DuongDangMo := ""
+TenTrenDiamino() {
+    ; nhiều cửa sổ Diamino: ưu tiên cửa sổ đang dùng, không thì cửa sổ đầu tiên có mở sơ đồ
+    dau := ""
+    for h in WinGetList("MarkerMaking@") {
+        try t := WinGetTitle("ahk_id " h)
+        catch
+            continue
+        if RegExMatch(t, "i) _ (.+?)\.plx\s*\*?\s*$", &m) {
+            if WinActive("ahk_id " h)
+                return Trim(m[1])
+            if (dau = "")
+                dau := Trim(m[1])
+        }
+    }
+    return dau
+}
+TimFile(ten) {
+    for duong, t in DaThay {
+        SplitPath(duong, , , , &tenFile)
+        if (tenFile = ten)
+            return duong
+    }
+    for goc in ThuMuc()
+        Loop Files, goc "\" ten ".plx", "R"
+            return A_LoopFileFullPath
+    ; chưa có: tìm trên các ổ đĩa cứng (bỏ thư mục hệ thống) - chỉ làm 1 lần cho mỗi sơ đồ
+    ToolTip("Đang tìm file " ten ".PLX trên các ổ đĩa…")
+    bo := "i)^(Windows|Program Files|Program Files \(x86\)|ProgramData|\$Recycle\.Bin|System Volume Information|Recovery|AppData)$"
+    kq := ""
+    for o in StrSplit(DriveGetList("FIXED")) {
+        Loop Files, o ":\*", "D" {
+            if RegExMatch(A_LoopFileName, bo)
+                continue
+            Loop Files, A_LoopFileFullPath "\" ten ".plx", "R" {
+                if (kq = "" || FileGetTime(A_LoopFileFullPath) > FileGetTime(kq))
+                    kq := A_LoopFileFullPath
+            }
+        }
+        Loop Files, o ":\" ten ".plx"
+            kq := A_LoopFileFullPath
+    }
+    ToolTip()
+    if (kq != "") {
+        SplitPath(kq, , &thuMuc)
+        ds := ThuMuc(), co := false
+        for t in ds
+            if (InStr(thuMuc "\", t "\") = 1)
+                co := true
+        if !co {
+            ds.Push(thuMuc), LuuThuMuc(ds)
+            TrayTip("Đã tự thêm thư mục canh:`n" thuMuc, "Theo dõi sơ đồ")
+        }
+    }
+    return kq
+}
+TheoDiamino() {
+    global TenDangMo, DuongDangMo, DaThay
+    ten := TenTrenDiamino()
+    if (ten != "" && ten != TenDangMo) {
+        TenDangMo := ten
+        duong := TimFile(ten)
+        DuongDangMo := duong
+        if (duong != "") {
+            DaThay[duong] := FileGetTime(duong)
+            if (kq := DocPLX(duong)) && kq.dai {
+                truoc := GanNhat.Has(kq.ten) ? GanNhat[kq.ten] : 0
+                GanNhat[kq.ten] := kq
+                HienBang(kq, truoc)
+            }
+        }
+        return
+    }
+    ; sơ đồ mới chưa có file: chờ anh lưu vào một thư mục đang canh
+    if (DuongDangMo = "" && TenDangMo != "") {
+        for duong, t in DaThay {
+            SplitPath(duong, , , , &tenFile)
+            if (tenFile = TenDangMo)
+                DuongDangMo := duong
+        }
+    }
+    ; canh riêng file đang mở: lưu là cập nhật
+    if (DuongDangMo != "" && FileExist(DuongDangMo)) {
+        t := FileGetTime(DuongDangMo)
+        if !(DaThay.Has(DuongDangMo) && DaThay[DuongDangMo] = t) {
+            DaThay[DuongDangMo] := t
+            Sleep 400
+            if (kq := DocPLX(DuongDangMo)) && kq.dai
+                BaoMoi(kq, false)
+        }
+    }
+}
+
+BaoMoi(kq, moi) {
+    global GanNhat
+    truoc := GanNhat.Has(kq.ten) ? GanNhat[kq.ten] : 0
+    GanNhat[kq.ten] := kq
+    GhiLichSu(kq)
+    HienBang(kq, truoc)
+}
+
+GhiLichSu(kq) {
+    if !FileExist(LICH_SU)
+        FileAppend("Thời gian`tTên sơ đồ`tKhổ (m)`tDài (m)`tHiệu suất (%)`tSố SP`tSize`tFile`tChưa đặt`tLoại`tĐịnh mức (yd/SP)`r`n", LICH_SU, "UTF-8-RAW")
+    FileAppend(FormatTime(, "yyyy-MM-dd HH:mm:ss") "`t" kq.ten "`t" Format("{:.3f}", kq.kho) "`t" Format("{:.4f}", kq.dai) "`t"
+        . Format("{:.2f}", kq.hs) "`t" kq.sp "`t" kq.size "`t" kq.duong "`t" kq.chuaDat.Length "/" kq.soCT "`t" LOAI[LoaiCua(kq.ten)][1] "`t" Format("{:.3f}", DinhMuc(kq)) "`r`n", LICH_SU, "UTF-8-RAW")
+}
+
+; ---------- bảng số liệu (hiện suốt, kéo đi được) ----------
+; 3 chế độ: "day" = đầy đủ, "nho" = thu nhỏ 1 dòng, "an" = ẩn. Ctrl+Alt+D bật/tắt.
+KqCuoi := 0, TruocCuoi := 0, NutBang := Map()
+CheDo() => IniRead(INI, "bang", "che_do", "day")
+
+; ---------- định mức (yard/SP) ----------
+; Định mức = (dài sơ đồ + hao đầu bàn) ÷ số SP ÷ 0,9144
+LOAI := [["Thường", 0.03], ["Bông", 0.05], ["Ép tảng dài", 0.05], ["Ép tảng ngắn", 0.04]]
+KhoaTen(ten) => StrReplace(StrReplace(StrReplace(ten, "=", "~"), "[", "("), "]", ")")
+LoaiCua(ten) {
+    i := IniRead(INI, "loai", KhoaTen(ten), "")
+    return IsInteger(i) && i >= 1 && i <= LOAI.Length ? Integer(i) : 1
+}
+DinhMuc(kq) => kq.sp ? (kq.dai + LOAI[LoaiCua(kq.ten)][2]) / kq.sp / 0.9144 : 0
+ChuLoai(ten) => LOAI[LoaiCua(ten)][1] " +" Round(LOAI[LoaiCua(ten)][2] * 100) "cm ▾"
+DoiLoai(*) {
+    if !KqCuoi
+        return
+    i := Mod(LoaiCua(KqCuoi.ten), LOAI.Length) + 1
+    IniWrite(i, INI, "loai", KhoaTen(KqCuoi.ten))
+    VeBang()
+}
+
+HienBang(kq, truoc) {
+    global KqCuoi, TruocCuoi
+    KqCuoi := kq, TruocCuoi := truoc
+    VeBang()
+}
+
+DoiCheDo(cd, *) {
+    if (cd = "an" && CheDo() != "an")
+        IniWrite(CheDo(), INI, "bang", "truoc_khi_an")
+    IniWrite(cd, INI, "bang", "che_do")
+    VeBang()
+    if (cd = "an")
+        TrayTip("Bảng đã ẩn. Ấn Ctrl+Alt+D hoặc chuột phải chữ H dưới khay để mở lại.", "Theo dõi sơ đồ")
+}
+BatTatBang(*) {
+    if (CheDo() = "an")
+        DoiCheDo(IniRead(INI, "bang", "truoc_khi_an", "day"))
+    else
+        DoiCheDo("an")
+}
+^!d:: BatTatBang()
+
+LuuViTri() {
+    global gBang
+    if !IsObject(gBang)
+        return
+    try {
+        gBang.GetPos(&x, &y)
+        IniWrite(x, INI, "bang", "x"), IniWrite(y, INI, "bang", "y")
+    }
+}
+
+; tình trạng chi tiết: ưu tiên ô đếm đọc trên màn hình, không có thì lấy từ file
+TinhTrangCT(kq) {
+    if (kq.HasOwnProp("chuaSo") && kq.chuaSo != "" && kq.tongSo != "")
+        return {chua: kq.chuaSo, tong: kq.tongSo}
+    return kq.soCT ? {chua: kq.chuaDat.Length, tong: kq.soCT} : 0
+}
+LaSong(kq) => kq && kq.HasOwnProp("song") && kq.song
+
+VeBang() {
+    global gBang, NutBang
+    LuuViTri()
+    try gBang.Destroy()
+    gBang := 0, NutBang := Map()
+    cd := CheDo()
+    if (cd = "an")
+        return
+    kq := KqCuoi, truoc := TruocCuoi, mt := MucTieu()
+    g := Gui("+AlwaysOnTop -Caption +ToolWindow +E0x08000000 +Border")   ; không cướp chuột/phím của Diamino
+    g.BackColor := "1B2B44"
+    g.MarginX := 12, g.MarginY := 8
+    ; hàng đầu: tên sơ đồ + nút thu nhỏ/phóng to + nút ẩn
+    g.SetFont("s10 cFFFFFF bold", "Segoe UI")
+    g.AddText("w262 r1", kq ? kq.ten : "Theo dõi sơ đồ")
+    g.SetFont("s11 bold cB8C7DC")
+    n1 := g.AddText("x+4 yp-2 w18 Center +0x100", cd = "nho" ? "▢" : "–")
+    n1.OnEvent("Click", DoiCheDo.Bind(cd = "nho" ? "day" : "nho"))
+    n2 := g.AddText("x+2 yp w18 Center +0x100", "×")
+    n2.OnEvent("Click", DoiCheDo.Bind("an"))
+    NutBang[n1.Hwnd] := 1, NutBang[n2.Hwnd] := 1
+    if !kq {
+        g.SetFont("s9 italic norm cB8C7DC")
+        g.AddText("xm w300", "Chưa có sơ đồ. Bấm Lưu trong Diamino là có số.")
+    } else if (cd = "nho") {
+        mau := kq.hs >= mt ? "c7CE0A0" : "cFF8A8A"
+        g.SetFont("s12 bold " mau)
+        g.AddText("xm", Format("{:.2f}", kq.hs) "%")
+        g.SetFont("s12 bold cFFFFFF")
+        g.AddText("x+10 yp", Format("{:.3f}", kq.dai) " m")
+        if (kq.sp)
+            g.AddText("x+10 yp", Format("{:.3f}", DinhMuc(kq)) " yd")
+        if (tt := TinhTrangCT(kq)) {
+            g.SetFont("s10 bold " (tt.chua ? "cFF8A8A" : "c7CE0A0"))
+            g.AddText("x+10 yp+2", tt.chua ? "còn " tt.chua " CT" : "đủ CT ✓")
+        }
+        if LaSong(kq) {
+            g.SetFont("s8 norm c8FA3BF")
+            g.AddText("x+8 yp+2", "● chưa lưu")
+        }
+    } else {
+        if LaSong(kq) {
+            g.SetFont("s8 bold c7FB2FF")
+            g.AddText("xm w300", "● Đang giác · số đọc trên màn hình Diamino (chưa lưu)")
+        }
+        g.SetFont("s9 cB8C7DC norm")
+        g.AddText("xm w300", "Khổ " Format("{:.3f}", kq.kho) " m" (kq.sp ? "   ·   " kq.sp " SP" : "") (kq.size != "" ? "   ·   " kq.size : ""))
+        g.SetFont("s20 bold", "Segoe UI")
+        mau := kq.hs >= mt ? "c7CE0A0" : "cFF8A8A"
+        g.AddText("xm w150 " mau, Format("{:.2f}", kq.hs) "%")
+        g.AddText("x+0 yp w150 cFFFFFF Right", Format("{:.3f}", kq.dai) " m")
+        g.SetFont("s9 norm cB8C7DC")
+        g.AddText("xm w150", "Hiệu suất (mục tiêu " mt "%)")
+        g.AddText("x+0 yp w150 Right", "Dài sơ đồ")
+        if (kq.sp) {
+            g.SetFont("s11 bold cFFFFFF")
+            g.AddText("xm w190", "Định mức " Format("{:.3f}", DinhMuc(kq)) " yd/SP")
+            g.SetFont("s9 bold cFFD166")
+            nl := g.AddText("x+0 yp+2 w110 Right +0x100", ChuLoai(kq.ten))
+            nl.OnEvent("Click", DoiLoai)
+            NutBang[nl.Hwnd] := 1
+            g.SetFont("s8 norm c8FA3BF")
+            g.AddText("xm w300", "(" Format("{:.3f}", kq.dai) " + " Format("{:.2f}", LOAI[LoaiCua(kq.ten)][2]) ") ÷ " kq.sp " SP ÷ 0,9144 · bấm chữ vàng để đổi loại")
+            g.SetFont("s9 norm cB8C7DC")
+        }
+        if (tt := TinhTrangCT(kq)) {
+            if (tt.chua) {
+                ds := ""
+                if (kq.chuaDat.Length = tt.chua)
+                    for x in kq.chuaDat {
+                        if (A_Index > 6) {
+                            ds .= ", …"
+                            break
+                        }
+                        ds .= (A_Index > 1 ? ", " : ": ") x
+                    }
+                g.SetFont("s9 bold cFF8A8A")
+                g.AddText("xm w300", "Còn " tt.chua "/" tt.tong " chi tiết chưa đặt" ds)
+            } else {
+                g.SetFont("s9 bold c7CE0A0")
+                g.AddText("xm w300", "Đã đặt đủ " tt.tong " chi tiết ✓")
+            }
+            if (kq.thieu != "") {
+                g.SetFont("s9 bold cFFD166")
+                g.AddText("xm w300", "Size ít chi tiết hơn các size khác: " kq.thieu)
+            }
+        }
+        if (kq.khoTen && Abs(kq.khoTen - kq.kho) > 0.0015) {
+            g.SetFont("s9 bold cFFD166")
+            g.AddText("xm w300", "Chú ý: tên ghi khổ " Format("{:.2f}", kq.khoTen) " m nhưng sơ đồ đang khổ " Format("{:.3f}", kq.kho) " m")
+        }
+        if (truoc) {
+            dHs := kq.hs - truoc.hs, dDai := kq.dai - truoc.dai
+            g.SetFont("s9 bold " (dHs >= 0 ? "c7CE0A0" : "cFF8A8A"))
+            g.AddText("xm w300", (LaSong(kq) ? "So với lần lưu gần nhất: " : "So với lần lưu trước: ") (dHs >= 0 ? "+" : "") Format("{:.2f}", dHs) "% hiệu suất, "
+                . (dDai <= 0 ? "" : "+") Format("{:.1f}", dDai * 100) " cm dài")
+        } else {
+            g.SetFont("s9 italic norm cB8C7DC")
+            g.AddText("xm w300", "Chưa có lần lưu trước để so.")
+        }
+        g.SetFont("s8 norm c8FA3BF")
+        g.AddText("xm w300", "Kéo để di chuyển · – thu nhỏ · × ẩn · Ctrl+Alt+D mở lại")
+    }
+    g.Show("NoActivate AutoSize Hide")
+    g.GetPos(, , &w, &h)
+    MonitorGetWorkArea(MonitorGetPrimary(), &l, &t, &r, &b)
+    x := IniRead(INI, "bang", "x", ""), y := IniRead(INI, "bang", "y", "")
+    ; vị trí đã lưu phải còn nằm trong màn hình (đề phòng rút bớt màn hình)
+    if !(IsInteger(x) && IsInteger(y) && x >= SysGet(76) - w + 40 && y >= SysGet(77) && x <= SysGet(76) + SysGet(78) - 40 && y <= SysGet(77) + SysGet(79) - 30)
+        x := r - w - 16, y := b - h - 16
+    g.Show("NoActivate x" x " y" y)
+    gBang := g
+}
+
+; kéo bảng: bấm vào chỗ trống/chữ (không phải nút) là kéo được cả bảng
+KeoBang(wParam, lParam, msg, hwnd) {
+    global gBang
+    if !IsObject(gBang) || NutBang.Has(hwnd)
+        return
+    if (hwnd = gBang.Hwnd || DllCall("GetAncestor", "Ptr", hwnd, "UInt", 2, "Ptr") = gBang.Hwnd) {
+        PostMessage(0xA1, 2, , , "ahk_id " gBang.Hwnd)   ; WM_NCLBUTTONDOWN, HTCAPTION
+        return 0
+    }
+}
+XongKeo(wParam, lParam, msg, hwnd) {
+    global gBang
+    if IsObject(gBang) && hwnd = gBang.Hwnd
+        LuuViTri()
+}
+OnMessage(0x0201, KeoBang)
+OnMessage(0x0232, XongKeo)   ; WM_EXITSIZEMOVE
+
+; ---------- cửa sổ lịch sử ----------
+MoLichSu(*) {
+    if !FileExist(LICH_SU) {
+        MsgBox("Chưa có lần lưu nào được ghi.", "Theo dõi sơ đồ")
+        return
+    }
+    g := Gui("+Resize", "Lịch sử sơ đồ")
+    g.SetFont("s9", "Segoe UI")
+    lv := g.AddListView("w900 r25 Grid", ["Thời gian", "Tên sơ đồ", "Khổ (m)", "Dài (m)", "Hiệu suất (%)", "Số SP", "Size", "File", "Chưa đặt", "Loại", "Định mức (yd/SP)"])
+    Loop Read, LICH_SU {
+        if (A_Index = 1)
+            continue
+        c := StrSplit(A_LoopReadLine, "`t")
+        if (c.Length >= 8)
+            lv.Insert(1, , c*)
+    }
+    Loop 7
+        lv.ModifyCol(A_Index, "AutoHdr")
+    for i in [3, 4, 5, 6]
+        lv.ModifyCol(i, "Float")
+    g.AddButton("xm", "Chép cho tab Báo cáo").OnEvent("Click", (*) => ChepBaoCao(lv))
+    g.AddButton("x+8", "Mở bằng Excel").OnEvent("Click", (*) => Run('"' LICH_SU '"'))
+    g.OnEvent("Size", (gg, mm, w, h) => (mm = -1 ? 0 : lv.Move(, , w - 20, h - 50)))
+    g.Show()
+}
+; chỉ lấy lần lưu MỚI NHẤT của mỗi sơ đồ, đúng thứ tự cột tab Báo cáo: tên, khổ, dài, hiệu suất, số SP
+ChepBaoCao(lv) {
+    da := Map(), s := ""
+    Loop lv.GetCount() {
+        ten := lv.GetText(A_Index, 2)
+        if da.Has(ten)
+            continue
+        da[ten] := 1
+        s .= ten "`t" lv.GetText(A_Index, 3) "`t" lv.GetText(A_Index, 4) "`t" lv.GetText(A_Index, 5) "`t" lv.GetText(A_Index, 6) "`r`n"
+    }
+    A_Clipboard := s
+    ToolTip("Đã chép " da.Count " sơ đồ. Dán vào tab Báo cáo → Dán danh sách.")
+    SetTimer(() => ToolTip(), -2500)
+}
+
+; ---------- khay hệ thống ----------
+ThemThuMuc(*) {
+    d := DirSelect(, 0, "Chọn thư mục chứa sơ đồ (.PLX) cần canh")
+    if (d = "")
+        return
+    ds := ThuMuc()
+    for t in ds
+        if (t = d)
+            return
+    ds.Push(d)
+    LuuThuMuc(ds)
+    Quet(false)
+    TrayTip("Đang canh: " d, "Theo dõi sơ đồ")
+}
+BoThuMuc(*) {
+    ds := ThuMuc()
+    if !ds.Length
+        return
+    s := ""
+    for i, t in ds
+        s .= i ". " t "`n"
+    r := InputBox("Gõ số thứ tự thư mục muốn bỏ:`n`n" s, "Bỏ thư mục canh", "w520 h" (160 + 18 * ds.Length))
+    if (r.Result = "OK" && IsInteger(r.Value) && r.Value >= 1 && r.Value <= ds.Length)
+        ds.RemoveAt(r.Value), LuuThuMuc(ds)
+}
+LuuThuMuc(ds) {
+    s := ""
+    for t in ds
+        s .= (A_Index > 1 ? "|" : "") t
+    IniWrite(s, INI, "chung", "thu_muc")
+}
+DatMucTieu(*) {
+    r := InputBox("Hiệu suất mục tiêu (%):", "Theo dõi sơ đồ", "w260 h120", MucTieu())
+    if (r.Result = "OK" && IsNumber(r.Value))
+        IniWrite(r.Value, INI, "chung", "muc_tieu")
+}
+MoiNhat(hien := true, *) {
+    ; lấy sơ đồ lưu gần nhất trong các thư mục canh
+    moi := "", tMoi := 0
+    for goc in ThuMuc()
+        Loop Files, goc "\*.plx", "R"
+            if (A_LoopFileTimeModified > tMoi)
+                tMoi := A_LoopFileTimeModified, moi := A_LoopFileFullPath
+    if (moi = "") {
+        if hien
+            MsgBox("Chưa có thư mục canh hoặc thư mục chưa có file .PLX.", "Theo dõi sơ đồ")
+        return
+    }
+    if (kq := DocPLX(moi)) {
+        if (hien && CheDo() = "an")
+            IniWrite("day", INI, "bang", "che_do")
+        HienBang(kq, 0)
+    }
+}
+
+A_IconTip := "Theo dõi sơ đồ Diamino"
+tray := A_TrayMenu
+tray.Delete()
+tray.Add("Xem lịch sử sơ đồ", MoLichSu)
+tray.Add("Hiện / ẩn bảng số liệu  (Ctrl+Alt+D)", BatTatBang)
+tray.Add("Hiện sơ đồ lưu gần nhất", MoiNhat.Bind(true))
+tray.Add("Đọc số trên màn hình (chưa lưu)", ChonDocMH)
+if DocMHBat()
+    tray.Check("Đọc số trên màn hình (chưa lưu)")
+tray.Add("Ghi nhật ký đọc màn hình (để gửi Claude)", ChonNhatKyMH)
+if IniRead(INI, "man_hinh", "nhat_ky", "0") = "1"
+    tray.Check("Ghi nhật ký đọc màn hình (để gửi Claude)")
+tray.Add()
+tray.Add("Thêm thư mục canh…", ThemThuMuc)
+tray.Add("Bỏ thư mục canh…", BoThuMuc)
+tray.Add("Đặt hiệu suất mục tiêu…", DatMucTieu)
+tray.Add("Cập nhật bản mới", CNS_KiemTra.Bind(false))
+tray.Add()
+tray.Add("Thoát", (*) => ExitApp())
+tray.Default := "Xem lịch sử sơ đồ"
+
+Quet(false)
+MoiNhat(false)
+SetTimer(Quet, 2000)
+SetTimer(TheoDiamino, 1000)
+SetTimer(DocManHinh, 1500)
+CNS_SauKhiMo()
+TrayTip("Tự bám theo sơ đồ đang mở trong Diamino. Bấm Lưu là bảng cập nhật. Ctrl+Alt+D: hiện/ẩn bảng.", "Theo dõi sơ đồ")
