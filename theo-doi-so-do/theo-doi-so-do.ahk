@@ -278,12 +278,12 @@ BaoMoi(kq, moi) {
     HienBang(kq, truoc)
 }
 
-DAU_LS := "Thời gian`tTên sơ đồ`tKhổ (m)`tDài (m)`tHiệu suất (%)`tSố SP`tSize`tFile`tChưa đặt`tLoại`tĐịnh mức (yd/SP)`tTrạng thái"
+DAU_LS := "Thời gian`tTên sơ đồ`tKhổ (m)`tDài (m)`tHiệu suất (%)`tSố SP`tSize`tFile`tChưa đặt`tLoại`tĐịnh mức (m/SP)`tĐịnh mức (yd/SP)`tTrạng thái"
 DongLS(kq, trangThai) {
     tt := TinhTrangCT(kq)
     return FormatTime(, "yyyy-MM-dd HH:mm:ss") "`t" kq.ten "`t" Format("{:.3f}", kq.kho) "`t" Format("{:.4f}", kq.dai) "`t"
         . Format("{:.2f}", kq.hs) "`t" kq.sp "`t" kq.size "`t" kq.duong "`t" (tt ? tt.chua "/" tt.tong : "") "`t" LOAI[LoaiCua(kq.ten)][1] "`t"
-        . (kq.sp ? Format("{:.3f}", DinhMuc(kq)) : "") "`t" trangThai "`r`n"
+        . (kq.sp ? Format("{:.4f}", DinhMucM(kq)) : "") "`t" (kq.sp ? Format("{:.3f}", DinhMuc(kq)) : "") "`t" trangThai "`r`n"
 }
 DamBaoDauLS() {
     if !FileExist(LICH_SU) {
@@ -295,10 +295,26 @@ DamBaoDauLS() {
         dau := A_LoopReadLine
         break
     }
-    if !InStr(dau, "Trạng thái") {   ; file lịch sử cũ: thêm cột Trạng thái
+    if !InStr(dau, "m/SP") {   ; file lịch sử cũ: thêm cột Trạng thái, Định mức (m/SP)
         s := ""
-        Loop Read, LICH_SU
-            s .= (A_Index = 1 ? DAU_LS : A_LoopReadLine) "`r`n"
+        Loop Read, LICH_SU {
+            if (A_Index = 1) {
+                s .= DAU_LS "`r`n"
+                continue
+            }
+            c := StrSplit(A_LoopReadLine, "`t")
+            if (c.Length < 8)
+                continue
+            while (c.Length < 11)
+                c.Push("")
+            tt := c.Length >= 12 ? c[12] : "Đã lưu"
+            yd := StrReplace(c[11], ",", ".")
+            m := IsNumber(yd) ? Format("{:.4f}", yd * 0.9144) : ""
+            d := ""
+            Loop 10
+                d .= c[A_Index] "`t"
+            s .= d m "`t" c[11] "`t" tt "`r`n"
+        }
         GhiLaiLichSu(s)
     }
 }
@@ -307,7 +323,7 @@ BoTamLS(ten) {
     s := "", doi := false
     Loop Read, LICH_SU {
         c := StrSplit(A_LoopReadLine, "`t")
-        if (A_Index > 1 && c.Length >= 12 && c[2] = ten && SubStr(c[12], 1, 3) = "Tạm") {
+        if (A_Index > 1 && c.Length >= 13 && c[2] = ten && SubStr(c[13], 1, 3) = "Tạm") {
             doi := true
             continue
         }
@@ -360,7 +376,8 @@ LoaiCua(ten) {
     i := IniRead(INI, "loai", KhoaTen(ten), "")
     return IsInteger(i) && i >= 1 && i <= LOAI.Length ? Integer(i) : 1
 }
-DinhMuc(kq) => kq.sp ? (kq.dai + LOAI[LoaiCua(kq.ten)][2]) / kq.sp / 0.9144 : 0
+DinhMucM(kq) => kq.sp ? (kq.dai + LOAI[LoaiCua(kq.ten)][2]) / kq.sp : 0   ; mét/SP (chưa chia 0,9144)
+DinhMuc(kq) => DinhMucM(kq) / 0.9144                                          ; yard/SP
 ChuLoai(ten) => LOAI[LoaiCua(ten)][1] " +" Round(LOAI[LoaiCua(ten)][2] * 100) "cm ▾"
 DoiLoai(*) {
     if !KqCuoi
@@ -489,7 +506,7 @@ VeBang() {
             nl.OnEvent("Click", DoiLoai)
             NutBang[nl.Hwnd] := 1
             g.SetFont("s8 norm c8FA3BF")
-            g.AddText("xm w300", "(" Format("{:.3f}", kq.dai) " + " Format("{:.2f}", LOAI[LoaiCua(kq.ten)][2]) ") ÷ " kq.sp " SP ÷ 0,9144 · bấm chữ vàng để đổi loại")
+            g.AddText("xm w300", "(" Format("{:.3f}", kq.dai) " + " Format("{:.2f}", LOAI[LoaiCua(kq.ten)][2]) ") ÷ " kq.sp " SP = " Format("{:.4f}", DinhMucM(kq)) " m/SP ÷ 0,9144 · bấm chữ vàng đổi loại")
             g.SetFont("s9 norm cB8C7DC")
         }
         if (tt := TinhTrangCT(kq)) {
@@ -566,10 +583,11 @@ MoLichSu(*) {
         MsgBox("Chưa có lần lưu nào được ghi.", "Theo dõi sơ đồ")
         return
     }
+    try DamBaoDauLS()   ; file cũ: thêm cột mới trước khi hiện
     g := Gui("+Resize", "Lịch sử sơ đồ")
     g.SetFont("s9", "Segoe UI")
     ; cột cuối (ẩn) = số dòng trong file, để xoá đúng dòng
-    lv := g.AddListView("w900 r25 Grid", ["Thời gian", "Tên sơ đồ", "Khổ (m)", "Dài (m)", "Hiệu suất (%)", "Số SP", "Size", "File", "Chưa đặt", "Loại", "Định mức (yd/SP)", "Trạng thái", "#"])
+    lv := g.AddListView("w900 r25 Grid", ["Thời gian", "Tên sơ đồ", "Khổ (m)", "Dài (m)", "Hiệu suất (%)", "Số SP", "Size", "File", "Chưa đặt", "Loại", "Định mức (m/SP)", "Định mức (yd/SP)", "Trạng thái", "#"])
     LvLS := lv
     g.OnEvent("Close", DongCuaSoLS)
     NapLichSu(lv)
@@ -591,23 +609,23 @@ NapLichSu(lv) {
                 continue
             c := StrSplit(A_LoopReadLine, "`t")
             if (c.Length >= 8) {
-                while (c.Length < 12)
+                while (c.Length < 13)
                     c.Push("")
                 c.Push(A_Index)
                 lv.Insert(1, , c*)
             }
         }
-    Loop 12
+    Loop 13
         lv.ModifyCol(A_Index, "AutoHdr")
     lv.ModifyCol(8, 120)
-    lv.ModifyCol(13, 0)
+    lv.ModifyCol(14, 0)
     for i in [3, 4, 5, 6]
         lv.ModifyCol(i, "Float")
 }
 XoaDongChon(lv) {
     bo := Map(), r := 0
     while (r := lv.GetNext(r))
-        bo[Integer(lv.GetText(r, 13))] := 1
+        bo[Integer(lv.GetText(r, 14))] := 1
     if !bo.Count {
         ToolTip("Chọn dòng cần xoá trước (giữ Ctrl hoặc Shift để chọn nhiều dòng).")
         SetTimer(() => ToolTip(), -2500)
