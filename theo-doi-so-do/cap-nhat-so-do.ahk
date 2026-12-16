@@ -83,5 +83,19 @@ CNS_SauKhiMo() {
         CNS_Bao("Đã cập nhật lên bản " v ".")
     }
     if (IniRead(INI, "chung", "tu_cap_nhat", "1") = "1")
-        SetTimer(() => CNS_KiemTra(true), -8000)
+        SetTimer(() => CNS_KiemTra(true), -3000)
 }
+
+; Nếu tool gặp lỗi: không hiện bảng lỗi chặn màn hình, chỉ ghi vào loi.log
+; rồi kiểm tra bản sửa trên GitHub ngay. Có bản mới là tự tải và chạy lại.
+CNS_KhiLoi(e, *) {
+    static daBao := false
+    try FileAppend(FormatTime(, "yyyy-MM-dd HH:mm:ss") "`t" e.Message "`t" e.What "`t" e.Line "`t" (e.HasProp("Extra") ? e.Extra : "") "`n", A_ScriptDir "\loi.log", "UTF-8")
+    if !daBao {
+        daBao := true
+        TrayTip("Tool gặp lỗi (đã ghi vào loi.log). Đang tìm bản sửa trên mạng…", "Theo dõi sơ đồ")
+        SetTimer(() => CNS_KiemTra(true), -500)
+    }
+    return 1
+}
+OnError(CNS_KhiLoi)
