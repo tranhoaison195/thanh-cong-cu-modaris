@@ -75,4 +75,7 @@ CN_SauKhiMo() {
     }
     if (IniRead(FILE_CAI, "chung", "tu_cap_nhat", "1") = "1")
         SetTimer(() => CN_KiemTra(true), -5000)
+    ; đang chạy cũng tự kiểm tra mỗi 30 phút, có bản mới là tự cập nhật
+    if (IniRead(FILE_CAI, "chung", "tu_cap_nhat", "1") = "1")
+        SetTimer(() => CN_KiemTra(true), 30 * 60 * 1000)
 }

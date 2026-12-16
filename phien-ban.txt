@@ -1,4 +1,4 @@
-2026120902
+2026121601
 thanh-cong-cu-modaris.ahk
 cong-thuc-mchart.ahk
 ai-modaris.ahk

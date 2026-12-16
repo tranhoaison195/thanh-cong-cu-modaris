@@ -84,6 +84,9 @@ CNS_SauKhiMo() {
     }
     if (IniRead(INI, "chung", "tu_cap_nhat", "1") = "1")
         SetTimer(() => CNS_KiemTra(true), -3000)
+    ; đang chạy cũng tự kiểm tra mỗi 30 phút, có bản mới là tự cập nhật
+    if (IniRead(INI, "chung", "tu_cap_nhat", "1") = "1")
+        SetTimer(() => CNS_KiemTra(true), 30 * 60 * 1000)
 }
 
 ; Nếu tool gặp lỗi: không hiện bảng lỗi chặn màn hình, chỉ ghi vào loi.log
