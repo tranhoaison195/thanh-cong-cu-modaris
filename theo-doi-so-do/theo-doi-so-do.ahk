@@ -237,6 +237,8 @@ TheoDiamino() {
     ten := TenTrenDiamino()
     if (ten != "" && ten != TenDangMo) {
         TenDangMo := ten
+        if LoaiPhien.Has(ten)   ; mở sơ đồ: về Thường
+            LoaiPhien.Delete(ten)
         duong := TimFile(ten)
         DuongDangMo := duong
         if (duong != "") {
@@ -385,11 +387,9 @@ CheDo() => IniRead(INI, "bang", "che_do", "day")
 ; Định mức = (dài sơ đồ + hao đầu bàn) ÷ số SP ÷ 0,9144
 LOAI := [["Thường", 0.03], ["Bông", 0.05], ["Ép tảng dài", 0.05], ["Ép tảng ngắn", 0.04]]
 KhoaTen(ten) => StrReplace(StrReplace(StrReplace(ten, "=", "~"), "[", "("), "]", ")")
-; Loại của sơ đồ: mặc định "Thường"; sơ đồ nào anh đã bấm chọn thì giữ đúng loại đó.
-LoaiCua(ten) {
-    i := IniRead(INI, "loai", KhoaTen(ten), "")
-    return IsInteger(i) && i >= 1 && i <= LOAI.Length ? Integer(i) : 1
-}
+; Loại của sơ đồ: mỗi lần mở sơ đồ là "Thường"; chỉ đổi khi anh bấm chữ vàng (nhớ đến khi mở lại sơ đồ).
+LoaiPhien := Map()
+LoaiCua(ten) => LoaiPhien.Has(ten) ? LoaiPhien[ten] : 1
 DinhMucM(kq) => kq.sp ? (kq.dai + LOAI[LoaiCua(kq.ten)][2]) / kq.sp : 0   ; mét/SP (chưa chia 0,9144)
 DinhMuc(kq) => DinhMucM(kq) / 0.9144                                          ; yard/SP
 ChuLoai(ten) => LOAI[LoaiCua(ten)][1] " +" Round(LOAI[LoaiCua(ten)][2] * 100) "cm ▾"
@@ -397,10 +397,10 @@ DoiLoai(*) {
     if !KqCuoi
         return
     ; bảng vừa hiện sơ đồ mới (vd. vừa mở sơ đồ bằng bấm đúp): bỏ qua cú bấm lỡ rơi vào chữ vàng
-    if (A_TickCount - BangMoiLuc < 1500)
+    if (A_TickCount - BangMoiLuc < 1000)
         return
     i := Mod(LoaiCua(KqCuoi.ten), LOAI.Length) + 1
-    IniWrite(i, INI, "loai", KhoaTen(KqCuoi.ten))
+    LoaiPhien[KqCuoi.ten] := i
     VeBang()
     CapNhatLoaiLS(KqCuoi.ten)   ; Critical bên trong: bấm nhanh nhiều lần cũng ghi lần lượt, đúng loại cuối
 }
