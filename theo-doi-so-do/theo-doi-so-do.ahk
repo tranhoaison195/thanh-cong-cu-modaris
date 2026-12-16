@@ -215,8 +215,23 @@ TimFile(ten) {
     }
     return kq
 }
+; Bảng chỉ hiện khi Diamino đang mở (và không bị thu nhỏ xuống thanh tác vụ),
+; giống thanh công cụ Modaris. Tắt được trong khay: "Chỉ hiện bảng khi mở Diamino".
+ChiKhiDiamino() => IniRead(INI, "bang", "chi_khi_diamino", "1") = "1"
+DiaminoDangMo() {
+    for h in WinGetList("MarkerMaking@")
+        try if (WinGetMinMax("ahk_id " h) != -1)
+            return true
+    return false
+}
+CoDiamino := -1, XemTay := false   ; XemTay: anh tự mở bảng (Ctrl+Alt+D / khay) dù chưa mở Diamino
 TheoDiamino() {
-    global TenDangMo, DuongDangMo, DaThay
+    global TenDangMo, DuongDangMo, DaThay, CoDiamino, XemTay
+    co := DiaminoDangMo()
+    if (co != CoDiamino) {
+        CoDiamino := co, XemTay := false
+        VeBang()
+    }
     ten := TenTrenDiamino()
     if (ten != "" && ten != TenDangMo) {
         TenDangMo := ten
@@ -304,7 +319,22 @@ DoiCheDo(cd, *) {
     if (cd = "an")
         TrayTip("Bảng đã ẩn. Ấn Ctrl+Alt+D hoặc chuột phải chữ H dưới khay để mở lại.", "Theo dõi sơ đồ")
 }
+ChonChiKhiDiamino(ten, *) {
+    bat := !ChiKhiDiamino()
+    IniWrite(bat ? "1" : "0", INI, "bang", "chi_khi_diamino")
+    bat ? A_TrayMenu.Check(ten) : A_TrayMenu.Uncheck(ten)
+    VeBang()
+}
 BatTatBang(*) {
+    global XemTay
+    if (ChiKhiDiamino() && !DiaminoDangMo()) {
+        ; Diamino chưa mở: Ctrl+Alt+D để xem/ẩn tạm bảng
+        XemTay := !XemTay
+        if (CheDo() = "an")
+            IniWrite(IniRead(INI, "bang", "truoc_khi_an", "day"), INI, "bang", "che_do")
+        VeBang()
+        return
+    }
     if (CheDo() = "an")
         DoiCheDo(IniRead(INI, "bang", "truoc_khi_an", "day"))
     else
@@ -337,6 +367,8 @@ VeBang() {
     gBang := 0, NutBang := Map()
     cd := CheDo()
     if (cd = "an")
+        return
+    if (ChiKhiDiamino() && !XemTay && !DiaminoDangMo())
         return
     kq := KqCuoi, truoc := TruocCuoi, mt := MucTieu()
     g := Gui("+AlwaysOnTop -Caption +ToolWindow +E0x08000000 +Border")   ; không cướp chuột/phím của Diamino
@@ -539,6 +571,7 @@ DatMucTieu(*) {
         IniWrite(r.Value, INI, "chung", "muc_tieu")
 }
 MoiNhat(hien := true, *) {
+    global XemTay
     ; lấy sơ đồ lưu gần nhất trong các thư mục canh
     moi := "", tMoi := 0
     for goc in ThuMuc()
@@ -551,6 +584,8 @@ MoiNhat(hien := true, *) {
         return
     }
     if (kq := DocPLX(moi)) {
+        if hien
+            XemTay := true
         if (hien && CheDo() = "an")
             IniWrite("day", INI, "bang", "che_do")
         HienBang(kq, 0)
@@ -570,6 +605,9 @@ tray.Add("Ghi nhật ký đọc màn hình (để gửi Claude)", ChonNhatKyMH)
 if IniRead(INI, "man_hinh", "nhat_ky", "0") = "1"
     tray.Check("Ghi nhật ký đọc màn hình (để gửi Claude)")
 tray.Add()
+tray.Add("Chỉ hiện bảng khi mở Diamino", ChonChiKhiDiamino)
+if ChiKhiDiamino()
+    tray.Check("Chỉ hiện bảng khi mở Diamino")
 tray.Add("Thêm thư mục canh…", ThemThuMuc)
 tray.Add("Bỏ thư mục canh…", BoThuMuc)
 tray.Add("Đặt hiệu suất mục tiêu…", DatMucTieu)
@@ -584,4 +622,4 @@ SetTimer(Quet, 2000)
 SetTimer(TheoDiamino, 1000)
 SetTimer(DocManHinh, 1500)
 CNS_SauKhiMo()
-TrayTip("Tự bám theo sơ đồ đang mở trong Diamino. Bấm Lưu là bảng cập nhật. Ctrl+Alt+D: hiện/ẩn bảng.", "Theo dõi sơ đồ")
+TrayTip("Bảng số liệu sẽ hiện khi anh mở Diamino và tự bám theo sơ đồ đang mở. Ctrl+Alt+D: hiện/ẩn bảng.", "Theo dõi sơ đồ")
