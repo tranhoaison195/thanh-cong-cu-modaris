@@ -385,6 +385,39 @@ DoiLoai(*) {
     i := Mod(LoaiCua(KqCuoi.ten), LOAI.Length) + 1
     IniWrite(i, INI, "loai", KhoaTen(KqCuoi.ten))
     VeBang()
+    try CapNhatLoaiLS(KqCuoi.ten)
+}
+; đổi loại (thường/bông/tảng) thì sửa luôn dòng mới nhất của sơ đồ đó trong lịch sử
+CapNhatLoaiLS(ten) {
+    if !FileExist(LICH_SU)
+        return
+    DamBaoDauLS()
+    ds := []
+    Loop Read, LICH_SU
+        ds.Push(A_LoopReadLine)
+    i := ds.Length
+    while (i > 1) {
+        c := StrSplit(ds[i], "`t")
+        if (c.Length >= 13 && c[2] = ten)
+            break
+        i--
+    }
+    if (i <= 1)
+        return
+    loai := LOAI[LoaiCua(ten)]
+    dai := So(StrReplace(c[4], ",", ".")), sp := So(c[6])
+    c[10] := loai[1]
+    c[11] := sp ? Format("{:.4f}", (dai + loai[2]) / sp) : ""
+    c[12] := sp ? Format("{:.3f}", (dai + loai[2]) / sp / 0.9144) : ""
+    d := ""
+    for x in c
+        d .= (A_Index > 1 ? "`t" : "") x
+    ds[i] := d
+    s := ""
+    for x in ds
+        s .= x "`r`n"
+    GhiLaiLichSu(s)
+    NapLaiNeuMo()
 }
 
 HienBang(kq, truoc) {
