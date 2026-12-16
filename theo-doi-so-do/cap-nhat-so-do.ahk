@@ -95,7 +95,7 @@ CNS_SauKhiMo() {
 CNS_KhiLoi(e, *) {
     static daBao := false
     try FileAppend(FormatTime(, "yyyy-MM-dd HH:mm:ss") "`t" e.Message "`t" e.What "`t" e.Line "`t" (e.HasProp("Extra") ? e.Extra : "") "`n", A_ScriptDir "\loi.log", "UTF-8")
-    if !daBao {
+    if (!daBao && IniRead(INI, "chung", "tu_cap_nhat", "1") = "1") {
         daBao := true
         TrayTip("Tool gặp lỗi (đã ghi vào loi.log). Đang tìm bản sửa trên mạng…", "Theo dõi sơ đồ")
         SetTimer(() => CNS_KiemTra(true), -500)

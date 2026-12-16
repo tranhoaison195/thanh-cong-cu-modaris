@@ -398,17 +398,7 @@ DoiLoai(*) {
     i := Mod(LoaiCua(KqCuoi.ten), LOAI.Length) + 1
     IniWrite(i, INI, "loai", KhoaTen(KqCuoi.ten))
     VeBang()
-    ; bấm nhiều lần liên tiếp: chờ anh dừng bấm 0,4 giây mới sửa lịch sử (tránh ghi đè lẫn nhau)
-    global LoaiCho
-    LoaiCho := KqCuoi.ten
-    SetTimer(CapNhatLoaiCho, -400)
-}
-LoaiCho := ""
-CapNhatLoaiCho() {
-    global LoaiCho
-    ten := LoaiCho, LoaiCho := ""
-    if (ten != "")
-        try CapNhatLoaiLS(ten)
+    CapNhatLoaiLS(KqCuoi.ten)   ; Critical bên trong: bấm nhanh nhiều lần cũng ghi lần lượt, đúng loại cuối
 }
 ; đổi loại (thường/bông/tảng) thì sửa luôn dòng mới nhất của sơ đồ đó trong lịch sử
 CapNhatLoaiLS(ten) {
@@ -428,11 +418,12 @@ CapNhatLoaiLS(ten) {
     }
     if (i <= 1)
         return
-    loai := LOAI[LoaiCua(ten)]
+    ; chú ý: AutoHotkey không phân biệt hoa/thường, không đặt biến tên "loai" (trùng LOAI)
+    lo := LOAI[LoaiCua(ten)]
     dai := So(StrReplace(c[4], ",", ".")), sp := So(c[6])
-    c[10] := loai[1]
-    c[11] := sp ? Format("{:.4f}", (dai + loai[2]) / sp) : ""
-    c[12] := sp ? Format("{:.3f}", (dai + loai[2]) / sp / 0.9144) : ""
+    c[10] := lo[1]
+    c[11] := sp ? Format("{:.4f}", (dai + lo[2]) / sp) : ""
+    c[12] := sp ? Format("{:.3f}", (dai + lo[2]) / sp / 0.9144) : ""
     d := ""
     for x in c
         d .= (A_Index > 1 ? "`t" : "") x
