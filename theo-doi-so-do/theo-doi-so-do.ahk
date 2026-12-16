@@ -203,14 +203,14 @@ TimFile(ten) {
     }
     ToolTip()
     if (kq != "") {
-        SplitPath(kq, , &thuMuc)
+        SplitPath(kq, , &tmMoi)
         ds := ThuMuc(), co := false
         for t in ds
-            if (InStr(thuMuc "\", t "\") = 1)
+            if (InStr(tmMoi "\", t "\") = 1)
                 co := true
         if !co {
-            ds.Push(thuMuc), LuuThuMuc(ds)
-            TrayTip("Đã tự thêm thư mục canh:`n" thuMuc, "Theo dõi sơ đồ")
+            ds.Push(tmMoi), LuuThuMuc(ds)
+            TrayTip("Đã tự thêm thư mục canh:`n" tmMoi, "Theo dõi sơ đồ")
         }
     }
     return kq
