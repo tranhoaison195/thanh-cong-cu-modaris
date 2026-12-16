@@ -8,7 +8,7 @@ $dich  = Join-Path $env:LOCALAPPDATA 'ThanhCongCuModaris'
 $ahk   = Join-Path $env:ProgramFiles 'AutoHotkey\v2\AutoHotkey64.exe'
 if (-not (Test-Path $ahk)) {
     Write-Host 'May nay chua co AutoHotkey v2. Cai truoc tu: https://www.autohotkey.com/download/ahk-v2.exe' -ForegroundColor Yellow
-    Read-Host 'Nhan Enter de dong'; return
+    exit 1
 }
 Write-Host "Dang tai ban moi nhat vao $dich ..."
 New-Item -ItemType Directory -Force -Path $dich | Out-Null
