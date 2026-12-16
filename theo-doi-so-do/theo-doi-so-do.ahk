@@ -475,7 +475,7 @@ VeBang() {
         g.SetFont("s12 bold cFFFFFF")
         g.AddText("x+10 yp", Format("{:.3f}", kq.dai) " m")
         if (kq.sp)
-            g.AddText("x+10 yp", Format("{:.3f}", DinhMucM(kq)) " m · " Format("{:.3f}", DinhMuc(kq)) " yd")
+            g.AddText("x+10 yp", "ĐM " Format("{:.3f}", DinhMucM(kq)) " m · " Format("{:.3f}", DinhMuc(kq)) " yd")
         if (tt := TinhTrangCT(kq)) {
             g.SetFont("s10 bold " (tt.chua ? "cFF8A8A" : "c7CE0A0"))
             g.AddText("x+10 yp+2", tt.chua ? "còn " tt.chua " CT" : "đủ CT ✓")
