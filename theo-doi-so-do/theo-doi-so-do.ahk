@@ -361,8 +361,19 @@ DongCuaSoLS(*) {
 }
 NapLaiNeuMo() {
     global LvLS
-    if IsObject(LvLS)
+    if IsObject(LvLS) {
         try NapLichSu(LvLS)
+        ; chọn sẵn dòng của sơ đồ đang mở (dòng mới nhất nằm trên cùng)
+        try {
+            if KqCuoi
+                Loop LvLS.GetCount()
+                    if (LvLS.GetText(A_Index, 2) = KqCuoi.ten) {
+                        LvLS.Modify(0, "-Select")
+                        LvLS.Modify(A_Index, "Select Focus Vis")
+                        break
+                    }
+        }
+    }
 }
 
 ; ---------- bảng số liệu (hiện suốt, kéo đi được) ----------
@@ -387,10 +398,10 @@ DoiLoai(*) {
     i := Mod(LoaiCua(KqCuoi.ten), LOAI.Length) + 1
     IniWrite(i, INI, "loai", KhoaTen(KqCuoi.ten))
     VeBang()
-    ; bấm nhiều lần liên tiếp: chờ anh dừng bấm 0,7 giây mới sửa lịch sử (tránh ghi đè lẫn nhau)
+    ; bấm nhiều lần liên tiếp: chờ anh dừng bấm 0,4 giây mới sửa lịch sử (tránh ghi đè lẫn nhau)
     global LoaiCho
     LoaiCho := KqCuoi.ten
-    SetTimer(CapNhatLoaiCho, -700)
+    SetTimer(CapNhatLoaiCho, -400)
 }
 LoaiCho := ""
 CapNhatLoaiCho() {
