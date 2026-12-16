@@ -18,6 +18,7 @@ LICH_SU := A_ScriptDir "\lich-su-so-do.tsv"
 DaThay := Map()          ; đường dẫn file → thời gian sửa lần cuối đã đọc
 GanNhat := Map()         ; tên sơ đồ → {dai, hs} lần đọc trước
 gBang := 0
+LvLS := 0                ; ListView của cửa sổ lịch sử đang mở (để tự nạp lại)
 
 ; ---------- cài đặt ----------
 ThuMuc() {
@@ -244,6 +245,7 @@ TheoDiamino() {
                 truoc := GanNhat.Has(kq.ten) ? GanNhat[kq.ten] : 0
                 GanNhat[kq.ten] := kq
                 HienBang(kq, truoc)
+                GhiTam(kq)
             }
         }
         return
@@ -276,11 +278,73 @@ BaoMoi(kq, moi) {
     HienBang(kq, truoc)
 }
 
+DAU_LS := "Thời gian`tTên sơ đồ`tKhổ (m)`tDài (m)`tHiệu suất (%)`tSố SP`tSize`tFile`tChưa đặt`tLoại`tĐịnh mức (yd/SP)`tTrạng thái"
+DongLS(kq, trangThai) {
+    tt := TinhTrangCT(kq)
+    return FormatTime(, "yyyy-MM-dd HH:mm:ss") "`t" kq.ten "`t" Format("{:.3f}", kq.kho) "`t" Format("{:.4f}", kq.dai) "`t"
+        . Format("{:.2f}", kq.hs) "`t" kq.sp "`t" kq.size "`t" kq.duong "`t" (tt ? tt.chua "/" tt.tong : "") "`t" LOAI[LoaiCua(kq.ten)][1] "`t"
+        . (kq.sp ? Format("{:.3f}", DinhMuc(kq)) : "") "`t" trangThai "`r`n"
+}
+DamBaoDauLS() {
+    if !FileExist(LICH_SU) {
+        FileAppend(DAU_LS "`r`n", LICH_SU, "UTF-8-RAW")
+        return
+    }
+    dau := ""
+    Loop Read, LICH_SU {
+        dau := A_LoopReadLine
+        break
+    }
+    if !InStr(dau, "Trạng thái") {   ; file lịch sử cũ: thêm cột Trạng thái
+        s := ""
+        Loop Read, LICH_SU
+            s .= (A_Index = 1 ? DAU_LS : A_LoopReadLine) "`r`n"
+        GhiLaiLichSu(s)
+    }
+}
+; bỏ dòng "Tạm" cũ của sơ đồ này (mỗi sơ đồ chỉ giữ 1 dòng tạm mới nhất)
+BoTamLS(ten) {
+    s := "", doi := false
+    Loop Read, LICH_SU {
+        c := StrSplit(A_LoopReadLine, "`t")
+        if (A_Index > 1 && c.Length >= 12 && c[2] = ten && SubStr(c[12], 1, 3) = "Tạm") {
+            doi := true
+            continue
+        }
+        s .= A_LoopReadLine "`r`n"
+    }
+    if doi
+        GhiLaiLichSu(s)
+}
+; lưu thật: dòng chính thức, xoá dòng tạm của sơ đồ đó
 GhiLichSu(kq) {
-    if !FileExist(LICH_SU)
-        FileAppend("Thời gian`tTên sơ đồ`tKhổ (m)`tDài (m)`tHiệu suất (%)`tSố SP`tSize`tFile`tChưa đặt`tLoại`tĐịnh mức (yd/SP)`r`n", LICH_SU, "UTF-8-RAW")
-    FileAppend(FormatTime(, "yyyy-MM-dd HH:mm:ss") "`t" kq.ten "`t" Format("{:.3f}", kq.kho) "`t" Format("{:.4f}", kq.dai) "`t"
-        . Format("{:.2f}", kq.hs) "`t" kq.sp "`t" kq.size "`t" kq.duong "`t" kq.chuaDat.Length "/" kq.soCT "`t" LOAI[LoaiCua(kq.ten)][1] "`t" Format("{:.3f}", DinhMuc(kq)) "`r`n", LICH_SU, "UTF-8-RAW")
+    DamBaoDauLS()
+    BoTamLS(kq.ten)
+    FileAppend(DongLS(kq, "Đã lưu"), LICH_SU, "UTF-8-RAW")
+    NapLaiNeuMo()
+}
+; mở sơ đồ / đang giác chưa lưu: ghi 1 dòng tạm, cập nhật khi số đổi (tối đa 5 giây/lần)
+GhiTam(kq) {
+    static cuoi := Map()
+    if !kq || !kq.dai
+        return
+    khoa := Format("{:.4f}|{:.2f}", kq.dai, kq.hs)
+    if cuoi.Has(kq.ten) && (cuoi[kq.ten].khoa = khoa || A_TickCount - cuoi[kq.ten].luc < 5000)
+        return
+    cuoi[kq.ten] := {khoa: khoa, luc: A_TickCount}
+    DamBaoDauLS()
+    BoTamLS(kq.ten)
+    FileAppend(DongLS(kq, LaSong(kq) ? "Tạm (chưa lưu)" : "Tạm (đang mở)"), LICH_SU, "UTF-8-RAW")
+    NapLaiNeuMo()
+}
+DongCuaSoLS(*) {
+    global LvLS
+    LvLS := 0
+}
+NapLaiNeuMo() {
+    global LvLS
+    if IsObject(LvLS)
+        try NapLichSu(LvLS)
 }
 
 ; ---------- bảng số liệu (hiện suốt, kéo đi được) ----------
@@ -497,6 +561,7 @@ OnMessage(0x0232, XongKeo)   ; WM_EXITSIZEMOVE
 
 ; ---------- cửa sổ lịch sử ----------
 MoLichSu(*) {
+    global LvLS
     if !FileExist(LICH_SU) {
         MsgBox("Chưa có lần lưu nào được ghi.", "Theo dõi sơ đồ")
         return
@@ -504,7 +569,9 @@ MoLichSu(*) {
     g := Gui("+Resize", "Lịch sử sơ đồ")
     g.SetFont("s9", "Segoe UI")
     ; cột cuối (ẩn) = số dòng trong file, để xoá đúng dòng
-    lv := g.AddListView("w900 r25 Grid", ["Thời gian", "Tên sơ đồ", "Khổ (m)", "Dài (m)", "Hiệu suất (%)", "Số SP", "Size", "File", "Chưa đặt", "Loại", "Định mức (yd/SP)", "#"])
+    lv := g.AddListView("w900 r25 Grid", ["Thời gian", "Tên sơ đồ", "Khổ (m)", "Dài (m)", "Hiệu suất (%)", "Số SP", "Size", "File", "Chưa đặt", "Loại", "Định mức (yd/SP)", "Trạng thái", "#"])
+    LvLS := lv
+    g.OnEvent("Close", DongCuaSoLS)
     NapLichSu(lv)
     g.AddButton("xm", "Chép cho tab Báo cáo").OnEvent("Click", (*) => ChepBaoCao(lv))
     g.AddButton("x+8", "Mở bằng Excel").OnEvent("Click", (*) => Run('"' LICH_SU '"'))
@@ -524,23 +591,23 @@ NapLichSu(lv) {
                 continue
             c := StrSplit(A_LoopReadLine, "`t")
             if (c.Length >= 8) {
-                while (c.Length < 11)
+                while (c.Length < 12)
                     c.Push("")
                 c.Push(A_Index)
                 lv.Insert(1, , c*)
             }
         }
-    Loop 11
+    Loop 12
         lv.ModifyCol(A_Index, "AutoHdr")
     lv.ModifyCol(8, 120)
-    lv.ModifyCol(12, 0)
+    lv.ModifyCol(13, 0)
     for i in [3, 4, 5, 6]
         lv.ModifyCol(i, "Float")
 }
 XoaDongChon(lv) {
     bo := Map(), r := 0
     while (r := lv.GetNext(r))
-        bo[Integer(lv.GetText(r, 12))] := 1
+        bo[Integer(lv.GetText(r, 13))] := 1
     if !bo.Count {
         ToolTip("Chọn dòng cần xoá trước (giữ Ctrl hoặc Shift để chọn nhiều dòng).")
         SetTimer(() => ToolTip(), -2500)

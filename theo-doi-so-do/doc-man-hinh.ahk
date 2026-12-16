@@ -186,6 +186,7 @@ CapNhatTuManHinh(s) {
             kq.chuaDat := []   ; tên chi tiết trong file đã cũ
     }
     HienBang(kq, goc)
+    GhiTam(kq)
 }
 
 ChonDocMH(*) {
