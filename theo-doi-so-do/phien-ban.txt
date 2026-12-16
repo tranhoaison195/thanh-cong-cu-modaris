@@ -1,5 +1,6 @@
-2026121616
+2026121617
 theo-doi-so-do.ahk
 doc-man-hinh.ahk
 OCR.ahk
 cap-nhat-so-do.ahk
+KHOI-DONG-LAI.bat
