@@ -503,22 +503,75 @@ MoLichSu(*) {
     }
     g := Gui("+Resize", "Lịch sử sơ đồ")
     g.SetFont("s9", "Segoe UI")
-    lv := g.AddListView("w900 r25 Grid", ["Thời gian", "Tên sơ đồ", "Khổ (m)", "Dài (m)", "Hiệu suất (%)", "Số SP", "Size", "File", "Chưa đặt", "Loại", "Định mức (yd/SP)"])
-    Loop Read, LICH_SU {
-        if (A_Index = 1)
-            continue
-        c := StrSplit(A_LoopReadLine, "`t")
-        if (c.Length >= 8)
-            lv.Insert(1, , c*)
-    }
-    Loop 7
-        lv.ModifyCol(A_Index, "AutoHdr")
-    for i in [3, 4, 5, 6]
-        lv.ModifyCol(i, "Float")
+    ; cột cuối (ẩn) = số dòng trong file, để xoá đúng dòng
+    lv := g.AddListView("w900 r25 Grid", ["Thời gian", "Tên sơ đồ", "Khổ (m)", "Dài (m)", "Hiệu suất (%)", "Số SP", "Size", "File", "Chưa đặt", "Loại", "Định mức (yd/SP)", "#"])
+    NapLichSu(lv)
     g.AddButton("xm", "Chép cho tab Báo cáo").OnEvent("Click", (*) => ChepBaoCao(lv))
     g.AddButton("x+8", "Mở bằng Excel").OnEvent("Click", (*) => Run('"' LICH_SU '"'))
+    g.AddButton("x+24", "Xoá dòng đã chọn (Delete)").OnEvent("Click", (*) => XoaDongChon(lv))
+    g.AddButton("x+8", "Xoá hết lịch sử").OnEvent("Click", (*) => XoaHetLichSu(lv))
     g.OnEvent("Size", (gg, mm, w, h) => (mm = -1 ? 0 : lv.Move(, , w - 20, h - 50)))
+    HotIfWinActive("ahk_id " g.Hwnd)
+    Hotkey("Delete", (*) => XoaDongChon(lv), "On")
+    HotIfWinActive()
     g.Show()
+}
+NapLichSu(lv) {
+    lv.Delete()
+    if FileExist(LICH_SU)
+        Loop Read, LICH_SU {
+            if (A_Index = 1)
+                continue
+            c := StrSplit(A_LoopReadLine, "`t")
+            if (c.Length >= 8) {
+                while (c.Length < 11)
+                    c.Push("")
+                c.Push(A_Index)
+                lv.Insert(1, , c*)
+            }
+        }
+    Loop 11
+        lv.ModifyCol(A_Index, "AutoHdr")
+    lv.ModifyCol(8, 120)
+    lv.ModifyCol(12, 0)
+    for i in [3, 4, 5, 6]
+        lv.ModifyCol(i, "Float")
+}
+XoaDongChon(lv) {
+    bo := Map(), r := 0
+    while (r := lv.GetNext(r))
+        bo[Integer(lv.GetText(r, 12))] := 1
+    if !bo.Count {
+        ToolTip("Chọn dòng cần xoá trước (giữ Ctrl hoặc Shift để chọn nhiều dòng).")
+        SetTimer(() => ToolTip(), -2500)
+        return
+    }
+    if MsgBox("Xoá " bo.Count " dòng đã chọn khỏi lịch sử?`n(Chỉ xoá trong lịch sử, file sơ đồ .PLX không bị đụng tới.)", "Theo dõi sơ đồ", "YesNo Icon? 262144") != "Yes"
+        return
+    giu := ""
+    Loop Read, LICH_SU
+        if !bo.Has(A_Index)
+            giu .= A_LoopReadLine "`r`n"
+    GhiLaiLichSu(giu)
+    NapLichSu(lv)
+}
+XoaHetLichSu(lv) {
+    if MsgBox("Xoá HẾT lịch sử sơ đồ?`n(File sơ đồ .PLX không bị đụng tới.)", "Theo dõi sơ đồ", "YesNo Icon! Default2 262144") != "Yes"
+        return
+    dau := ""
+    Loop Read, LICH_SU {
+        dau := A_LoopReadLine "`r`n"
+        break
+    }
+    GhiLaiLichSu(dau)
+    NapLichSu(lv)
+}
+GhiLaiLichSu(noiDung) {
+    ; ghi file tạm rồi thay, để không mất lịch sử nếu đang ghi dở
+    tam := LICH_SU ".tmp"
+    try FileDelete(tam)
+    FileAppend(noiDung, tam, "UTF-8-RAW")
+    FileMove(tam, LICH_SU, true)
 }
 ; chỉ lấy lần lưu MỚI NHẤT của mỗi sơ đồ, đúng thứ tự cột tab Báo cáo: tên, khổ, dài, hiệu suất, số SP
 ChepBaoCao(lv) {
