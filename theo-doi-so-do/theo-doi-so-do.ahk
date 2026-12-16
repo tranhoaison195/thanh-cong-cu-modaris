@@ -38,7 +38,7 @@ SoCap() => So(IniRead(INI, "chung", "so_cap_thu_muc_con", "3"))
 ;   PLC = tên sơ đồ · PSTA = dài, hiệu suất · LEZ = khổ · VART = số lượng biến thể
 ;   VMDL = size của biến thể · IBA = từng chi tiết (tên, biến thể) · IGEO = vị trí chi tiết
 ; Đơn vị dài/khổ: 1/10 mm. Hiệu suất: phần trăm × 100.
-; Chi tiết chưa đặt lên sơ đồ nằm quanh gốc toạ độ (toạ độ âm).
+; Chi tiết chưa đặt lên sơ đồ nằm bên trái sơ đồ (toạ độ X âm).
 DocPLX(duong) {
     try txt := FileRead(duong, "CP1252")
     catch
@@ -101,7 +101,7 @@ DocPLX(duong) {
     viTri := Map()
     for c in L("IGEO")
         if (c.Length >= 5)
-            viTri[c[2]] := (So(c[3]) >= 0 && So(c[5]) >= 0)
+            viTri[c[2]] := (So(c[3]) >= 0)   ; chưa đặt = nằm bên trái sơ đồ (X âm); Y âm vẫn có thể là chi tiết lật
     demSize := Map()
     for c in L("IBA")
         if (c.Length >= 7) {
@@ -210,6 +210,7 @@ TimFile(ten) {
                 co := true
         if !co {
             ds.Push(tmMoi), LuuThuMuc(ds)
+            Quet(false)   ; sơ đồ có sẵn trong thư mục mới: chỉ ghi nhớ, không tính là lần lưu
             TrayTip("Đã tự thêm thư mục canh:`n" tmMoi, "Theo dõi sơ đồ")
         }
     }

@@ -1,4 +1,4 @@
-2026121606
+2026121607
 theo-doi-so-do.ahk
 doc-man-hinh.ahk
 OCR.ahk
