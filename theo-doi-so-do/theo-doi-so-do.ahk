@@ -334,6 +334,7 @@ BoTamLS(ten) {
 }
 ; lưu thật: dòng chính thức, xoá dòng tạm của sơ đồ đó
 GhiLichSu(kq) {
+    Critical
     DamBaoDauLS()
     BoTamLS(kq.ten)
     FileAppend(DongLS(kq, "Đã lưu"), LICH_SU, "UTF-8-RAW")
@@ -341,6 +342,7 @@ GhiLichSu(kq) {
 }
 ; mở sơ đồ / đang giác chưa lưu: ghi 1 dòng tạm, cập nhật khi số đổi (tối đa 5 giây/lần)
 GhiTam(kq) {
+    Critical
     static cuoi := Map()
     if !kq || !kq.dai
         return
@@ -385,10 +387,21 @@ DoiLoai(*) {
     i := Mod(LoaiCua(KqCuoi.ten), LOAI.Length) + 1
     IniWrite(i, INI, "loai", KhoaTen(KqCuoi.ten))
     VeBang()
-    try CapNhatLoaiLS(KqCuoi.ten)
+    ; bấm nhiều lần liên tiếp: chờ anh dừng bấm 0,7 giây mới sửa lịch sử (tránh ghi đè lẫn nhau)
+    global LoaiCho
+    LoaiCho := KqCuoi.ten
+    SetTimer(CapNhatLoaiCho, -700)
+}
+LoaiCho := ""
+CapNhatLoaiCho() {
+    global LoaiCho
+    ten := LoaiCho, LoaiCho := ""
+    if (ten != "")
+        try CapNhatLoaiLS(ten)
 }
 ; đổi loại (thường/bông/tảng) thì sửa luôn dòng mới nhất của sơ đồ đó trong lịch sử
 CapNhatLoaiLS(ten) {
+    Critical
     if !FileExist(LICH_SU)
         return
     DamBaoDauLS()
@@ -687,6 +700,7 @@ XoaHetLichSu(lv) {
     NapLichSu(lv)
 }
 GhiLaiLichSu(noiDung) {
+    Critical
     ; ghi file tạm rồi thay, để không mất lịch sử nếu đang ghi dở
     tam := LICH_SU ".tmp"
     try FileDelete(tam)
