@@ -475,7 +475,7 @@ VeBang() {
         g.SetFont("s12 bold cFFFFFF")
         g.AddText("x+10 yp", Format("{:.3f}", kq.dai) " m")
         if (kq.sp)
-            g.AddText("x+10 yp", Format("{:.3f}", DinhMuc(kq)) " yd")
+            g.AddText("x+10 yp", Format("{:.3f}", DinhMucM(kq)) " m · " Format("{:.3f}", DinhMuc(kq)) " yd")
         if (tt := TinhTrangCT(kq)) {
             g.SetFont("s10 bold " (tt.chua ? "cFF8A8A" : "c7CE0A0"))
             g.AddText("x+10 yp+2", tt.chua ? "còn " tt.chua " CT" : "đủ CT ✓")
@@ -505,6 +505,8 @@ VeBang() {
             nl := g.AddText("x+0 yp+2 w110 Right +0x100", ChuLoai(kq.ten))
             nl.OnEvent("Click", DoiLoai)
             NutBang[nl.Hwnd] := 1
+            g.SetFont("s11 bold cFFFFFF")
+            g.AddText("xm w300", "Định mức " Format("{:.4f}", DinhMucM(kq)) " m/SP")
             g.SetFont("s8 norm c8FA3BF")
             g.AddText("xm w300", "(" Format("{:.3f}", kq.dai) " + " Format("{:.2f}", LOAI[LoaiCua(kq.ten)][2]) ") ÷ " kq.sp " SP = " Format("{:.4f}", DinhMucM(kq)) " m/SP ÷ 0,9144 · bấm chữ vàng đổi loại")
             g.SetFont("s9 norm cB8C7DC")
