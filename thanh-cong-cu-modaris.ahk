@@ -297,7 +297,7 @@ GanTrong := IniRead(FILE_CAI, "chung", "gan_trong", "0") = "1"   ; V8R5: chế �
 Gon := IniRead(FILE_CAI, "chung", "gon", "0") = "1"     ; thanh đang thu gọn
 Doc := IniRead(FILE_CAI, "chung", "doc", "0") = "1"     ; thanh đứng dọc
 GiaoDien := IniRead(FILE_CAI, "chung", "giao_dien", "toi")   ; toi | sang
-SoHang := Integer(IniRead(FILE_CAI, "chung", "so_hang", "2"))   ; số hàng lệnh ghim (1–3)
+SoHang := Integer(IniRead(FILE_CAI, "chung", "so_hang", "1"))   ; số hàng lệnh ghim (1–3)
 NutNhom := Map(), TranGhim := []
 GapPhai := 0, CachTren := 0, TraiGap := 20, DayNgang := 0, RongModaris := 0
 DocViTri()
@@ -451,6 +451,10 @@ DungThanh() {
     }
     ThemVach(L, H, M)
 
+    ; nằm ngang: hàng 1 = nút công cụ + menu, lệnh ghim xuống các hàng dưới
+    rongMenu := L.x
+    if (!Doc && !Gon)
+        L.x := 4, L.y += H + 3
     ; cụm lệnh ghim: tự giãn theo tên, dư thì dồn vào nút »
     x0 := L.x, y0 := L.y, hang := 1, coGhim := false
     rongGhim := TOI_DA_RONG_GHIM
@@ -473,7 +477,8 @@ DungThanh() {
                 if ManPhai
                     DayNgang := Max(500, Min(DayNgang, ManPhai - (mx + TraiGap) - 8))
             }
-            rongGhim := Max(400, DayNgang - x0 - 50)
+            ; hàng lệnh ghim dài cỡ hàng menu (ít nhất 1100), không quá mép phải Modaris / màn hình
+            rongGhim := Max(400, Min(Max(rongMenu, 1100), DayNgang) - x0 - 30)
         }
     }
     for ma in Ghim {
@@ -592,8 +597,6 @@ HoanTat() {
     gT.Show("Hide AutoSize")
     gT.GetPos(, , &w, &h)
     if (DayNgang && !Doc && !Gon && RongModaris) {
-        if (w < DayNgang)
-            gT.Show("Hide w" DayNgang " h" h), w := DayNgang
         GapPhai := RongModaris - TraiGap - w      ; giữ mép trái đúng chỗ anh kéo
     }
     rg := DllCall("CreateRoundRectRgn", "Int", 0, "Int", 0, "Int", w + 1, "Int", h + 1, "Int", 9, "Int", 9, "Ptr")
