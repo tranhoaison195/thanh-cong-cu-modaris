@@ -1217,7 +1217,7 @@ GhimDong(r) {
     if !(r && r <= DangHien.Length)
         return
     c := DangHien[r]
-    if (c.phim = "" && !CoNut(c.ma) && c.nhom != "Bảng con" && !LaGhim(c.ma)) {
+    if (c.phim = "" && !CoNut(c.ma) && c.nhom != "Bảng con" && c.nhom != "Menu" && !LaGhim(c.ma)) {
         oGhiChu.Text := "⚠ Lệnh này chưa có phím tắt nên không ghim lên thanh được."
         return
     }
@@ -1258,6 +1258,14 @@ GuiPhim(c, h := 0) {
                 h := TimModaris()
             if h
                 ChonBangCon(c, h)
+            else
+                BaoTip("Chưa thấy cửa sổ Modaris đang mở.")
+            return
+        } else if (c.nhom = "Menu") {
+            if !(h && WinExist("ahk_id " h))
+                h := TimModaris()
+            if h
+                ChayMenu(c, h)
             else
                 BaoTip("Chưa thấy cửa sổ Modaris đang mở.")
             return

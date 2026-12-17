@@ -439,13 +439,13 @@ Menu|Parameters|Associat. Param.	Menu	Parameters	Associat. Param.	k	Tham số li
 Menu|Parameters|Actu. Associat. Param.	Menu	Parameters	Actu. Associat. Param.	w	Cập nhật tham số liên kết			cap nhat tham so lien ket actu. associat. param. parameters
 Menu|Parameters|Assoc. Param. Clos.	Menu	Parameters	Assoc. Param. Clos.	W	Đóng tham số liên kết			dong tham so lien ket assoc. param. clos. parameters
 Menu|Parameters|Plotter	Menu	Parameters	Plotter		Máy vẽ			may ve plotter parameters
-Menu|Parameters › Length Unit|inches and 16ths (phân số)	Menu	Parameters › Length Unit	inches and 16ths (phân số)		inches and 16ths (phân số)			inches and 16ths (phan so) inches and 16ths (phan so) parameters › length unit
-Menu|Parameters › Length Unit|mm	Menu	Parameters › Length Unit	mm		mm			mm mm parameters › length unit
-Menu|Parameters › Length Unit|1/10 mm	Menu	Parameters › Length Unit	1/10 mm		1/10 mm			1/10 mm 1/10 mm parameters › length unit
-Menu|Parameters › Length Unit|cm	Menu	Parameters › Length Unit	cm		cm			cm cm parameters › length unit
-Menu|Parameters › Length Unit|inch 1/16	Menu	Parameters › Length Unit	inch 1/16		inch 1/16			inch 1/16 inch 1/16 parameters › length unit
-Menu|Parameters › Length Unit|inch 1/32	Menu	Parameters › Length Unit	inch 1/32		inch 1/32			inch 1/32 inch 1/32 parameters › length unit
-Menu|Parameters › Length Unit|inch 1/10	Menu	Parameters › Length Unit	inch 1/10		inch 1/10			inch 1/10 inch 1/10 parameters › length unit
+Menu|Parameters › Length Unit|inches and 16ths (phân số)	Menu	Parameters › Length Unit	inches and 16ths (phân số)		Đơn vị đo: inches and 16ths (phân số)			don vi do inches and 16ths (phan so) inches and 16ths (phan so) parameters › length unit
+Menu|Parameters › Length Unit|mm	Menu	Parameters › Length Unit	mm		Đơn vị đo: mm			don vi do mm mm parameters › length unit
+Menu|Parameters › Length Unit|1/10 mm	Menu	Parameters › Length Unit	1/10 mm		Đơn vị đo: 1/10 mm			don vi do 1/10 mm 1/10 mm parameters › length unit
+Menu|Parameters › Length Unit|cm	Menu	Parameters › Length Unit	cm		Đơn vị đo: cm			don vi do cm cm parameters › length unit
+Menu|Parameters › Length Unit|inch 1/16	Menu	Parameters › Length Unit	inch 1/16		Đơn vị đo: inch 1/16			don vi do inch 1/16 inch 1/16 parameters › length unit
+Menu|Parameters › Length Unit|inch 1/32	Menu	Parameters › Length Unit	inch 1/32		Đơn vị đo: inch 1/32			don vi do inch 1/32 inch 1/32 parameters › length unit
+Menu|Parameters › Length Unit|inch 1/10	Menu	Parameters › Length Unit	inch 1/10		Đơn vị đo: inch 1/10			don vi do inch 1/10 inch 1/10 parameters › length unit
 Menu|Parameters › Angle Unit|độ thập phân (1/10°)	Menu	Parameters › Angle Unit	độ thập phân (1/10°)		độ thập phân (1/10°)			do thap phan (1/10°) do thap phan (1/10°) parameters › angle unit
 Menu|Parameters › Angle Unit|grad	Menu	Parameters › Angle Unit	grad		grad			grad grad parameters › angle unit
 Menu|Parameters › Angle Unit|độ	Menu	Parameters › Angle Unit	độ		độ			do do parameters › angle unit
