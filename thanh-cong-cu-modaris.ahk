@@ -478,7 +478,7 @@ DungThanh() {
                     DayNgang := Max(500, Min(DayNgang, ManPhai - (mx + TraiGap) - 8))
             }
             ; hàng lệnh ghim dài cỡ hàng menu (ít nhất 1100), không quá mép phải Modaris / màn hình
-            rongGhim := Max(400, Min(Max(rongMenu, 1100), DayNgang) - x0 - 30)
+            rongGhim := Max(400, Min(Max(rongMenu, 1400), DayNgang) - x0 - 30)
         }
     }
     for ma in Ghim {
@@ -509,7 +509,7 @@ DungThanh() {
             }
             if (coGhim && L.x - x0 > rongGhim) {   ; hết chỗ hàng này
                 rongNut := L.x - xa
-                if (hang < SoHang) {                  ; xuống hàng mới, dời nút về đầu hàng
+                if (hang < Max(SoHang, 4)) {     ; tự thêm dòng cho đủ hết lệnh ghim (tối đa 4 dòng)                  ; xuống hàng mới, dời nút về đầu hàng
                     hang++, L.y += H + 3, L.x := x0
                     for o in ds {
                         o.GetPos(&ox)
