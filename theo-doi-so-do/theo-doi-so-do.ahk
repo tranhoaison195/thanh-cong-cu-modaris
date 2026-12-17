@@ -177,46 +177,75 @@ TenTrenDiamino() {
     }
     return dau
 }
-TimFile(ten) {
+; ---------- tìm file .PLX của sơ đồ đang mở ----------
+; Danh mục mọi file .PLX trên các ổ đĩa cứng (chi-muc-plx.txt), lập bằng lệnh DIR chạy NGẦM
+; ở tiến trình riêng: tool không bị đứng khi tìm (trước đây dò cả ổ đĩa mất tới 1 phút).
+CHI_MUC := A_ScriptDir "\chi-muc-plx.txt"
+PidChiMuc := 0, ChiMucLuc := 0
+LapChiMuc() {
+    global PidChiMuc, ChiMucLuc
+    if (PidChiMuc && ProcessExist(PidChiMuc)) || (A_TickCount - ChiMucLuc < 30000 && ChiMucLuc)
+        return
+    ChiMucLuc := A_TickCount
+    o := ""
+    for d in StrSplit(DriveGetList("FIXED"))
+        o .= ' "' d ':\*.plx"'
+    tam := CHI_MUC ".tam", pid := 0
+    try Run(A_ComSpec ' /u /c dir /s /b /a-d' o ' > "' tam '" 2>nul & move /y "' tam '" "' CHI_MUC '" >nul', , "Hide", &pid)
+    PidChiMuc := pid
+}
+ChiMucXong() => !(PidChiMuc && ProcessExist(PidChiMuc))
+TuChiMuc(ten) {
+    static noi := "", tg := ""
+    ds := []
+    if !FileExist(CHI_MUC)
+        return ds
+    if (FileGetTime(CHI_MUC) != tg) {   ; chỉ đọc lại khi danh mục mới lập xong
+        try noi := FileRead(CHI_MUC, "UTF-16"), tg := FileGetTime(CHI_MUC)
+        catch
+            return ds
+    }
+    can := "\" ten ".plx"
+    Loop Parse noi, "`n", "`r" {
+        if (StrLen(A_LoopField) > StrLen(can) && SubStr(A_LoopField, -StrLen(can)) = can && FileExist(A_LoopField))
+            ds.Push(A_LoopField)
+    }
+    return ds
+}
+; mọi file cùng tên: đã thấy + thư mục đang canh + danh mục ổ đĩa (không trùng)
+UngVien(ten) {
+    ds := [], co := Map()
+    co.CaseSense := "Off"
+    them := (d) => (!co.Has(d) && FileExist(d)) ? (co[d] := 1, ds.Push(d)) : 0
     for duong, t in DaThay {
         SplitPath(duong, , , , &tenFile)
         if (tenFile = ten)
-            return duong
+            them(duong)
     }
     for goc in ThuMuc()
         Loop Files, goc "\" ten ".plx", "R"
-            return A_LoopFileFullPath
-    ; chưa có: tìm trên các ổ đĩa cứng (bỏ thư mục hệ thống) - chỉ làm 1 lần cho mỗi sơ đồ
-    ToolTip("Đang tìm file " ten ".PLX trên các ổ đĩa…")
-    bo := "i)^(Windows|Program Files|Program Files \(x86\)|ProgramData|\$Recycle\.Bin|System Volume Information|Recovery|AppData)$"
-    kq := ""
-    for o in StrSplit(DriveGetList("FIXED")) {
-        Loop Files, o ":\*", "D" {
-            if RegExMatch(A_LoopFileName, bo)
-                continue
-            Loop Files, A_LoopFileFullPath "\" ten ".plx", "R" {
-                if (kq = "" || FileGetTime(A_LoopFileFullPath) > FileGetTime(kq))
-                    kq := A_LoopFileFullPath
-            }
-        }
-        Loop Files, o ":\" ten ".plx"
-            kq := A_LoopFileFullPath
-    }
-    ToolTip()
-    if (kq != "") {
-        SplitPath(kq, , &tmMoi)
-        ds := ThuMuc(), co := false
-        for t in ds
-            if (InStr(tmMoi "\", t "\") = 1)
-                co := true
-        if !co {
-            ds.Push(tmMoi), LuuThuMuc(ds)
-            Quet(false)   ; sơ đồ có sẵn trong thư mục mới: chỉ ghi nhớ, không tính là lần lưu
-            TrayTip("Đã tự thêm thư mục canh:`n" tmMoi, "Theo dõi sơ đồ")
-        }
-    }
-    return kq
+            them(A_LoopFileFullPath)
+    for d in TuChiMuc(ten)
+        them(d)
+    return ds
 }
+; chọn đúng file: ưu tiên file có số khớp số đang hiện trên màn hình Diamino, không thì file sửa gần nhất
+ChonFile(ds, ten) {
+    if !ds.Length
+        return ""
+    if (ds.Length > 1 && SongMH && SongMH.ten = ten) {
+        for d in ds
+            if (kq := DocPLX(d)) && Abs(kq.dai - SongMH.dai) < 0.0006 && Abs(kq.hs - SongMH.hs) < 0.006
+                return d
+    }
+    tot := ds[1]
+    for d in ds
+        if (FileGetTime(d) > FileGetTime(tot))
+            tot := d
+    return tot
+}
+TimFile(ten) => ChonFile(UngVien(ten), ten)
+
 ; Bảng chỉ hiện khi Diamino đang mở (và không bị thu nhỏ xuống thanh tác vụ),
 ; giống thanh công cụ Modaris. Tắt được trong khay: "Chỉ hiện bảng khi mở Diamino".
 ChiKhiDiamino() => IniRead(INI, "bang", "chi_khi_diamino", "1") = "1"
@@ -227,8 +256,20 @@ DiaminoDangMo() {
     return false
 }
 CoDiamino := -1, XemTay := false   ; XemTay: anh tự mở bảng (Ctrl+Alt+D / khay) dù chưa mở Diamino
+ChoChon := 0
+MoFile(duong) {
+    global DuongDangMo
+    DuongDangMo := duong
+    DaThay[duong] := FileGetTime(duong)
+    if (kq := DocPLX(duong)) && kq.dai {
+        truoc := GanNhat.Has(kq.ten) ? GanNhat[kq.ten] : 0
+        GanNhat[kq.ten] := kq
+        HienBang(kq, truoc)
+        GhiTam(kq)
+    }
+}
 TheoDiamino() {
-    global TenDangMo, DuongDangMo, DaThay, CoDiamino, XemTay, BangMoiLuc
+    global TenDangMo, DuongDangMo, DaThay, CoDiamino, XemTay, BangMoiLuc, ChoChon
     co := DiaminoDangMo()
     if (co != CoDiamino) {
         CoDiamino := co, XemTay := false, BangMoiLuc := A_TickCount
@@ -239,16 +280,24 @@ TheoDiamino() {
         TenDangMo := ten
         if LoaiPhien.Has(ten)   ; mở sơ đồ: về Thường
             LoaiPhien.Delete(ten)
-        duong := TimFile(ten)
-        DuongDangMo := duong
-        if (duong != "") {
-            DaThay[duong] := FileGetTime(duong)
-            if (kq := DocPLX(duong)) && kq.dai {
-                truoc := GanNhat.Has(kq.ten) ? GanNhat[kq.ten] : 0
-                GanNhat[kq.ten] := kq
-                HienBang(kq, truoc)
-                GhiTam(kq)
-            }
+        DuongDangMo := "", ChoChon := {ten: ten, luc: A_TickCount}
+        ds := UngVien(ten)
+        if !ds.Length
+            LapChiMuc()          ; chưa thấy file: lập lại danh mục ổ đĩa (chạy ngầm)
+        ChoChon.ds := ds
+    }
+    ; chờ chọn file: có ngay nếu chỉ 1 file; nhiều file cùng tên thì chờ số trên màn hình (tối đa 4 giây) để chọn đúng
+    if (ChoChon && ChoChon.ten = TenDangMo && DuongDangMo = "") {
+        if !ChoChon.ds.Length && ChiMucXong()
+            ChoChon.ds := TuChiMuc(TenDangMo)
+        ds := ChoChon.ds
+        if (ds.Length = 1 || (ds.Length > 1 && ((SongMH && SongMH.ten = TenDangMo) || A_TickCount - ChoChon.luc > 4000))) {
+            duong := ChonFile(ds, TenDangMo)
+            ChoChon := 0
+            MoFile(duong)
+        } else if (!ds.Length && ChiMucXong() && A_TickCount - ChoChon.luc > 120000) {
+            ChoChon.luc := A_TickCount   ; sơ đồ mới chưa lưu: 2 phút sau lập lại danh mục, xem đã lưu ở đâu chưa
+            LapChiMuc()
         }
         return
     }
@@ -822,6 +871,9 @@ Quet(false)
 MoiNhat(false)
 SetTimer(Quet, 2000)
 SetTimer(TheoDiamino, 1000)
-SetTimer(DocManHinh, 1500)
+SetTimer(DocManHinh, 1000)
+; danh mục file .PLX: lập ngầm khi chưa có hoặc đã cũ hơn 12 giờ
+if !FileExist(CHI_MUC) || DateDiff(A_Now, FileGetTime(CHI_MUC), "Hours") >= 12
+    LapChiMuc()
 CNS_SauKhiMo()
 TrayTip("Bảng số liệu sẽ hiện khi anh mở Diamino và tự bám theo sơ đồ đang mở. Ctrl+Alt+D: hiện/ẩn bảng.", "Theo dõi sơ đồ")

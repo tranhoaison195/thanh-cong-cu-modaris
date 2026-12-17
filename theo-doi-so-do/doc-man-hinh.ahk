@@ -298,7 +298,7 @@ OConNguyen(b, h) {
 
 DocManHinh() {
     global MH, SongMH
-    static dang := false, choDen := 0
+    static dang := false, choDen := 0, hong := 0
     if dang || !DocMHBat()
         return
     if !(h := CuaSoGiac()) {
@@ -314,11 +314,14 @@ DocManHinh() {
                 dang := false
                 return
             }
-            choDen := A_TickCount + 10000
+            ; dò không được thì giãn dần: 10 s, 20 s, 40 s… tối đa 3 phút (dò làm tool đứng vài giây)
             if !DoVung(h) {
+                hong := Min(hong + 1, 5)
+                choDen := A_TickCount + Min(10000 * 2 ** (hong - 1), 180000)
                 dang := false
                 return
             }
+            hong := 0
         }
         o := MH.vung
         if (lyDo := OConNguyen(o["Used"], h) OConNguyen(o["Effic"], h)) != "" {
