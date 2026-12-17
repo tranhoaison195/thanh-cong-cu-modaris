@@ -416,6 +416,10 @@ DungThanh() {
         NutBam(b, [b], M.nen, x[2], x[3])
         L.x += 28 + 1
     }
+    ; ★ Hay dùng: các lệnh anh bấm nhiều nhất, tự xếp theo số lần dùng
+    b := ThemO(L, "★ Hay dùng", 0, H, M.nen, M.sao, "s9 bold", 7)
+    NutBam(b, [b], M.nen, MenuHayDung, "Các lệnh anh dùng nhiều nhất (tự xếp theo số lần bấm)")
+    L.x += L.w + 1
     ThemVach(L, H, M)
 
     ; cụm nhóm F1…F8
@@ -536,6 +540,48 @@ HoanTat() {
     DatCon()
 }
 
+SO_HAY_DUNG := 20
+MenuHayDung(*) {
+    ds := ""
+    for ma, n in DungNhieu
+        if (n > 0 && TheoMa.Has(ma) && !TatLenh.Has(ma))
+            ds .= Format("{:06}`t{}`n", 999999 - n, ma)
+    m := Menu()
+    if (ds = "") {
+        m.Add("Chưa có lệnh nào. Bấm lệnh từ thanh, menu F1–F8 hoặc 🔍,", (*) => 0)
+        m.Add("thanh sẽ tự ghi nhớ lệnh anh dùng nhiều.", (*) => 0)
+        m.Disable("1&"), m.Disable("2&")
+    } else {
+        for x in StrSplit(Sort(RTrim(ds, "`n")), "`n") {
+            if (A_Index > SO_HAY_DUNG)
+                break
+            ma := StrSplit(x, "`t")[2], c := TheoMa[ma], n := DungNhieu[ma]
+            nhan := StrReplace(SONG_NGU ? c.vi "   (" c.en ")" : c.vi, "&", "&&")
+            m.Add((LaGhim(ma) ? "📌 " : "") nhan "`t" n " lần · " PhimDoc(c.phim), BamLenh.Bind(ma))
+        }
+        m.Add()
+        mg := Menu()
+        for x in StrSplit(Sort(RTrim(ds, "`n")), "`n") {
+            if (A_Index > SO_HAY_DUNG)
+                break
+            ma := StrSplit(x, "`t")[2]
+            mg.Add((LaGhim(ma) ? "Bỏ ghim: " : "Ghim: ") StrReplace(TheoMa[ma].vi, "&", "&&"), ((k, *) => DoiGhim(k)).Bind(ma))
+        }
+        m.Add("Ghim / bỏ ghim lên thanh", mg)
+        m.Add("Xóa số đếm, đếm lại từ đầu", XoaDem)
+    }
+    m.Show()
+    TraLaiModaris()
+}
+
+XoaDem(*) {
+    global DungNhieu
+    if (MsgBox("Xóa số lần dùng của mọi lệnh và đếm lại từ đầu?", "Hay dùng", "YesNo Icon?") != "Yes")
+        return
+    DungNhieu := Map()
+    try IniDelete(FILE_CAI, "dem")
+}
+
 MenuTran(*) {
     m := Menu()
     for ma in TranGhim {
@@ -549,8 +595,8 @@ MenuTran(*) {
 ; màu thanh: tối (mặc định) hoặc sáng
 MauThanh() {
     if (GiaoDien = "sang")
-        return {nen: "F4F6F9", chip: "E3E8EF", hover: "CCD6E2", chu: "1A2330", phu: "5E6B7D", nhom: "1F5FBF", vach: "C5CDD8", mo: "9AA4B2"}
-    return {nen: "1D2633", chip: "263243", hover: "3A4B63", chu: "E8EDF3", phu: "8E9BAD", nhom: "9FD0FF", vach: "3A4759", mo: "6B7788"}
+        return {nen: "F4F6F9", chip: "E3E8EF", hover: "CCD6E2", chu: "1A2330", phu: "5E6B7D", nhom: "1F5FBF", vach: "C5CDD8", mo: "9AA4B2", sao: "B7791F"}
+    return {nen: "1D2633", chip: "263243", hover: "3A4B63", chu: "E8EDF3", phu: "8E9BAD", nhom: "9FD0FF", vach: "3A4759", mo: "6B7788", sao: "FFC857"}
 }
 
 DoiGiaoDien(*) {
