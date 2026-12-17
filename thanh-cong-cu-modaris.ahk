@@ -284,6 +284,8 @@ DetectHiddenWindows(false)
 ; ----- Biến chung -----
 MODARIS_WIN := "ahk_exe " MODARIS_EXE
 FILE_CAI := A_ScriptDir "\thanh-cong-cu-modaris.ini"
+; bản sao nút ghim để ngoài thư mục cài: cài lại / cài sang thư mục khác vẫn giữ được nút đã ghim
+SAO_LUU_GHIM := A_AppData "\ThanhCongCuModaris\ghim-sao-luu.ini"
 LNK_KHOI_DONG := A_Startup "\Thanh cong cu Modaris.lnk"
 NHOM := ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "~F1", "Menu", "Bảng con", "Khác"]
 NHOM_TEN := Map("F1", "Điểm, đường", "F2", "Bấm, hướng, hình", "F3", "Sửa đường, điểm, ghim", "F4", "Đường may, chi tiết"
@@ -1053,12 +1055,29 @@ LuuGhim() {
     for ma in Ghim
         s .= (A_Index > 1 ? NGAN : "") ma
     IniWrite(s = "" ? "-" : s, FILE_CAI, "ghim", "ds")
+    SaoLuuGhim(s = "" ? "-" : s)
+}
+
+SaoLuuGhim(s) {
+    try {
+        SplitPath(SAO_LUU_GHIM, , &thuMuc)
+        DirCreate(thuMuc)
+        if (IniRead(SAO_LUU_GHIM, "ghim", "ds", "") != s)
+            IniWrite(s, SAO_LUU_GHIM, "ghim", "ds")
+    }
 }
 
 DocGhim() {
     global Ghim
     Ghim := []
     s := IniRead(FILE_CAI, "ghim", "ds", "")
+    if (s = "") {
+        ; file cài đặt chưa có nút ghim (mới cài / cài lại): lấy lại từ bản sao
+        try s := IniRead(SAO_LUU_GHIM, "ghim", "ds", "")
+        if (s != "")
+            try IniWrite(s, FILE_CAI, "ghim", "ds")
+    } else
+        SaoLuuGhim(s)
     if (s != "") {
         if (s != "-")
             for ma in StrSplit(s, NGAN)
