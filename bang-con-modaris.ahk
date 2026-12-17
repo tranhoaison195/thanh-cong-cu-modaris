@@ -93,9 +93,17 @@ ChonBangCon(c, h) {
         BaoTip("Không tìm thấy ô tùy chọn của «" c.menu "» ở thanh dưới Modaris.`nChọn lệnh rồi bấm giữ góc ⌐ của ô để chọn «" c.en "».")
         return
     }
-    ; 4) góc ⌐ ở mép phải ô: dò sang phải từ chữ tới vạch ngăn ô (đổi độ sáng mạnh) — mặc định 5 cột đều nhau
+    BC_MoVaChon(h, o, c, wx, ww)
+}
+
+; bấm giữ góc ⌐ của ô o (toạ độ chữ trên màn hình) rồi thả lên tùy chọn c.en
+BC_MoVaChon(h, o, c, wx, ww) {
+    CoordMode("Mouse", "Screen")
+    if !WinActive("ahk_id " h) {
+        WinActivate("ahk_id " h)
+        WinWaitActive("ahk_id " h, , 2)
+    }
     g := BC_GocO(h, o, wx, ww), gx := g.x, gy := g.y
-    ; 5) bấm giữ góc ⌐ → bảng hiện ra
     MouseGetPos(&mx, &my)
     MouseMove(gx, gy, 0)
     Sleep(60)
@@ -118,6 +126,79 @@ ChonBangCon(c, h) {
     }
     Sleep(60)
     MouseMove(mx, my, 0)
+}
+
+; ----- Nút "Bảng con": hiện mọi bảng con của lệnh đang dùng thành menu tiếng Việt -----
+MoBangConHienTai(*) {
+    h := TimModaris()
+    if !h {
+        BaoTip("Chưa thấy cửa sổ Modaris đang mở.")
+        return
+    }
+    WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " h)
+    r := BC_DocVung(wx, wy + wh - 95, ww, 95)
+    if !r {
+        BaoTip("Không đọc được chữ trên màn hình (OCR của Windows).")
+        return
+    }
+    ; tên lệnh đang dùng: chữ trong ô bên trái thanh dưới
+    tenLenh := ""
+    for dong in r.Lines
+        for wd in dong.Words
+            if (wd.x < wx + ww * 0.045)
+                tenLenh .= BC_ChuanTu(wd.Text)
+    ; gom các bảng con, tìm bảng nào đang có ô ở thanh dưới
+    nhom := Map(), thuTu := []
+    for x in DuLieu
+        if (x.nhom = "Bảng con" && !TatLenh.Has(x.ma)) {
+            if !nhom.Has(x.menu)
+                nhom[x.menu] := [], thuTu.Push(x.menu)
+            nhom[x.menu].Push(x)
+        }
+    hop := [], hopLenh := []
+    for menu in thuTu {
+        ds := []
+        for x in nhom[menu]
+            ds.Push(x.en)
+        for ten in SapDai(ds)
+            if (o := BC_TimChu(r, ten)) {
+                p := StrSplit(menu, " › ")
+                muc := {menu: menu, o: o, dang: ten, ds: nhom[menu]}
+                hop.Push(muc)
+                if (tenLenh != "" && p.Length >= 2 && InStr(BC_ChuanTu(p[2]), tenLenh) = 1)
+                    hopLenh.Push(muc)
+                break
+            }
+    }
+    if hopLenh.Length
+        hop := hopLenh
+    if !hop.Length {
+        Ghi("nút bảng con: không khớp. Lệnh=" tenLenh "  chữ: " SubStr(r.Text, 1, 300))
+        BaoTip("Lệnh đang dùng không có bảng con nào ở thanh dưới (hoặc em chưa đọc được).")
+        return
+    }
+    ; một ô có thể khớp nhiều bảng trùng tên tùy chọn: giữ mỗi ô một bảng
+    daCo := Map(), m := Menu()
+    for muc in hop {
+        k := Round(muc.o.x / 40) "," Round(muc.o.y / 10)
+        if daCo.Has(k)
+            continue
+        daCo[k] := 1
+        con := Menu()
+        for x in muc.ds {
+            nhan := StrReplace(SONG_NGU ? x.vi "   (" x.en ")" : x.vi, "&", "&&")
+            con.Add(nhan, ((hh, oo, cc, a, b, *) => BC_MoVaChon(hh, oo, cc, a, b)).Bind(h, muc.o, x, wx, ww))
+            if (x.en = muc.dang)
+                con.Check(nhan)
+        }
+        p := StrSplit(muc.menu, " › ")
+        m.Add(StrReplace(p[p.Length] "  —  đang: " muc.dang, "&", "&&"), con)
+    }
+    ; chỉ có 1 bảng thì hiện thẳng danh sách
+    if (daCo.Count = 1)
+        con.Show()
+    else
+        m.Show()
 }
 
 SapDai(ds) {

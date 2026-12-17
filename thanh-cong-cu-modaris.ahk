@@ -416,7 +416,8 @@ DungThanh() {
     for x in [["◀", (*) => DoiGon(), "Thu gọn thanh công cụ"]
             , [Chr(0xE721), (*) => MoBang(true), "Tìm lệnh theo tên tiếng Việt (" PHIM_MO_DOC ")"]
             , ["Σ", CT_Mo, "Tạo công thức quần trong MChart (Ctrl+Shift+F)"]
-            , [Chr(0xE99A), AI_Mo, "Hỏi AI: gõ tiếng Việt việc cần làm, AI chọn lệnh Modaris (Ctrl+Shift+A)"]] {
+            , [Chr(0xE99A), AI_Mo, "Hỏi AI: gõ tiếng Việt việc cần làm, AI chọn lệnh Modaris (Ctrl+Shift+A)"]
+            , [Chr(0xE8FD), MoBangConHienTai, "Bảng con của lệnh đang dùng (kiểu góc, tùy chọn…): bấm để chọn, khỏi bấm giữ góc ⌐ ở thanh dưới"]] {
         b := ThemO(L, x[1], 28, H, M.nen, M.chu, x[1] = "Σ" ? "s10 bold" : x[1] = "◀" ? "" : "s10 norm", , , x[1] = "Σ" || x[1] = "◀" ? "" : "Segoe MDL2 Assets")
         NutBam(b, [b], M.nen, x[2], x[3])
         L.x += 28 + 1
