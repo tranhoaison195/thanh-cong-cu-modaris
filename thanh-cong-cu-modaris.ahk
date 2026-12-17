@@ -1,4 +1,4 @@
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 #SingleInstance Force
 Persistent
 ; ============================================================
@@ -306,6 +306,7 @@ TatLenh := Map(), gC := 0, lvC := 0, RowMa := [], ChonTam := Map()
 NutHwnd := Map(), NutCuaSo := 0, MDungCuoi := 0
 PhimRieng := Map(), gK := 0, gDs := 0, lvDs := 0, DsMa := []
 TrongModaris := (*) => WinActive(MODARIS_WIN)
+TatBanKhac()
 NapDuLieu()
 DocTat()
 DocDem()
@@ -760,17 +761,34 @@ TheoDoi() {
     global HwndM, ThanhHien, ViTriCu
     if DangKeo
         return
+    static mat := 0, khac := 0
     h := TimModaris()
     if (!BatThanh || !h || WinGetMinMax("ahk_id " h) = -1) {
-        if ThanhHien
+        ; chỉ ẩn khi mất Modaris liên tục ~0,5 giây (tránh chớp tắt)
+        if (BatThanh && ++mat < 8)
+            return
+        if ThanhHien {
+            Ghi("ẩn thanh: " (h ? "Modaris thu nhỏ" : "không thấy Modaris"))
             try gT.Hide()
+        }
         ThanhHien := false
         return
     }
-    if (h != HwndM || !ConCuaSo()) {
-        HwndM := h
+    mat := 0
+    if !ConCuaSo() {
+        HwndM := h, khac := 0
         DungThanh()
-    }
+    } else if (h != HwndM) {
+        ; chỉ đổi sang cửa sổ Modaris khác khi nó giữ nguyên ~0,4 giây
+        if (HwndM && WinExist("ahk_id " HwndM) && ++khac < 6)
+            h := HwndM
+        else {
+            Ghi("đổi cửa sổ Modaris: " Format("0x{:X}", HwndM) " → " Format("0x{:X}", h) " «" WinGetTitle("ahk_id " h) "»")
+            HwndM := h, khac := 0
+            DungThanh()
+        }
+    } else
+        khac := 0
     if GanTrong {
         try WinGetClientPos(, , &cw, , "ahk_id " h)
         catch
@@ -1765,6 +1783,21 @@ BamVao(ch) {
     Click()
     Sleep(20)
     MouseMove(mx, my, 0)
+}
+
+; chỉ cho chạy 1 thanh công cụ: tắt các bản khác (vd. bản cài sẵn + bản chạy thử) để không đè nhau gây chớp
+TatBanKhac() {
+    try {
+        for p in ComObjGet("winmgmts:").ExecQuery("Select ProcessId, CommandLine from Win32_Process where Name like 'AutoHotkey%' or Name like 'ThanhCongCuModaris%'") {
+            if (p.ProcessId = DllCall("GetCurrentProcessId"))
+                continue
+            cl := p.CommandLine ""
+            if (InStr(cl, "thanh-cong-cu-modaris.ahk") || InStr(cl, "ThanhCongCuModaris.exe")) {
+                Ghi("tắt bản thanh công cụ khác đang chạy: PID " p.ProcessId "  " cl)
+                try ProcessClose(p.ProcessId)
+            }
+        }
+    }
 }
 
 Ghi(t) {
