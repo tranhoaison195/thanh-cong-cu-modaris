@@ -547,7 +547,7 @@ NutBam(chinh, ds, nen, fn, tip) {
     for o in ds {
         o.OnEvent("Click", fn)
         NutTip[o.Hwnd] := tip
-        NutNhom[o.Hwnd] := {ds: ds, nen: nen}
+        NutNhom[o.Hwnd] := {ds: ds, nen: nen, id: ds[1].Hwnd}
     }
 }
 
@@ -636,7 +636,7 @@ DoiGiaoDien(*) {
 ToSang(hwnd) {
     static cu := 0
     moi := NutNhom.Has(hwnd) ? NutNhom[hwnd] : 0
-    if (moi && cu && moi.ds[1].Hwnd = cu.ds[1].Hwnd)
+    if (moi && cu && moi.id = cu.id)
         return
     if cu {
         for o in cu.ds
@@ -980,10 +980,10 @@ DocGhim() {
                 if (A_Index <= 16)
                     Ghim.Push(StrSplit(x, "`t")[2])
     }
-    if !Ghim.Length
-        for c in DuLieu
-            if (c.phim != "" && !TatLenh.Has(c.ma) && Ghim.Length < 12)
-                Ghim.Push(c.ma)
+    ; còn ít thì thêm các lệnh có phím tắt cho đủ 12 nút
+    for c in DuLieu
+        if (Ghim.Length < 12 && c.phim != "" && !TatLenh.Has(c.ma) && !LaGhim(c.ma))
+            Ghim.Push(c.ma)
 }
 
 ; ----- Menu nhóm F1…F8 -----
