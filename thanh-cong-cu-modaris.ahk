@@ -462,8 +462,17 @@ DungThanh() {
             else
                 WinGetPos(, , &mw, , "ahk_id " HwndM)
             RongModaris := mw
-            ; nằm ngang: thanh trải từ mép trái (TraiGap) tới sát mép phải cửa sổ Modaris
+            ; nằm ngang: thanh trải từ mép trái (TraiGap) tới sát mép phải cửa sổ Modaris,
+            ; nhưng không vượt quá mép phải màn hình đang chứa thanh
             DayNgang := Max(500, mw - TraiGap - 8)
+            if !GanTrong {
+                WinGetPos(&mx, &my, , , "ahk_id " HwndM)
+                if (WinGetMinMax("ahk_id " HwndM) = 1)
+                    my += 8
+                ManPhai := MepPhaiManHinh(mx + TraiGap + 10, my + CachTren + 10)
+                if ManPhai
+                    DayNgang := Max(500, Min(DayNgang, ManPhai - (mx + TraiGap) - 8))
+            }
             rongGhim := Max(400, DayNgang - x0 - 50)
         }
     }
@@ -561,6 +570,20 @@ NutBam(chinh, ds, nen, fn, tip) {
         NutTip[o.Hwnd] := tip
         NutNhom[o.Hwnd] := {ds: ds, nen: nen, id: ds[1].Hwnd}
     }
+}
+
+; mép phải vùng làm việc của màn hình chứa điểm (x, y); 0 nếu không rõ
+MepPhaiManHinh(x, y) {
+    Loop MonitorGetCount() {
+        MonitorGetWorkArea(A_Index, &l, &t, &r, &b)
+        if (x >= l && x < r && y >= t && y < b)
+            return r
+    }
+    try {
+        MonitorGetWorkArea(MonitorGetPrimary(), , , &r)
+        return r
+    }
+    return 0
 }
 
 HoanTat() {
