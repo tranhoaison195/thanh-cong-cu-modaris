@@ -1,4 +1,4 @@
-; ============================================================
+﻿; ============================================================
 ;  CHỌN TÙY CHỌN TRONG BẢNG CON CỦA MODARIS (ví dụ Add Corner → kiểu góc Step / Bevel / Fillet…)
 ;  Cách Modaris mở bảng con: ở thanh dưới, BẤM GIỮ chuột vào góc nhỏ ⌐ bên phải ô tùy chọn,
 ;  bảng hiện ra, kéo tới tùy chọn rồi THẢ chuột.
@@ -177,6 +177,7 @@ MoBangConHienTai(*) {
         BaoTip("Lệnh đang dùng không có bảng con nào ở thanh dưới (hoặc em chưa đọc được).")
         return
     }
+    Ghi("nút bảng con: lệnh=" tenLenh "  khớp " hop.Length " bảng. Chữ thanh dưới: " SubStr(r.Text, 1, 600))
     ; một ô có thể khớp nhiều bảng trùng tên tùy chọn: giữ mỗi ô một bảng
     daCo := Map(), m := Menu()
     for muc in hop {
