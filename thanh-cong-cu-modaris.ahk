@@ -353,7 +353,8 @@ HotIf()
 DocPhimRieng()
 CN_SauKhiMo()
 
-OnMessage(0x0201, ChuotXuong)    ; WM_LBUTTONDOWN: kéo thanh
+OnMessage(0x0201, ChuotXuong)    ; WM_LBUTTONDOWN: kéo thanh / chạy nút ngay khi nhấn xuống
+OnMessage(0x0203, ChuotXuong)    ; WM_LBUTTONDBLCLK: bấm 2 lần liền cũng chạy như nhấn thường
 OnMessage(0x0200, ChuotDi)       ; WM_MOUSEMOVE: chú thích nút
 OnMessage(0x0232, KeoXong)       ; WM_EXITSIZEMOVE: nhớ vị trí
 SetTimer(TheoDoi, 60)
@@ -578,10 +579,9 @@ ThemVach(L, cao, M) {
 ; gắn bấm chuột, chú thích và hiệu ứng rê chuột cho một nhóm ô (một nút)
 NutBam(chinh, ds, nen, fn, tip) {
     for o in ds {
-        o.OnEvent("Click", fn)
-        o.OnEvent("DoubleClick", fn)     ; bấm 2 lần liền cùng nút: lần sau cũng chạy, không bị nuốt
+        o.OnEvent("Click", fn)            ; dự phòng (thường đã chạy ngay khi nhấn xuống, xem ChuotXuong)
         NutTip[o.Hwnd] := tip
-        NutNhom[o.Hwnd] := {ds: ds, nen: nen, id: ds[1].Hwnd}
+        NutNhom[o.Hwnd] := {ds: ds, nen: nen, id: ds[1].Hwnd, fn: fn}
     }
 }
 
@@ -878,7 +878,18 @@ TheoDoi() {
 
 ChuotXuong(wParam, lParam, msg, hwnd) {
     global DangKeo
-    if !gT || !(hwnd = gT.Hwnd || hwnd = Grip.Hwnd)
+    if !gT
+        return
+    ; nút lệnh ghim: chạy ngay lúc nhấn chuột xuống (không đợi nhả tay) cho nhạy.
+    ; Nút mở menu (F1…F8, ★, »…) vẫn chạy khi nhả tay để không lỡ chọn mục đầu menu.
+    if (NutMa.Has(hwnd) && NutNhom.Has(hwnd) && NutNhom[hwnd].HasOwnProp("fn")) {
+        f := NutNhom[hwnd].fn
+        ctl := 0
+        try ctl := GuiCtrlFromHwnd(hwnd)
+        SetTimer(() => f(ctl, 0), -1)
+        return 0          ; nuốt cú nhấn để nút không chạy thêm lần nữa khi nhả tay
+    }
+    if msg != 0x0201 || !(hwnd = gT.Hwnd || hwnd = Grip.Hwnd)
         return
     DangKeo := true
     PostMessage(0xA1, 2, 0, , "ahk_id " gT.Hwnd)    ; WM_NCLBUTTONDOWN, HTCAPTION
@@ -1299,9 +1310,8 @@ GuiPhim(c, h := 0) {
             return
         }
     }
-    KeyWait("LButton")
     KeyWait("Enter")
-    Sleep(15)
+    Sleep(10)
     SendEvent(phim)
     TangDem(c.ma)
 }
