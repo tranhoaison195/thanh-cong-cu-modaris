@@ -104,6 +104,7 @@ BC_MoVaChon(h, o, c, wx, ww) {
         WinWaitActive("ahk_id " h, , 2)
     }
     g := BC_GocO(h, o, wx, ww), gx := g.x, gy := g.y
+    Ghi("bảng con: ô chữ " o.x "," o.y " → góc " gx "," gy " (" g.nguon ")")
     MouseGetPos(&mx, &my)
     MouseMove(gx, gy, 0)
     Sleep(60)
@@ -213,28 +214,31 @@ SapDai(ds) {
     return kq
 }
 
-; góc ⌐ nằm ở mép phải của ô chứa chữ. Mỗi hàng thanh dưới (khung help_bar_info1 / help_bar_info2)
-; chia đều 5 ô; nếu không đọc được khung thì ước theo tỉ lệ cửa sổ.
+; góc ⌐ nằm ở mép phải của ô chứa chữ. Mỗi ô ở thanh dưới là một khung con riêng
+; tên "ButtonCommand[...]" (vd. men_coin), bề rộng các ô KHÔNG đều nhau, nên lấy đúng khung
+; chứa chữ rồi bấm sát mép phải của nó. Không đọc được khung thì ước theo tỉ lệ cửa sổ.
 BC_GocO(h, o, wx, ww) {
-    cy := o.y + o.h / 2
+    cx := o.x + o.w / 2, cy := o.y + o.h / 2
     DetectHiddenWindows(true)
+    tot := 0
     for ch in WinGetControlsHwnd("ahk_id " h) {
         t := ""
         try t := ControlGetText(ch)
-        if !(t = "help_bar_info1" || t = "help_bar_info2")
+        if !InStr(t, "ButtonCommand")
             continue
         try WinGetPos(&bx, &by, &bw, &bh, "ahk_id " ch)
         catch
             continue
-        if (cy >= by - 2 && cy <= by + bh + 2) {
-            cot := bw / 5
-            k := Max(0, Min(4, Floor((o.x + o.w / 2 - bx) / cot)))
-            return {x: Round(bx + (k + 1) * cot) - 12, y: by + bh // 2}
-        }
+        if (bh > 30 || bw > 400 || cx < bx || cx > bx + bw || cy < by - 2 || cy > by + bh + 2)
+            continue
+        if (!tot || bw < tot.w)
+            tot := {x: bx, y: by, w: bw, h: bh, t: t}
     }
+    if tot
+        return {x: tot.x + tot.w - 7, y: tot.y + tot.h // 2, nguon: "ô " tot.t " " tot.x "," tot.y "," tot.w "," tot.h}
     trai := wx + Round(ww * 0.046), cot := ww * 0.853 / 5
-    k := Max(0, Min(4, Floor((o.x + o.w / 2 - trai) / cot)))
-    return {x: Round(trai + (k + 1) * cot) - 12, y: o.y + o.h // 2}
+    k := Max(0, Min(4, Floor((cx - trai) / cot)))
+    return {x: Round(trai + (k + 1) * cot) - 12, y: o.y + o.h // 2, nguon: "ước"}
 }
 
 ; ============================================================
