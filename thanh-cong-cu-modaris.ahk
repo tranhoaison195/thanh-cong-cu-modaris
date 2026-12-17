@@ -1,5 +1,12 @@
 ﻿#Requires AutoHotkey v2.0
 #SingleInstance Force
+; bấm lệnh cho nhanh: bỏ các khoảng chờ mặc định của AutoHotkey
+; (mặc định chờ 100 ms sau mỗi lần đưa cửa sổ lên/dời thanh, 10 ms mỗi phím/chuột)
+SetWinDelay(0)
+SetControlDelay(0)
+SetMouseDelay(0)
+SetKeyDelay(0, 15)
+try ProcessSetPriority("AboveNormal")
 Persistent
 ; ============================================================
 ;  THANH CÔNG CỤ MODARIS
@@ -346,7 +353,8 @@ HotIf()
 DocPhimRieng()
 CN_SauKhiMo()
 
-OnMessage(0x0201, ChuotXuong)    ; WM_LBUTTONDOWN: kéo thanh
+OnMessage(0x0201, ChuotXuong)    ; WM_LBUTTONDOWN: kéo thanh / chạy nút ngay khi nhấn xuống
+OnMessage(0x0203, ChuotXuong)    ; WM_LBUTTONDBLCLK: bấm 2 lần liền cũng chạy như nhấn thường
 OnMessage(0x0200, ChuotDi)       ; WM_MOUSEMOVE: chú thích nút
 OnMessage(0x0232, KeoXong)       ; WM_EXITSIZEMOVE: nhớ vị trí
 SetTimer(TheoDoi, 60)
@@ -571,9 +579,9 @@ ThemVach(L, cao, M) {
 ; gắn bấm chuột, chú thích và hiệu ứng rê chuột cho một nhóm ô (một nút)
 NutBam(chinh, ds, nen, fn, tip) {
     for o in ds {
-        o.OnEvent("Click", fn)
+        o.OnEvent("Click", fn)            ; dự phòng (thường đã chạy ngay khi nhấn xuống, xem ChuotXuong)
         NutTip[o.Hwnd] := tip
-        NutNhom[o.Hwnd] := {ds: ds, nen: nen, id: ds[1].Hwnd}
+        NutNhom[o.Hwnd] := {ds: ds, nen: nen, id: ds[1].Hwnd, fn: fn}
     }
 }
 
@@ -870,7 +878,18 @@ TheoDoi() {
 
 ChuotXuong(wParam, lParam, msg, hwnd) {
     global DangKeo
-    if !gT || !(hwnd = gT.Hwnd || hwnd = Grip.Hwnd)
+    if !gT
+        return
+    ; nút lệnh ghim: chạy ngay lúc nhấn chuột xuống (không đợi nhả tay) cho nhạy.
+    ; Nút mở menu (F1…F8, ★, »…) vẫn chạy khi nhả tay để không lỡ chọn mục đầu menu.
+    if (NutMa.Has(hwnd) && NutNhom.Has(hwnd) && NutNhom[hwnd].HasOwnProp("fn")) {
+        f := NutNhom[hwnd].fn
+        ctl := 0
+        try ctl := GuiCtrlFromHwnd(hwnd)
+        SetTimer(() => f(ctl, 0), -1)
+        return 0          ; nuốt cú nhấn để nút không chạy thêm lần nữa khi nhả tay
+    }
+    if msg != 0x0201 || !(hwnd = gT.Hwnd || hwnd = Grip.Hwnd)
         return
     DangKeo := true
     PostMessage(0xA1, 2, 0, , "ahk_id " gT.Hwnd)    ; WM_NCLBUTTONDOWN, HTCAPTION
@@ -1284,7 +1303,6 @@ GuiPhim(c, h := 0) {
         BaoTip("Chưa thấy cửa sổ Modaris đang mở.")
         return
     }
-    TangDem(c.ma)
     if !WinActive("ahk_id " h) {
         WinActivate("ahk_id " h)
         if !WinWaitActive("ahk_id " h, , 2) {
@@ -1292,10 +1310,10 @@ GuiPhim(c, h := 0) {
             return
         }
     }
-    KeyWait("LButton")
     KeyWait("Enter")
-    Sleep(60)
+    Sleep(10)
     SendEvent(phim)
+    TangDem(c.ma)
 }
 
 BaoTip(t) {
@@ -1843,13 +1861,20 @@ BamVao(ch) {
     CoordMode("Mouse", "Screen")
     MouseGetPos(&mx, &my)
     ; Modaris cần thấy chuột đi vào nút trước khi bấm, nên rê vào, chờ chút rồi mới bấm
-    MouseMove(x + w // 2 - 3, y + hh // 2, 0)
-    Sleep(15)
-    MouseMove(x + w // 2, y + hh // 2, 0)
-    Sleep(25)
-    Click()
-    Sleep(20)
-    MouseMove(mx, my, 0)
+    ; khóa chuột tay trong lúc bấm (~40 ms): anh lỡ di chuột lúc này thì cú bấm không bị
+    ; trượt sang nút khác. Cú bấm gửi kèm tọa độ nên luôn rơi đúng giữa nút.
+    cx := x + w // 2, cy := y + hh // 2
+    BlockInput("MouseMove")
+    try {
+        MouseMove(cx - 3, cy, 0)
+        Sleep(10)
+        MouseMove(cx, cy, 0)
+        Sleep(15)
+        Click(cx, cy)
+        Sleep(10)
+        MouseMove(mx, my, 0)
+    } finally
+        BlockInput("MouseMoveOff")
 }
 
 ; chỉ cho chạy 1 thanh công cụ: tắt các bản khác (vd. bản cài sẵn + bản chạy thử) để không đè nhau gây chớp
