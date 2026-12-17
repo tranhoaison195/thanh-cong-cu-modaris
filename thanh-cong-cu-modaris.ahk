@@ -1851,13 +1851,20 @@ BamVao(ch) {
     CoordMode("Mouse", "Screen")
     MouseGetPos(&mx, &my)
     ; Modaris cần thấy chuột đi vào nút trước khi bấm, nên rê vào, chờ chút rồi mới bấm
-    MouseMove(x + w // 2 - 3, y + hh // 2, 0)
-    Sleep(10)
-    MouseMove(x + w // 2, y + hh // 2, 0)
-    Sleep(15)
-    Click()
-    Sleep(10)
-    MouseMove(mx, my, 0)
+    ; khóa chuột tay trong lúc bấm (~40 ms): anh lỡ di chuột lúc này thì cú bấm không bị
+    ; trượt sang nút khác. Cú bấm gửi kèm tọa độ nên luôn rơi đúng giữa nút.
+    cx := x + w // 2, cy := y + hh // 2
+    BlockInput("MouseMove")
+    try {
+        MouseMove(cx - 3, cy, 0)
+        Sleep(10)
+        MouseMove(cx, cy, 0)
+        Sleep(15)
+        Click(cx, cy)
+        Sleep(10)
+        MouseMove(mx, my, 0)
+    } finally
+        BlockInput("MouseMoveOff")
 }
 
 ; chỉ cho chạy 1 thanh công cụ: tắt các bản khác (vd. bản cài sẵn + bản chạy thử) để không đè nhau gây chớp

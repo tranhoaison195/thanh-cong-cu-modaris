@@ -106,6 +106,8 @@ BC_MoVaChon(h, o, c, wx, ww) {
     g := BC_GocO(h, o, wx, ww), gx := g.x, gy := g.y
     Ghi("bảng con: ô chữ " o.x "," o.y " → góc " gx "," gy " (" g.nguon ")")
     MouseGetPos(&mx, &my)
+    BlockInput("MouseMove")          ; khóa chuột tay lúc bấm giữ/thả để không trượt sang tùy chọn khác
+    SetTimer(() => BlockInput("MouseMoveOff"), -4000)   ; chốt an toàn
     MouseMove(gx, gy, 0)
     Sleep(60)
     Click("Down")
@@ -127,6 +129,7 @@ BC_MoVaChon(h, o, c, wx, ww) {
     }
     Sleep(60)
     MouseMove(mx, my, 0)
+    BlockInput("MouseMoveOff")
 }
 
 ; ----- Nút "Bảng con": hiện mọi bảng con của lệnh đang dùng thành menu tiếng Việt -----
