@@ -299,7 +299,7 @@ Doc := IniRead(FILE_CAI, "chung", "doc", "0") = "1"     ; thanh đứng dọc
 GiaoDien := IniRead(FILE_CAI, "chung", "giao_dien", "toi")   ; toi | sang
 SoHang := Integer(IniRead(FILE_CAI, "chung", "so_hang", "2"))   ; số hàng lệnh ghim (1–3)
 NutNhom := Map(), TranGhim := []
-GapPhai := 0, CachTren := 0
+GapPhai := 0, CachTren := 0, TraiGap := 20, DayNgang := 0, RongModaris := 0
 DocViTri()
 
 TatLenh := Map(), gC := 0, lvC := 0, RowMa := [], ChonTam := Map()
@@ -380,7 +380,8 @@ return
 ;  THANH CÔNG CỤ
 ; ============================================================
 DungThanh() {
-    global gT, Grip, ThanhHien, ViTriCu, NutTip, NutMa, NutNhom, TranGhim
+    global gT, Grip, ThanhHien, ViTriCu, NutTip, NutMa, NutNhom, TranGhim, DayNgang, RongModaris, GapPhai
+    DayNgang := 0
     if gT
         try gT.Destroy()
     ThanhHien := false, ViTriCu := "", NutTip := Map(), NutMa := Map(), NutNhom := Map(), TranGhim := []
@@ -456,8 +457,14 @@ DungThanh() {
     if !rongGhim {
         rongGhim := 600
         try {
-            WinGetPos(, , &mw, , "ahk_id " HwndM)
-            rongGhim := Max(400, mw - x0 - GapPhai - 60)
+            if GanTrong
+                WinGetClientPos(, , &mw, , "ahk_id " HwndM)
+            else
+                WinGetPos(, , &mw, , "ahk_id " HwndM)
+            RongModaris := mw
+            ; nằm ngang: thanh trải từ mép trái (TraiGap) tới sát mép phải cửa sổ Modaris
+            DayNgang := Max(500, mw - TraiGap - 8)
+            rongGhim := Max(400, DayNgang - x0 - 50)
         }
     }
     for ma in Ghim {
@@ -558,8 +565,14 @@ NutBam(chinh, ds, nen, fn, tip) {
 
 HoanTat() {
     gT.OnEvent("ContextMenu", MenuThanh)
+    global GapPhai
     gT.Show("Hide AutoSize")
     gT.GetPos(, , &w, &h)
+    if (DayNgang && !Doc && !Gon && RongModaris) {
+        if (w < DayNgang)
+            gT.Show("Hide w" DayNgang " h" h), w := DayNgang
+        GapPhai := RongModaris - TraiGap - w      ; giữ mép trái đúng chỗ anh kéo
+    }
     rg := DllCall("CreateRoundRectRgn", "Int", 0, "Int", 0, "Int", w + 1, "Int", h + 1, "Int", 9, "Int", 9, "Ptr")
     DllCall("SetWindowRgn", "Ptr", gT.Hwnd, "Ptr", rg, "Int", 1)
     DatCon()
@@ -695,8 +708,9 @@ ConCuaSo() {
 }
 
 DocViTri() {
-    global GapPhai, CachTren
+    global GapPhai, CachTren, TraiGap
     hau := (GanTrong ? "_trong" : "") (Doc ? "_doc" : "")
+    TraiGap := Integer(IniRead(FILE_CAI, "vi_tri", "trai" hau, "20"))
     GapPhai := Integer(IniRead(FILE_CAI, "vi_tri", "phai" hau, Doc ? "250" : GanTrong ? "20" : "150"))
     CachTren := Integer(IniRead(FILE_CAI, "vi_tri", "tren" hau, Doc ? "120" : GanTrong ? "40" : "1"))
 }
@@ -787,8 +801,19 @@ TheoDoi() {
             HwndM := h, khac := 0
             DungThanh()
         }
-    } else
+    } else {
         khac := 0
+        if (!Doc && !Gon && RongModaris) {
+            try {
+                if GanTrong
+                    WinGetClientPos(, , &cw0, , "ahk_id " h)
+                else
+                    WinGetPos(, , &cw0, , "ahk_id " h)
+                if (Abs(cw0 - RongModaris) > 4)
+                    DungThanh()
+            }
+        }
+    }
     if GanTrong {
         try WinGetClientPos(, , &cw, , "ahk_id " h)
         catch
@@ -827,7 +852,7 @@ ChuotXuong(wParam, lParam, msg, hwnd) {
 }
 
 KeoXong(wParam, lParam, msg, hwnd) {
-    global GapPhai, CachTren, ViTriCu, DangKeo
+    global GapPhai, CachTren, ViTriCu, DangKeo, TraiGap
     if !gT || hwnd != gT.Hwnd
         return
     DangKeo := false
@@ -848,6 +873,12 @@ KeoXong(wParam, lParam, msg, hwnd) {
     IniWrite(GapPhai, FILE_CAI, "vi_tri", "phai" hau)
     IniWrite(CachTren, FILE_CAI, "vi_tri", "tren" hau)
     ViTriCu := ""
+    if (!Doc && !Gon) {
+        ; nằm ngang: nhớ mép trái rồi dựng lại cho thanh dài tới sát mép phải
+        TraiGap := Max(0, tx - x)
+        IniWrite(TraiGap, FILE_CAI, "vi_tri", "trai" hau)
+        SetTimer(DungThanh, -60)
+    }
 }
 
 DatViTri(*) {
@@ -855,7 +886,9 @@ DatViTri(*) {
     hau := (GanTrong ? "_trong" : "") (Doc ? "_doc" : "")
     try IniDelete(FILE_CAI, "vi_tri", "phai" hau)
     try IniDelete(FILE_CAI, "vi_tri", "tren" hau)
+    try IniDelete(FILE_CAI, "vi_tri", "trai" hau)
     DocViTri()
+    DungThanh()
     ViTriCu := ""
 }
 
