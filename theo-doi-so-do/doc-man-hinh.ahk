@@ -382,8 +382,8 @@ CapNhatTuManHinh(s) {
     ; số SP, khổ theo tên (vd ...=3K142) khi chưa có file
     if !goc && RegExMatch(s.ten, "i)(\d+)\s*K\s*(\d{2,3}(?:[.,]\d+)?)\s*$", &m)
         kq.sp := Integer(m[1]), kq.khoTen := So(StrReplace(m[2], ",", ".")) / 100
-    ; chưa lưu thì chưa biết chính xác chi tiết nào chưa đặt: không hiện phần này
-    kq.soCT := 0, kq.chuaDat := [], kq.thieu := ""
+    ; phần kiểm soát lỗi lấy theo lần lưu gần nhất (bảng ghi rõ điều này)
+    kq.xoay := (goc && goc.HasOwnProp("xoay")) ? goc.xoay : []
     HienBang(kq, goc)
     GhiTam(kq)
 }

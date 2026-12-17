@@ -99,10 +99,17 @@ DocPLX(duong) {
         }
     for s in dsSize
         kq.size .= (A_Index > 1 ? " " : "") s
-    viTri := Map()
+    viTri := Map(), huong := Map()
     for c in L("IGEO")
-        if (c.Length >= 5)
-            viTri[c[2]] := (So(c[3]) >= 0)   ; chưa đặt = nằm bên trái sơ đồ (X âm); Y âm vẫn có thể là chi tiết lật
+        if (c.Length >= 5) {
+            viTri[c[2]] := (So(c[3]) >= 0)
+            ; hướng nằm theo khung bao (rộng IXDI, cao IYDI); chi tiết gần vuông thì bỏ qua
+            if (c.Length >= 8) {
+                rw := So(c[7]), rh := So(c[8])
+                if (rw > 0 && rh > 0 && Max(rw, rh) / Min(rw, rh) >= 1.3)
+                    huong[c[2]] := rw > rh ? "ngang" : "dọc"
+            }
+        }   ; chưa đặt = nằm bên trái sơ đồ (X âm); Y âm vẫn có thể là chi tiết lật
     demSize := Map()
     for c in L("IBA")
         if (c.Length >= 7) {
@@ -112,6 +119,29 @@ DocPLX(duong) {
             if !(viTri.Has(c[2]) && viTri[c[2]])
                 kq.chuaDat.Push(Trim(c[7]) " (" sz ")")
         }
+    ; canh sợi: chi tiết cùng tên phải nằm cùng hướng. Chi tiết nằm khác hướng với số đông → nghi xoay 90°
+    kq.xoay := []
+    nhomTen := Map()
+    for c in L("IBA")
+        if (c.Length >= 7 && huong.Has(c[2]) && viTri.Has(c[2]) && viTri[c[2]]) {
+            t := Trim(c[7])
+            if !nhomTen.Has(t)
+                nhomTen[t] := []
+            nhomTen[t].Push({h: huong[c[2]], sz: sizeCua.Has(c[3]) ? sizeCua[c[3]] : "?"})
+        }
+    for t, ds in nhomTen {
+        if (ds.Length < 3)
+            continue
+        nNgang := 0
+        for x in ds
+            nNgang += x.h = "ngang"
+        if (nNgang = 0 || nNgang = ds.Length || nNgang * 2 = ds.Length)
+            continue
+        soDong := nNgang * 2 > ds.Length ? "ngang" : "dọc"
+        for x in ds
+            if (x.h != soDong)
+                kq.xoay.Push(t " size " x.sz " nằm " x.h ", các size khác nằm " soDong)
+    }
     ; size nào ít chi tiết hơn size nhiều nhất → có thể thiếu chi tiết
     nhieu := 0
     for sz, n in demSize
@@ -441,6 +471,148 @@ LoaiPhien := Map()
 LoaiCua(ten) => LoaiPhien.Has(ten) ? LoaiPhien[ten] : 1
 DinhMucM(kq) => kq.sp ? (kq.dai + LOAI[LoaiCua(kq.ten)][2]) / kq.sp : 0   ; mét/SP (chưa chia 0,9144)
 DinhMuc(kq) => DinhMucM(kq) / 0.9144                                          ; yard/SP
+; ---------- bảng kiểu mới (2026-12-17) ----------
+Pha(x, d) => StrReplace(Format("{:." d "f}", x), ".", ",")   ; số kiểu Việt: dấu phẩy thập phân
+BanDangDung() {
+    try return Trim(StrSplit(FileRead(A_ScriptDir "\phien-ban.txt"), "`n")[1], " `r")
+    return "?"
+}
+; số lỗi cần báo: chi tiết chưa đặt + chi tiết nghi xoay lệch canh sợi
+SoLoi(kq) {
+    n := 0
+    if (tt := TinhTrangCT(kq))
+        n += tt.chua ? 1 : 0
+    if kq.HasOwnProp("xoay")
+        n += kq.xoay.Length
+    n += kq.thieu != ""
+    n += kq.khoTen && Abs(kq.khoTen - kq.kho) > 0.0015
+    return n
+}
+; ô số: nền xanh đậm, nhãn nhỏ, số to, đơn vị, mức tăng/giảm so lần lưu trước
+VeO(g, x, y, nhan, so, donVi, tang, chuTang) {
+    g.AddText("x" x " y" y " w104 h82 Background10283F")
+    g.SetFont("s7 norm c8FA3BF")
+    g.AddText("x" x + 9 " y" y + 6 " w90 BackgroundTrans", nhan)
+    g.SetFont("s15 bold cF2F6FB")
+    g.AddText("x" x + 8 " y" y + 19 " w94 BackgroundTrans", so)
+    g.SetFont("s7 norm c8FA3BF")
+    g.AddText("x" x + 9 " y" y + 46 " w90 BackgroundTrans", donVi)
+    if (chuTang != "") {
+        g.SetFont("s8 bold " (tang > 0 ? "cFF8A8A" : "c41E0A0"))
+        g.AddText("x" x + 9 " y" y + 60 " w92 BackgroundTrans", (tang > 0 ? "▲ " : "▼ ") chuTang)
+    }
+}
+VeBangDay(g, kq, truoc, mt) {
+    global NutBang
+    song := LaSong(kq)
+    ; ô khổ · SP · size
+    g.SetFont("s9 bold cE9EEF5")
+    o1 := g.AddText("xm y+4 h20 +0x200 Background121A24 +Border", "  Khổ " Pha(kq.kho, 3) " m  ")
+    if kq.sp
+        g.AddText("x+6 yp h20 +0x200 Background121A24 +Border", "  SP " kq.sp "  ")
+    if (kq.size != "") {
+        sz := StrLen(kq.size) > 18 ? SubStr(kq.size, 1, 17) "…" : kq.size
+        g.AddText("x+6 yp h20 +0x200 Background121A24 +Border", "  Size " sz "  ")
+    }
+    if song {
+        g.SetFont("s8 bold c8CC2FF")
+        g.AddText("xm y+5 w330", "● Đang giác · số đọc trên màn hình (chưa lưu)")
+    }
+    ; thanh hiệu suất + vạch vàng mục tiêu
+    dat := kq.hs >= mt
+    g.SetFont("s8 norm c7D8B9C")
+    g.AddText("xm y+8 w56 Section", "Hiệu suất")
+    g.AddProgress("x+4 ys+4 w186 h8 -Theme Range0-1000 Background1B2633 c" (dat ? "41E0A0" : "FF7B7B"), Round(kq.hs * 10))
+    g.AddText("x" 14 + 60 + Round(186 * mt / 100) - 1 " ys+1 w2 h14 BackgroundFFD166")
+    g.SetFont("s13 bold " (dat ? "c41E0A0" : "cFF7B7B"))
+    ptHs := g.AddText("x258 ys-5 w82 Right", Pha(kq.hs, 2) "%")
+    ; 3 ô số lớn
+    ptHs.GetPos(, &py, , &ph)
+    yO := py + ph + 6
+    dDai := truoc ? kq.dai - truoc.dai : 0
+    dM := (truoc && kq.sp && truoc.sp) ? DinhMucM(kq) - DinhMucM(truoc) : 0
+    coTruoc := truoc && (Abs(dDai) >= 0.0005 || Abs(kq.hs - truoc.hs) >= 0.005)
+    VeO(g, 14, yO, "DÀI SƠ ĐỒ", Pha(kq.dai, 3) " m", "", dDai, coTruoc && Abs(dDai) >= 0.0005 ? (dDai > 0 ? "+" : "−") Pha(Abs(dDai) * 100, 1) " cm" : "")
+    if kq.sp {
+        VeO(g, 125, yO, "ĐỊNH MỨC", Pha(DinhMucM(kq), 4), "m/SP", dM, coTruoc && Abs(dM) >= 0.00005 ? (dM > 0 ? "+" : "−") Pha(Abs(dM), 4) : "")
+        VeO(g, 236, yO, "ĐỊNH MỨC", Pha(DinhMuc(kq), 3), "yd/SP", dM, coTruoc && Abs(dM / 0.9144) >= 0.0005 ? (dM > 0 ? "+" : "−") Pha(Abs(dM / 0.9144), 3) : "")
+    } else {
+        g.SetFont("s9 norm cB8C7DC")
+        g.AddText("x130 y" yO + 30 " w200", "Chưa biết số SP (đặt tên …=3K142)")
+    }
+    ; dòng công thức ngắn + chữ vàng chọn loại
+    if kq.sp {
+        g.SetFont("s8 norm c9FB0C4")
+        ct := g.AddText("xm y" yO + 90 " w232", "(" Pha(kq.dai, 3) " + " Pha(LOAI[LoaiCua(kq.ten)][2], 2) ") ÷ " kq.sp " SP = " Pha(DinhMucM(kq), 4) " m/SP ÷ 0,9144 = " Pha(DinhMuc(kq), 3) " yd/SP")
+        g.SetFont("s9 bold cFFCF5A")
+        nl := g.AddText("x+2 yp+1 w92 Right +0x100", ChuLoai(kq.ten))
+        nl.OnEvent("Click", DoiLoai)
+        NutBang[nl.Hwnd] := 1
+        ct.GetPos(, &cy, , &ch)
+        g.AddText("xm y" cy + ch " w1 h1")   ; dòng sau nằm dưới hết công thức
+    }
+    ; so với lần lưu trước
+    if truoc {
+        dHs := kq.hs - truoc.hs
+        tot := dHs >= 0
+        chu := (song ? "So với lần lưu gần nhất: " : "So với lần lưu trước: ")
+        if (Abs(dDai) < 0.0005 && Abs(dHs) < 0.005)
+            chu .= "không đổi"
+        else {
+            chu .= "sơ đồ " (Abs(dDai) < 0.0005 ? "dài không đổi" : (dDai > 0 ? "dài hơn " : "ngắn hơn ") Pha(Abs(dDai) * 100, 1) " cm")
+                . ", hiệu suất " (dHs >= 0 ? "+" : "−") Pha(Abs(dHs), 2) "%"
+            if (kq.sp && Abs(dM) >= 0.00005)
+                chu .= (dM > 0 ? " → tốn thêm " : " → tiết kiệm ") Pha(Abs(dM), 4) " m/SP"
+        }
+        g.SetFont("s8 bold " (tot ? "c9FF0C9" : "cFFB3B3"))
+        g.AddText("xm y+7 w326 +0x80 Background" (tot ? "0F2A1F" : "2A1616"), " " chu " ")
+    } else {
+        g.SetFont("s8 italic norm c7D8B9C")
+        g.AddText("xm y+8 w326", "Chưa có lần lưu trước để so.")
+    }
+    ; khung kiểm soát lỗi
+    nLoi := SoLoi(kq)
+    g.SetFont("s8 bold " (nLoi ? "cFF9C9C" : "c7D8B9C"))
+    g.AddText("xm y+8 w326 h18 +0x200 Background" (nLoi ? "2A1414" : "121A24"), "  KIỂM SOÁT LỖI" (nLoi ? " · " nLoi " LỖI" : "") (song ? "  (theo lần lưu gần nhất)" : ""))
+    DongLoi(ok, chu) {
+        g.SetFont("s9 bold " (ok ? "c41E0A0" : "cFF7B7B"))
+        g.AddText("xm+6 y+4 w16", ok ? "✓" : "✕")
+        g.SetFont("s9 norm cE9EEF5")
+        g.AddText("x+2 yp w300", chu)
+    }
+    if (tt := TinhTrangCT(kq)) {
+        if (tt.chua) {
+            ds := ""
+            if (kq.chuaDat.Length = tt.chua)
+                for x in kq.chuaDat {
+                    if (A_Index > 5) {
+                        ds .= ", …"
+                        break
+                    }
+                    ds .= (A_Index > 1 ? ", " : ": ") x
+                }
+            DongLoi(false, "Còn " tt.chua "/" tt.tong " chi tiết chưa đặt" ds)
+        } else
+            DongLoi(true, "Đủ " tt.tong "/" tt.tong " chi tiết, đã đặt hết")
+        if (kq.thieu != "")
+            DongLoi(false, "Size ít chi tiết hơn các size khác: " kq.thieu)
+    }
+    if kq.HasOwnProp("xoay") {
+        if !kq.xoay.Length
+            DongLoi(true, "Canh sợi: không chi tiết nào bị xoay lệch")
+        else
+            for x in kq.xoay {
+                if (A_Index > 4) {
+                    DongLoi(false, "… và " kq.xoay.Length - 4 " chi tiết khác nghi xoay lệch")
+                    break
+                }
+                DongLoi(false, x " → nghi xoay 90° lệch canh sợi")
+            }
+    }
+    if (kq.khoTen && Abs(kq.khoTen - kq.kho) > 0.0015)
+        DongLoi(false, "Tên ghi khổ " Pha(kq.khoTen, 2) " m nhưng sơ đồ khổ " Pha(kq.kho, 3) " m")
+    g.AddText("xm y+6 w1 h1")
+}
 ChuLoai(ten) => LOAI[LoaiCua(ten)][1] " +" Round(LOAI[LoaiCua(ten)][2] * 100) "cm ▾"
 DoiLoai(*) {
     if !KqCuoi
@@ -557,13 +729,14 @@ VeBang() {
     if (ChiKhiDiamino() && !XemTay && !DiaminoDangMo())
         return
     kq := KqCuoi, truoc := TruocCuoi, mt := MucTieu()
-    g := Gui("+AlwaysOnTop -Caption +ToolWindow +E0x08000000 +Border")   ; không cướp chuột/phím của Diamino
-    g.BackColor := "1B2B44"
-    g.MarginX := 12, g.MarginY := 8
-    ; hàng đầu: tên sơ đồ + nút thu nhỏ/phóng to + nút ẩn
-    g.SetFont("s10 cFFFFFF bold", "Segoe UI")
-    g.AddText("w240 r1", kq ? kq.ten : "Theo dõi sơ đồ")
-    g.SetFont("s11 bold cB8C7DC")
+    coLoi := kq && cd != "nho" && SoLoi(kq) > 0
+    g := Gui("+AlwaysOnTop -Caption +ToolWindow +E0x08000000")   ; không cướp chuột/phím của Diamino
+    g.BackColor := coLoi ? "1A0E10" : "0B0F14"
+    g.MarginX := 14, g.MarginY := 10
+    ; hàng đầu: tên sơ đồ (dài quá thì cắt "…") + nút khởi động lại / thu nhỏ / ẩn
+    g.SetFont("s11 cE9EEF5 bold", "Segoe UI")
+    g.AddText("w262 r1 +0x4000", kq ? kq.ten : "Theo dõi sơ đồ")
+    g.SetFont("s11 bold c7D8B9C")
     n0 := g.AddText("x+4 yp-2 w18 Center +0x100", "↻")
     n0.OnEvent("Click", (*) => Reload())
     NutBang[n0.Hwnd] := 1
@@ -578,11 +751,11 @@ VeBang() {
     } else if (cd = "nho") {
         mau := kq.hs >= mt ? "c7CE0A0" : "cFF8A8A"
         g.SetFont("s12 bold " mau)
-        g.AddText("xm", Format("{:.2f}", kq.hs) "%")
+        g.AddText("xm", Pha(kq.hs, 2) "%")
         g.SetFont("s12 bold cFFFFFF")
-        g.AddText("x+10 yp", Format("{:.3f}", kq.dai) " m")
+        g.AddText("x+10 yp", Pha(kq.dai, 3) " m")
         if (kq.sp)
-            g.AddText("x+10 yp", "ĐM " Format("{:.3f}", DinhMucM(kq)) " m · " Format("{:.3f}", DinhMuc(kq)) " yd")
+            g.AddText("x+10 yp", "ĐM " Pha(DinhMucM(kq), 4) " m · " Pha(DinhMuc(kq), 3) " yd")
         if (tt := TinhTrangCT(kq)) {
             g.SetFont("s10 bold " (tt.chua ? "cFF8A8A" : "c7CE0A0"))
             g.AddText("x+10 yp+2", tt.chua ? "còn " tt.chua " CT" : "đủ CT ✓")
@@ -592,78 +765,28 @@ VeBang() {
             g.AddText("x+8 yp+2", "● chưa lưu")
         }
     } else {
-        if LaSong(kq) {
-            g.SetFont("s8 bold c7FB2FF")
-            g.AddText("xm w300", "● Đang giác · số đọc trên màn hình Diamino (chưa lưu)")
-        }
-        g.SetFont("s9 cB8C7DC norm")
-        g.AddText("xm w300", "Khổ " Format("{:.3f}", kq.kho) " m" (kq.sp ? "   ·   " kq.sp " SP" : "") (kq.size != "" ? "   ·   " kq.size : ""))
-        g.SetFont("s20 bold", "Segoe UI")
-        mau := kq.hs >= mt ? "c7CE0A0" : "cFF8A8A"
-        g.AddText("xm w150 " mau, Format("{:.2f}", kq.hs) "%")
-        g.AddText("x+0 yp w150 cFFFFFF Right", Format("{:.3f}", kq.dai) " m")
-        g.SetFont("s9 norm cB8C7DC")
-        g.AddText("xm w150", "Hiệu suất (mục tiêu " mt "%)")
-        g.AddText("x+0 yp w150 Right", "Dài sơ đồ")
-        if (kq.sp) {
-            g.SetFont("s11 bold cFFFFFF")
-            g.AddText("xm w190", "Định mức " Format("{:.3f}", DinhMuc(kq)) " yd/SP")
-            g.SetFont("s9 bold cFFD166")
-            nl := g.AddText("x+0 yp+2 w110 Right +0x100", ChuLoai(kq.ten))
-            nl.OnEvent("Click", DoiLoai)
-            NutBang[nl.Hwnd] := 1
-            g.SetFont("s11 bold cFFFFFF")
-            g.AddText("xm w300", "Định mức " Format("{:.4f}", DinhMucM(kq)) " m/SP")
-            g.SetFont("s8 norm c8FA3BF")
-            g.AddText("xm w300", "(" Format("{:.3f}", kq.dai) " + " Format("{:.2f}", LOAI[LoaiCua(kq.ten)][2]) ") ÷ " kq.sp " SP = " Format("{:.4f}", DinhMucM(kq)) " m/SP ÷ 0,9144 · bấm chữ vàng đổi loại")
-            g.SetFont("s9 norm cB8C7DC")
-        }
-        if (tt := TinhTrangCT(kq)) {
-            if (tt.chua) {
-                ds := ""
-                if (kq.chuaDat.Length = tt.chua)
-                    for x in kq.chuaDat {
-                        if (A_Index > 6) {
-                            ds .= ", …"
-                            break
-                        }
-                        ds .= (A_Index > 1 ? ", " : ": ") x
-                    }
-                g.SetFont("s9 bold cFF8A8A")
-                g.AddText("xm w300", "Còn " tt.chua "/" tt.tong " chi tiết chưa đặt" ds)
-            } else {
-                g.SetFont("s9 bold c7CE0A0")
-                g.AddText("xm w300", "Đã đặt đủ " tt.tong " chi tiết ✓")
-            }
-            if (kq.thieu != "") {
-                g.SetFont("s9 bold cFFD166")
-                g.AddText("xm w300", "Size ít chi tiết hơn các size khác: " kq.thieu)
-            }
-        }
-        if (kq.khoTen && Abs(kq.khoTen - kq.kho) > 0.0015) {
-            g.SetFont("s9 bold cFFD166")
-            g.AddText("xm w300", "Chú ý: tên ghi khổ " Format("{:.2f}", kq.khoTen) " m nhưng sơ đồ đang khổ " Format("{:.3f}", kq.kho) " m")
-        }
-        if (truoc) {
-            dHs := kq.hs - truoc.hs, dDai := kq.dai - truoc.dai
-            g.SetFont("s9 bold " (dHs >= 0 ? "c7CE0A0" : "cFF8A8A"))
-            g.AddText("xm w300", (LaSong(kq) ? "So với lần lưu gần nhất: " : "So với lần lưu trước: ") (dHs >= 0 ? "+" : "") Format("{:.2f}", dHs) "% hiệu suất, "
-                . (dDai <= 0 ? "" : "+") Format("{:.1f}", dDai * 100) " cm dài")
-        } else {
-            g.SetFont("s9 italic norm cB8C7DC")
-            g.AddText("xm w300", "Chưa có lần lưu trước để so.")
-        }
-        g.SetFont("s8 norm c8FA3BF")
-        g.AddText("xm w300", "Kéo để di chuyển · ↻ khởi động lại · – thu nhỏ · × ẩn")
+        VeBangDay(g, kq, truoc, mt)
+    }
+    if (kq && cd != "nho") {
+        g.SetFont("s7 norm c566476")
+        g.AddText("xm w170 Section", "Theo dõi sơ đồ · v" BanDangDung())
+        g.AddText("x+0 ys w156 Right", "© 2026 THS-0979483817")
     }
     g.Show("NoActivate AutoSize Hide")
     g.GetPos(, , &w, &h)
+    if coLoi {   ; viền đỏ khi có lỗi
+        g.AddText("x0 y0 w" w " h2 BackgroundC0392B")
+        g.AddText("x0 y" h - 2 " w" w " h2 BackgroundC0392B")
+        g.AddText("x0 y0 w2 h" h " BackgroundC0392B")
+        g.AddText("x" w - 2 " y0 w2 h" h " BackgroundC0392B")
+    }
     MonitorGetWorkArea(MonitorGetPrimary(), &l, &t, &r, &b)
     x := IniRead(INI, "bang", "x", ""), y := IniRead(INI, "bang", "y", "")
     ; vị trí đã lưu phải còn nằm trong màn hình (đề phòng rút bớt màn hình)
     if !(IsInteger(x) && IsInteger(y) && x >= SysGet(76) - w + 40 && y >= SysGet(77) && x <= SysGet(76) + SysGet(78) - 40 && y <= SysGet(77) + SysGet(79) - 30)
         x := r - w - 16, y := b - h - 16
     g.Show("NoActivate x" x " y" y)
+    try WinSetRegion("0-0 w" w " h" h " R18-18", g)   ; bo góc
     gBang := g
 }
 
