@@ -156,14 +156,14 @@ MoBangConHienTai(*) {
             nhom[x.menu].Push(x)
         }
     hop := [], hopLenh := []
-    for menu in thuTu {
+    for tenBang in thuTu {
         ds := []
-        for x in nhom[menu]
+        for x in nhom[tenBang]
             ds.Push(x.en)
         for ten in SapDai(ds)
             if (o := BC_TimChu(r, ten)) {
-                p := StrSplit(menu, " › ")
-                muc := {menu: menu, o: o, dang: ten, ds: nhom[menu]}
+                p := StrSplit(tenBang, " › ")
+                muc := {menu: tenBang, o: o, dang: ten, ds: nhom[tenBang]}
                 hop.Push(muc)
                 if (tenLenh != "" && p.Length >= 2 && InStr(BC_ChuanTu(p[2]), tenLenh) = 1)
                     hopLenh.Push(muc)
