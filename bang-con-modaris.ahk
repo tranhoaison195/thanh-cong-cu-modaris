@@ -236,3 +236,96 @@ BC_GocO(h, o, wx, ww) {
     k := Max(0, Min(4, Floor((o.x + o.w / 2 - trai) / cot)))
     return {x: Round(trai + (k + 1) * cot) - 12, y: o.y + o.h // 2}
 }
+
+; ============================================================
+;  CHẠY LỆNH TRONG MENU TRÊN CÙNG CỦA MODARIS (vd. Parameters › Length Unit › cm)
+;  Bấm chữ menu ở thanh trên (đọc OCR) → bấm mục con trong bảng xổ ra → nếu mở ra hộp chọn
+;  (vd. hộp "Length Unit") thì bấm đúng lựa chọn rồi bấm Close.
+; ============================================================
+MENU_TEN_HIEN := Map(
+    "inches and 16ths (phân số)", "inches fract.",
+    "inch 1/16", "inches and 16ths",
+    "inch 1/32", "inches and 32ths",
+    "inch 1/10", "inches and 10ths")
+
+ChayMenu(c, h) {
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(&mx, &my)
+    WinActivate("ahk_id " h)
+    WinWaitActive("ahk_id " h, , 2)
+    Sleep(200)
+    WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " h)
+    buoc := StrSplit(c.menu, " › ")
+    ten := MENU_TEN_HIEN.Has(c.en) ? MENU_TEN_HIEN[c.en] : c.en
+    buoc.Push(ten)
+    ; bước 1: chữ menu ở thanh trên cùng (2 hàng menu)
+    r := BC_DocVung(wx, wy, ww, 100)
+    o := r ? BC_TimChu(r, buoc[1], true) : 0
+    if !o
+        o := r ? BC_TimChu(r, buoc[1]) : 0
+    if !o {
+        Ghi("menu: không thấy «" buoc[1] "» ở thanh trên. Chữ: " (r ? SubStr(r.Text, 1, 300) : "-"))
+        BaoTip("Không thấy menu «" buoc[1] "» ở thanh trên Modaris.")
+        return false
+    }
+    truoc := DanhSachCuaSo(h)
+    Click(o.x + o.w // 2, o.y + o.h // 2)
+    Sleep(400)
+    vx := o.x + o.w // 2, vy := o.y + o.h
+    ; các bước sau: mục con trong bảng xổ / hộp chọn mới mở
+    Loop buoc.Length - 1 {
+        ten := buoc[A_Index + 1], cuoi := A_Index = buoc.Length - 1
+        moi := CuaSoMoi(h, truoc)
+        if moi {
+            WinGetPos(&cx, &cy, &cw, &ch, "ahk_id " moi)
+            r := BC_DocVung(cx, cy, cw, ch)
+        } else
+            r := BC_DocVung(Max(wx, vx - 400), vy, 800, Min(800, wy + wh - vy))
+        o := r ? BC_TimChu(r, ten, true) : 0
+        if !o {
+            Ghi("menu: không thấy «" ten "». Chữ: " (r ? SubStr(r.Text, 1, 400) : "-"))
+            Send("{Esc}")
+            MouseMove(mx, my, 0)
+            BaoTip("Đã mở menu nhưng không thấy «" ten "». Anh chọn tay giúp em.")
+            return false
+        }
+        if !moi
+            truoc := DanhSachCuaSo(h)
+        Click(o.x + o.w // 2, o.y + o.h // 2)
+        Sleep(400)
+        vx := o.x + o.w // 2, vy := o.y
+        ; lựa chọn cuối nằm trong hộp có nút Close: bấm Close cho gọn
+        if (cuoi && moi && WinExist("ahk_id " moi)) {
+            WinGetPos(&cx, &cy, &cw, &ch, "ahk_id " moi)
+            r2 := BC_DocVung(cx, cy, cw, ch)
+            if (r2 && (k := BC_TimChu(r2, "Close", true)))
+                Click(k.x + k.w // 2, k.y + k.h // 2)
+        }
+    }
+    Ghi("menu: đã chọn " c.menu " › " c.en)
+    TangDem(c.ma)
+    MouseMove(mx, my, 0)
+    return true
+}
+
+; các cửa sổ đang hiện của chương trình Modaris (để nhận ra hộp mới mở)
+DanhSachCuaSo(h) {
+    ds := Map()
+    try for x in WinGetList("ahk_pid " WinGetPID("ahk_id " h))
+        if DllCall("IsWindowVisible", "Ptr", x)
+            ds[x] := 1
+    return ds
+}
+
+CuaSoMoi(h, truoc) {
+    Loop 8 {
+        for x, _ in DanhSachCuaSo(h)
+            if (!truoc.Has(x) && x != h) {
+                WinGetPos(, , &w, &hh, "ahk_id " x)
+                if (w > 60 && hh > 60)
+                    return x
+            }
+        Sleep(100)
+    }
+    return 0
+}
