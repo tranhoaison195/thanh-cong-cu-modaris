@@ -26,8 +26,8 @@ BAM_NUT := true                    ; true = bấm thẳng vào nút lệnh của
 SONG_NGU := true                   ; true = nút và menu hiện cả tên tiếng Anh gốc của Modaris
 NUT_RONG := 104                    ; độ rộng mỗi nút ghim
 NUT_CAO := 24
-TOI_DA_RONG_GHIM := 640            ; bề ngang tối đa cho cụm lệnh ghim (px); dư thì dồn vào nút »
-TOI_DA_GHIM := 14
+TOI_DA_RONG_GHIM := 0              ; bề ngang tối đa cho cụm lệnh ghim (px); 0 = tự lấy hết bề ngang cửa sổ Modaris
+TOI_DA_GHIM := 40
 SO_DONG := 14                      ; số dòng trong ô tìm lệnh
 
 ; ----- Nút lệnh Modaris V8R5: mã lệnh trong dữ liệu → tên khung ButtonCommand[…] -----
@@ -293,6 +293,7 @@ GanTrong := IniRead(FILE_CAI, "chung", "gan_trong", "0") = "1"   ; V8R5: chế �
 Gon := IniRead(FILE_CAI, "chung", "gon", "0") = "1"     ; thanh đang thu gọn
 Doc := IniRead(FILE_CAI, "chung", "doc", "0") = "1"     ; thanh đứng dọc
 GiaoDien := IniRead(FILE_CAI, "chung", "giao_dien", "toi")   ; toi | sang
+SoHang := Integer(IniRead(FILE_CAI, "chung", "so_hang", "2"))   ; số hàng lệnh ghim (1–3)
 NutNhom := Map(), TranGhim := []
 GapPhai := 0, CachTren := 0
 DocViTri()
@@ -409,10 +410,10 @@ DungThanh() {
 
     ; cụm công cụ
     for x in [["◀", (*) => DoiGon(), "Thu gọn thanh công cụ"]
-            , ["🔍", (*) => MoBang(true), "Tìm lệnh theo tên tiếng Việt (" PHIM_MO_DOC ")"]
+            , [Chr(0xE721), (*) => MoBang(true), "Tìm lệnh theo tên tiếng Việt (" PHIM_MO_DOC ")"]
             , ["Σ", CT_Mo, "Tạo công thức quần trong MChart (Ctrl+Shift+F)"]
-            , ["🤖", AI_Mo, "Hỏi AI: gõ tiếng Việt việc cần làm, AI chọn lệnh Modaris (Ctrl+Shift+A)"]] {
-        b := ThemO(L, x[1], 28, H, M.nen, M.chu, x[1] = "Σ" ? "s10 bold" : "")
+            , [Chr(0xE99A), AI_Mo, "Hỏi AI: gõ tiếng Việt việc cần làm, AI chọn lệnh Modaris (Ctrl+Shift+A)"]] {
+        b := ThemO(L, x[1], 28, H, M.nen, M.chu, x[1] = "Σ" ? "s10 bold" : x[1] = "◀" ? "" : "s10 norm", , , x[1] = "Σ" || x[1] = "◀" ? "" : "Segoe MDL2 Assets")
         NutBam(b, [b], M.nen, x[2], x[3])
         L.x += 28 + 1
     }
@@ -444,7 +445,15 @@ DungThanh() {
     ThemVach(L, H, M)
 
     ; cụm lệnh ghim: tự giãn theo tên, dư thì dồn vào nút »
-    x0 := L.x, coGhim := false
+    x0 := L.x, y0 := L.y, hang := 1, coGhim := false
+    rongGhim := TOI_DA_RONG_GHIM
+    if !rongGhim {
+        rongGhim := 600
+        try {
+            WinGetPos(, , &mw, , "ahk_id " HwndM)
+            rongGhim := Max(400, mw - x0 - GapPhai - 60)
+        }
+    }
     for ma in Ghim {
         if (!TheoMa.Has(ma) || TatLenh.Has(ma))
             continue
@@ -471,12 +480,22 @@ DungThanh() {
                 ds.Push(ThemO(L, Cat(c.en, 22), 0, H, M.chip, M.phu, "s8", 6))
                 L.x += L.w
             }
-            if (coGhim && L.x - x0 > TOI_DA_RONG_GHIM) {   ; quá dài: ẩn nút này, cho vào »
-                for o in ds
-                    o.Visible := false
-                L.x := xa
-                TranGhim.Push(ma)
-                continue
+            if (coGhim && L.x - x0 > rongGhim) {   ; hết chỗ hàng này
+                rongNut := L.x - xa
+                if (hang < SoHang) {                  ; xuống hàng mới, dời nút về đầu hàng
+                    hang++, L.y += H + 3, L.x := x0
+                    for o in ds {
+                        o.GetPos(&ox)
+                        o.Move(x0 + ox - xa, L.y)
+                    }
+                    L.x := x0 + rongNut
+                } else {                              ; hết hàng: ẩn nút này, cho vào »
+                    for o in ds
+                        o.Visible := false
+                    L.x := xa
+                    TranGhim.Push(ma)
+                    continue
+                }
             }
             L.x += 3
         }
@@ -499,9 +518,9 @@ DungThanh() {
 }
 
 ; thêm một ô chữ phẳng tại L.x, L.y; rong = 0 thì tự giãn theo chữ (cộng đệm 2 bên)
-ThemO(L, chu, rong, cao, nen, mau, font := "", dem := 8, canh := "Center") {
+ThemO(L, chu, rong, cao, nen, mau, font := "", dem := 8, canh := "Center", tenFont := "") {
     if (font != "")
-        gT.SetFont(font)
+        gT.SetFont(font, tenFont != "" ? tenFont : "Segoe UI")
     o := gT.Add("Text", "x" L.x " y" L.y (rong ? " w" rong : "") " h" cao " +0x200 " canh " Background" nen " c" mau, StrReplace(chu, "&", "&&"))
     if !rong {
         o.GetPos(, , &w0)
@@ -509,7 +528,7 @@ ThemO(L, chu, rong, cao, nen, mau, font := "", dem := 8, canh := "Center") {
         o.Move(, , rong)
     }
     if (font != "")
-        gT.SetFont("s9 norm")
+        gT.SetFont("s9 norm", "Segoe UI")
     L.w := rong
     return o
 }
@@ -597,6 +616,13 @@ MauThanh() {
     if (GiaoDien = "sang")
         return {nen: "F4F6F9", chip: "E3E8EF", hover: "CCD6E2", chu: "1A2330", phu: "5E6B7D", nhom: "1F5FBF", vach: "C5CDD8", mo: "9AA4B2", sao: "B7791F"}
     return {nen: "1D2633", chip: "263243", hover: "3A4B63", chu: "E8EDF3", phu: "8E9BAD", nhom: "9FD0FF", vach: "3A4759", mo: "6B7788", sao: "FFC857"}
+}
+
+DatSoHang(n) {
+    global SoHang
+    SoHang := n
+    IniWrite(n, FILE_CAI, "chung", "so_hang")
+    DungThanh()
 }
 
 DoiGiaoDien(*) {
@@ -866,6 +892,11 @@ MenuThanh(g, ctrl, *) {
         m.Add(Gon ? "Mở rộng thanh" : "Thu gọn thanh", DoiGon)
         m.Add(Doc ? "Xoay thanh nằm ngang" : "Xoay thanh đứng dọc", DoiXoay)
         m.Add(GiaoDien = "sang" ? "Đổi sang nền tối" : "Đổi sang nền sáng", DoiGiaoDien)
+        mh := Menu()
+        for n in [1, 2, 3]
+            mh.Add(n " hàng", ((k, *) => DatSoHang(k)).Bind(n))
+        mh.Check(SoHang " hàng")
+        m.Add("Lệnh ghim hiện mấy hàng", mh)
         m.Add("Đưa thanh về chỗ mặc định", (*) => DatViTri())
         m.Add("Ẩn thanh (" PHIM_THANH_DOC " để hiện lại)", (*) => DoiHienThanh())
     }
@@ -937,7 +968,7 @@ DocGhim() {
     }
     ; chưa ghim gì: lấy lệnh ★ trong tool Tra Modaris, rồi lệnh dùng nhiều, rồi vài lệnh đầu có phím
     for c in DuLieu
-        if (c.sao && c.phim != "" && !TatLenh.Has(c.ma) && Ghim.Length < 8)
+        if (c.sao && c.phim != "" && !TatLenh.Has(c.ma) && Ghim.Length < 16)
             Ghim.Push(c.ma)
     if !Ghim.Length {
         ds := ""
@@ -946,12 +977,12 @@ DocGhim() {
                 ds .= Format("{:06}`t{}`n", 99999 - n, ma)
         if (ds != "")
             for x in StrSplit(Sort(RTrim(ds, "`n")), "`n")
-                if (A_Index <= 8)
+                if (A_Index <= 16)
                     Ghim.Push(StrSplit(x, "`t")[2])
     }
     if !Ghim.Length
         for c in DuLieu
-            if (c.phim != "" && !TatLenh.Has(c.ma) && Ghim.Length < 6)
+            if (c.phim != "" && !TatLenh.Has(c.ma) && Ghim.Length < 12)
                 Ghim.Push(c.ma)
 }
 
