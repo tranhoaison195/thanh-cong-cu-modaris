@@ -547,6 +547,7 @@ LaSong(kq) => kq && kq.HasOwnProp("song") && kq.song
 
 VeBang() {
     global gBang, NutBang
+    Critical   ; không cho bộ đếm giờ khác chen vào giữa lúc vẽ (trước đây sinh ra 2 bảng)
     LuuViTri()
     try gBang.Destroy()
     gBang := 0, NutBang := Map()
@@ -869,6 +870,16 @@ tray.Default := "Xem lịch sử sơ đồ"
 
 Quet(false)
 MoiNhat(false)
+; tắt các bản "Theo dõi sơ đồ" khác còn sót (vd bản cũ bị treo lúc tự cập nhật) để chỉ còn 1 bảng
+TatBanKhac() {
+    if (A_ScriptName != "theo-doi-so-do.ahk" && A_ScriptName != "TheoDoiSoDo.exe")
+        return   ; đang chạy trong bản thử: không đụng tới tool thật
+    toi := DllCall("GetCurrentProcessId")
+    try for p in ComObjGet("winmgmts:").ExecQuery("SELECT ProcessId, CommandLine FROM Win32_Process WHERE Name LIKE 'AutoHotkey%' OR Name = 'TheoDoiSoDo.exe'")
+        if (p.ProcessId != toi && (InStr(p.CommandLine, "theo-doi-so-do.ahk") || InStr(p.CommandLine, "TheoDoiSoDo.exe")))
+            try ProcessClose(p.ProcessId)
+}
+SetTimer(TatBanKhac, -1500)
 SetTimer(Quet, 2000)
 SetTimer(TheoDiamino, 1000)
 SetTimer(DocManHinh, 1000)
