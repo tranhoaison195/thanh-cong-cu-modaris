@@ -28,6 +28,7 @@ NUT_RONG := 104                    ; độ rộng mỗi nút ghim
 NUT_CAO := 24
 TOI_DA_RONG_GHIM := 0              ; bề ngang tối đa cho cụm lệnh ghim (px); 0 = tự lấy hết bề ngang cửa sổ Modaris
 TOI_DA_GHIM := 40
+SO_HAY_DUNG := 20                  ; số lệnh hiện trong mục ★ Hay dùng
 SO_DONG := 14                      ; số dòng trong ô tìm lệnh
 
 ; ----- Nút lệnh Modaris V8R5: mã lệnh trong dữ liệu → tên khung ButtonCommand[…] -----
@@ -559,7 +560,6 @@ HoanTat() {
     DatCon()
 }
 
-SO_HAY_DUNG := 20
 MenuHayDung(*) {
     ds := ""
     for ma, n in DungNhieu
