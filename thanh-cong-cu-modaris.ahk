@@ -1,4 +1,4 @@
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 #SingleInstance Force
 Persistent
 ; ============================================================
@@ -25,8 +25,10 @@ GHI_NHAT_KY := false               ; true = ghi nhật ký bấm nút vào nhat-
 BAM_NUT := true                    ; true = bấm thẳng vào nút lệnh của Modaris (chạy cả lệnh chưa có phím tắt)
 SONG_NGU := true                   ; true = nút và menu hiện cả tên tiếng Anh gốc của Modaris
 NUT_RONG := 104                    ; độ rộng mỗi nút ghim
-NUT_CAO := SONG_NGU ? 34 : 26
-TOI_DA_GHIM := 14
+NUT_CAO := 24
+TOI_DA_RONG_GHIM := 0              ; bề ngang tối đa cho cụm lệnh ghim (px); 0 = tự lấy hết bề ngang cửa sổ Modaris
+TOI_DA_GHIM := 40
+SO_HAY_DUNG := 20                  ; số lệnh hiện trong mục ★ Hay dùng
 SO_DONG := 14                      ; số dòng trong ô tìm lệnh
 
 ; ----- Nút lệnh Modaris V8R5: mã lệnh trong dữ liệu → tên khung ButtonCommand[…] -----
@@ -255,6 +257,9 @@ NUT_MODARIS := Map(
 ; ----- Ô AI: gõ tiếng Việt, AI chọn lệnh (nút 🤖, Ctrl+Shift+A) -----
 #Include ai-modaris.ahk
 
+; ----- Chọn tùy chọn trong bảng con (kiểu góc, …) bằng 1 lần bấm -----
+#Include bang-con-modaris.ahk
+
 ; ----- Tự cập nhật từ GitHub -----
 #Include cap-nhat.ahk
 
@@ -291,13 +296,17 @@ BatThanh := IniRead(FILE_CAI, "chung", "hien", "1") = "1"
 GanTrong := IniRead(FILE_CAI, "chung", "gan_trong", "0") = "1"   ; V8R5: chế độ gắn trong bị Modaris vẽ đè, nên mặc định là nổi
 Gon := IniRead(FILE_CAI, "chung", "gon", "0") = "1"     ; thanh đang thu gọn
 Doc := IniRead(FILE_CAI, "chung", "doc", "0") = "1"     ; thanh đứng dọc
-GapPhai := 0, CachTren := 0
+GiaoDien := IniRead(FILE_CAI, "chung", "giao_dien", "toi")   ; toi | sang
+SoHang := Integer(IniRead(FILE_CAI, "chung", "so_hang", "1"))   ; số hàng lệnh ghim (1–3)
+NutNhom := Map(), TranGhim := []
+GapPhai := 0, CachTren := 0, TraiGap := 20, DayNgang := 0, RongModaris := 0
 DocViTri()
 
 TatLenh := Map(), gC := 0, lvC := 0, RowMa := [], ChonTam := Map()
 NutHwnd := Map(), NutCuaSo := 0, MDungCuoi := 0
 PhimRieng := Map(), gK := 0, gDs := 0, lvDs := 0, DsMa := []
 TrongModaris := (*) => WinActive(MODARIS_WIN)
+TatBanKhac()
 NapDuLieu()
 DocTat()
 DocDem()
@@ -353,6 +362,7 @@ A_TrayMenu.Add("Cập nhật bản mới", CN_KiemTra.Bind(false))
 A_TrayMenu.Add("Ẩn / hiện thanh công cụ", (*) => DoiHienThanh())
 A_TrayMenu.Add("Thu gọn / mở rộng thanh", DoiGon)
 A_TrayMenu.Add("Xoay thanh dọc / ngang", DoiXoay)
+A_TrayMenu.Add("Đổi nền sáng / tối", DoiGiaoDien)
 A_TrayMenu.Add("Đưa thanh về chỗ mặc định", (*) => DatViTri())
 A_TrayMenu.Add("Nạp lại dữ liệu", (*) => (NapDuLieu(), DocGhim(), DungMenu(), DungThanh(), BaoTip("Đã nạp " DuLieu.Length " lệnh từ`n" FileDangDung)))
 A_TrayMenu.Add("Chọn chức năng Modaris dùng trên thanh…", MoChon)
@@ -370,81 +380,328 @@ return
 ;  THANH CÔNG CỤ
 ; ============================================================
 DungThanh() {
-    global gT, Grip, ThanhHien, ViTriCu, NutTip, NutMa
+    global gT, Grip, ThanhHien, ViTriCu, NutTip, NutMa, NutNhom, TranGhim, DayNgang, RongModaris, GapPhai
+    DayNgang := 0
     if gT
         try gT.Destroy()
-    ThanhHien := false, ViTriCu := "", NutTip := Map(), NutMa := Map()
+    ThanhHien := false, ViTriCu := "", NutTip := Map(), NutMa := Map(), NutNhom := Map(), TranGhim := []
+    M := MauThanh()
     ; +E0x08000000 = WS_EX_NOACTIVATE: bấm vào thanh không lấy con trỏ của Modaris
-    gT := Gui("-Caption +ToolWindow +Border +E0x08000000" (HwndM && !GanTrong ? " +Owner" HwndM : ""), "Thanh công cụ Modaris")
-    gT.MarginX := 2, gT.MarginY := 2
-    gT.SetFont("s9", "Segoe UI")
-    W := NUT_RONG                               ; bề ngang thanh khi xoay dọc
-    ; vị trí nút kế tiếp: ngang = nối sang phải; dọc = xuống dòng mới (hoặc chia ô khi rong < W)
-    ke := (rong, dau := false) => Doc ? (dau ? "xm y+4" : "xm y+1") : ((dau ? "x+4" : "x+1") " yp")
+    gT := Gui("-Caption +ToolWindow +E0x08000000" (HwndM && !GanTrong ? " +Owner" HwndM : ""), "Thanh công cụ Modaris")
+    gT.BackColor := M.nen
+    gT.MarginX := 4, gT.MarginY := 3
+    gT.SetFont("s9 norm c" M.chu, "Segoe UI")
+    H := 24, WD := 210                          ; cao mỗi nút; bề ngang khi đứng dọc
+    L := {x: 4, y: 3, w: 0}
+    xuong := () => (L.x := 4, L.y += H + 3)     ; dọc: sang hàng mới
+
+    ; ⋮ kéo để dời thanh
     if Doc
-        Grip := gT.Add("Text", "xm ym w" W " h12 Center", "⋯⋯")
+        Grip := gT.Add("Text", "x4 y3 w" WD " h10 Center Background" M.nen " c" M.mo, "⋯⋯⋯")
     else
-        Grip := gT.Add("Text", "xm ym w12 h" NUT_CAO " Center +0x200", "⋮⋮")
+        Grip := gT.Add("Text", "x4 y3 w10 h" H " Center +0x200 Background" M.nen " c" M.mo, "⋮")
     NutTip[Grip.Hwnd] := "Kéo để dời thanh công cụ. Chuột phải: thêm tùy chọn"
-    ; nút thu gọn / mở rộng
-    kyGon := Gon ? (Doc ? "▼" : "▶") : (Doc ? "▲" : "◀")
-    b := gT.Add("Button", (Doc ? "xm y+1 w" W " h22" : "x+2 yp w" (Gon ? 80 : 24) " h" NUT_CAO), Gon ? kyGon " Modaris" : kyGon)
-    b.OnEvent("Click", (*) => DoiGon())
-    NutTip[b.Hwnd] := Gon ? "Mở rộng thanh công cụ" : "Thu gọn thanh công cụ"
+    if Doc
+        L.y := 16
+    else
+        L.x := 16
+
+    ; thu gọn
     if Gon {
-        gT.OnEvent("ContextMenu", MenuThanh)
-        gT.Show("Hide AutoSize")
-        DatCon()
+        b := ThemO(L, (Doc ? "▼" : "▶") "  Modaris", 0, H, M.chip, M.nhom, "s9 bold")
+        NutBam(b, [b], M.chip, (*) => DoiGon(), "Mở rộng thanh công cụ")
+        HoanTat()
         return
     }
-    b := gT.Add("Button", (Doc ? "xm y+1 w" (W // 2 - 1) " h24" : "x+1 yp w24 h" NUT_CAO), "⟳")
-    b.OnEvent("Click", (*) => DoiXoay())
-    NutTip[b.Hwnd] := Doc ? "Xoay thanh nằm ngang" : "Xoay thanh đứng dọc"
-    b := gT.Add("Button", (Doc ? "x+2 yp w" (W // 2 - 1) " h24" : "x+1 yp w30 h" NUT_CAO), "🔍")
-    b.OnEvent("Click", (*) => MoBang(true))
-    NutTip[b.Hwnd] := "Tìm lệnh theo tên tiếng Việt (" PHIM_MO_DOC ")"
-    b := gT.Add("Button", (Doc ? "xm y+1 w" (W - 2) " h24" : "x+1 yp w28 h" NUT_CAO), "Σ")
-    b.OnEvent("Click", CT_Mo)
-    NutTip[b.Hwnd] := "Tạo công thức quần trong MChart (Ctrl+Shift+F)"
-    b := gT.Add("Button", (Doc ? "xm y+1 w" (W - 2) " h24" : "x+1 yp w30 h" NUT_CAO), "🤖")
-    b.OnEvent("Click", AI_Mo)
-    NutTip[b.Hwnd] := "Hỏi AI: gõ tiếng Việt việc cần làm, AI chọn lệnh Modaris (Ctrl+Shift+A)"
-    i := 0
+
+    ; cụm công cụ
+    for x in [["◀", (*) => DoiGon(), "Thu gọn thanh công cụ"]
+            , [Chr(0xE721), (*) => MoBang(true), "Tìm lệnh theo tên tiếng Việt (" PHIM_MO_DOC ")"]
+            , ["Σ", CT_Mo, "Tạo công thức quần trong MChart (Ctrl+Shift+F)"]
+            , [Chr(0xE99A), AI_Mo, "Hỏi AI: gõ tiếng Việt việc cần làm, AI chọn lệnh Modaris (Ctrl+Shift+A)"]
+            , [Chr(0xE8FD), MoBangConHienTai, "Bảng con của lệnh đang dùng (kiểu góc, tùy chọn…): bấm để chọn, khỏi bấm giữ góc ⌐ ở thanh dưới"]] {
+        b := ThemO(L, x[1], 28, H, M.nen, M.chu, x[1] = "Σ" ? "s10 bold" : x[1] = "◀" ? "" : "s10 norm", , , x[1] = "Σ" || x[1] = "◀" ? "" : "Segoe MDL2 Assets")
+        NutBam(b, [b], M.nen, x[2], x[3])
+        L.x += 28 + 1
+    }
+    ; ★ Hay dùng: các lệnh anh bấm nhiều nhất, tự xếp theo số lần dùng
+    b := ThemO(L, "★ Hay dùng", 0, H, M.nen, M.sao, "s9 bold", 7)
+    NutBam(b, [b], M.nen, MenuHayDung, "Các lệnh anh dùng nhiều nhất (tự xếp theo số lần bấm)")
+    L.x += L.w + 1
+    ThemVach(L, H, M)
+
+    ; cụm nhóm F1…F8
+    soCot := 5, rongNhom := (WD - (soCot - 1) * 2) // soCot, i := 0
+    if Doc
+        xuong()
     for nh in NHOM {
         if !MenuNhom.Has(nh)
             continue
-        if Doc {   ; dọc: 3 nút nhóm mỗi hàng
-            o := (Mod(i, 3) = 0 ? "xm y+1" : "x+1 yp") " w" ((W - 2) // 3) " h24"
-            i++
-        } else
-            o := "x+1 yp h" NUT_CAO " w" (nh = "Bảng con" || nh = "Khác" || nh = "Menu" ? 42 : nh = "~F1" ? 32 : 28)
-        b := gT.Add("Button", o, nh = "Bảng con" ? (Doc ? "BC" : "B.con") : nh = "Menu" && Doc ? "☰" : nh)
-        b.OnEvent("Click", HienMenuNhom.Bind(nh))
-        NutTip[b.Hwnd] := nh " · " NHOM_TEN[nh]
+        nhan := nh = "Bảng con" ? "B.con" : nh = "Menu" ? "☰" : nh
+        if Doc {
+            if (i && Mod(i, soCot) = 0)
+                xuong()
+            b := ThemO(L, nhan, rongNhom, H, M.chip, M.nhom, "s9 bold")
+            L.x += rongNhom + 2, i++
+        } else {
+            b := ThemO(L, nhan, 0, H, M.nen, M.nhom, "s9 bold", 10)
+            L.x += L.w + 1
+        }
+        NutBam(b, [b], Doc ? M.chip : M.nen, HienMenuNhom.Bind(nh), nh " · " NHOM_TEN[nh])
     }
-    if Doc
-        gT.Add("Text", "xm y+4 w" W " h2 0x10")   ; vạch ngang
-    else
-        gT.Add("Text", "x+4 yp w2 h" NUT_CAO " 0x11")   ; vạch đứng
-    dau := true
+    ThemVach(L, H, M)
+
+    ; nằm ngang: hàng 1 = nút công cụ + menu, lệnh ghim xuống các hàng dưới
+    rongMenu := L.x
+    if (!Doc && !Gon)
+        L.x := 4, L.y += H + 3
+    ; cụm lệnh ghim: tự giãn theo tên, dư thì dồn vào nút »
+    x0 := L.x, y0 := L.y, hang := 1, coGhim := false
+    rongGhim := TOI_DA_RONG_GHIM
+    if !rongGhim {
+        rongGhim := 600
+        try {
+            if GanTrong
+                WinGetClientPos(, , &mw, , "ahk_id " HwndM)
+            else
+                WinGetPos(, , &mw, , "ahk_id " HwndM)
+            RongModaris := mw
+            ; nằm ngang: thanh trải từ mép trái (TraiGap) tới sát mép phải cửa sổ Modaris,
+            ; nhưng không vượt quá mép phải màn hình đang chứa thanh
+            DayNgang := Max(500, mw - TraiGap - 8)
+            if !GanTrong {
+                WinGetPos(&mx, &my, , , "ahk_id " HwndM)
+                if (WinGetMinMax("ahk_id " HwndM) = 1)
+                    my += 8
+                ManPhai := MepPhaiManHinh(mx + TraiGap + 10, my + CachTren + 10)
+                if ManPhai
+                    DayNgang := Max(500, Min(DayNgang, ManPhai - (mx + TraiGap) - 8))
+            }
+            ; hàng lệnh ghim dài cỡ hàng menu (ít nhất 1100), không quá mép phải Modaris / màn hình
+            rongGhim := Max(400, Min(Max(rongMenu, 1400), DayNgang) - x0 - 30)
+        }
+    }
     for ma in Ghim {
         if (!TheoMa.Has(ma) || TatLenh.Has(ma))
             continue
         c := TheoMa[ma]
-        nhanNut := SONG_NGU ? Cat(c.vi, 17) "`n" Cat(c.en, 17) : Cat(c.vi, 15)
-        gT.SetFont(SONG_NGU ? "s8" : "s9")
-        b := gT.Add("Button", ke(NUT_RONG, dau) " w" NUT_RONG " h" NUT_CAO (SONG_NGU ? " +0x2000" : ""), StrReplace(nhanNut, "&", "&&"))
-        gT.SetFont("s9")
-        dau := false
-        b.OnEvent("Click", BamLenh.Bind(ma))
-        NutMa[b.Hwnd] := ma
-        NutTip[b.Hwnd] := c.vi "  [" PhimDoc(c.phim) "]" (PhimCua(c.ma) != "" ? "  · phím riêng: " TenPhim(PhimCua(c.ma)) : "") "`n" c.nhom " › " c.menu " › " c.en "`nChuột phải: dời / bỏ khỏi thanh"
+        tip := c.vi "  [" PhimDoc(c.phim) "]" (PhimCua(c.ma) != "" ? "  · phím riêng: " TenPhim(PhimCua(c.ma)) : "") "`n" c.nhom " › " c.menu " › " c.en "`nChuột phải: dời / bỏ khỏi thanh"
+        if Doc {
+            xuong()
+            rv := SONG_NGU ? Round(WD * 0.56) : WD
+            a := ThemO(L, " " Cat(c.vi, 24), rv, H, M.chip, M.chu, "", 0, "Left")
+            ds := [a]
+            if SONG_NGU {
+                L.x += rv
+                ds.Push(ThemO(L, Cat(c.en, 18) " ", WD - rv, H, M.chip, M.phu, "s8", 0, "Right"))
+            }
+        } else {
+            if (TranGhim.Length) {          ; đã tràn: các lệnh sau vào »
+                TranGhim.Push(ma)
+                continue
+            }
+            xa := L.x
+            ds := [ThemO(L, Cat(c.vi, 26), 0, H, M.chip, M.chu, "", SONG_NGU ? 8 : 12)]
+            L.x += L.w
+            if SONG_NGU {
+                ds.Push(ThemO(L, Cat(c.en, 22), 0, H, M.chip, M.phu, "s8", 6))
+                L.x += L.w
+            }
+            if (coGhim && L.x - x0 > rongGhim) {   ; hết chỗ hàng này
+                rongNut := L.x - xa
+                if (hang < Max(SoHang, 4)) {     ; tự thêm dòng cho đủ hết lệnh ghim (tối đa 4 dòng)                  ; xuống hàng mới, dời nút về đầu hàng
+                    hang++, L.y += H + 3, L.x := x0
+                    for o in ds {
+                        o.GetPos(&ox)
+                        o.Move(x0 + ox - xa, L.y)
+                    }
+                    L.x := x0 + rongNut
+                } else {                              ; hết hàng: ẩn nút này, cho vào »
+                    for o in ds
+                        o.Visible := false
+                    L.x := xa
+                    TranGhim.Push(ma)
+                    continue
+                }
+            }
+            L.x += 3
+        }
+        coGhim := true
+        for o in ds
+            NutMa[o.Hwnd] := ma
+        NutBam(ds[1], ds, M.chip, BamLenh.Bind(ma), tip)
     }
-    if dau
-        gT.Add("Text", (Doc ? "xm y+6 w" W " r3" : "x+6 yp h" NUT_CAO " +0x200") " cGray", "Ghim lệnh hay dùng: 🔍 → chuột phải vào lệnh")
+    if TranGhim.Length {
+        b := ThemO(L, "»", 24, H, M.nen, M.nhom, "s10 bold")
+        NutBam(b, [b], M.nen, MenuTran, "Còn " TranGhim.Length " lệnh ghim nữa")
+    } else if !coGhim {
+        if Doc
+            xuong()
+        gT.SetFont("s8 norm")
+        gT.Add("Text", "x" L.x " y" L.y " h" H " +0x200 Background" M.nen " c" M.phu, Doc ? "Ghim lệnh: 🔍 → chuột phải" : "Ghim lệnh hay dùng: 🔍 → chuột phải vào lệnh")
+        gT.SetFont("s9 norm c" M.chu)
+    }
+    HoanTat()
+}
+
+; thêm một ô chữ phẳng tại L.x, L.y; rong = 0 thì tự giãn theo chữ (cộng đệm 2 bên)
+ThemO(L, chu, rong, cao, nen, mau, font := "", dem := 8, canh := "Center", tenFont := "") {
+    if (font != "")
+        gT.SetFont(font, tenFont != "" ? tenFont : "Segoe UI")
+    o := gT.Add("Text", "x" L.x " y" L.y (rong ? " w" rong : "") " h" cao " +0x200 " canh " Background" nen " c" mau, StrReplace(chu, "&", "&&"))
+    if !rong {
+        o.GetPos(, , &w0)
+        rong := w0 + 2 * dem
+        o.Move(, , rong)
+    }
+    if (font != "")
+        gT.SetFont("s9 norm", "Segoe UI")
+    L.w := rong
+    return o
+}
+
+ThemVach(L, cao, M) {
+    if Doc
+        return
+    L.x += 4
+    gT.Add("Text", "x" L.x " y" (L.y + 4) " w1 h" (cao - 8) " Background" M.vach)
+    L.x += 1 + 5
+}
+
+; gắn bấm chuột, chú thích và hiệu ứng rê chuột cho một nhóm ô (một nút)
+NutBam(chinh, ds, nen, fn, tip) {
+    for o in ds {
+        o.OnEvent("Click", fn)
+        NutTip[o.Hwnd] := tip
+        NutNhom[o.Hwnd] := {ds: ds, nen: nen, id: ds[1].Hwnd}
+    }
+}
+
+; mép phải vùng làm việc của màn hình chứa điểm (x, y); 0 nếu không rõ
+MepPhaiManHinh(x, y) {
+    Loop MonitorGetCount() {
+        MonitorGetWorkArea(A_Index, &l, &t, &r, &b)
+        if (x >= l && x < r && y >= t && y < b)
+            return r
+    }
+    try {
+        MonitorGetWorkArea(MonitorGetPrimary(), , , &r)
+        return r
+    }
+    return 0
+}
+
+HoanTat() {
     gT.OnEvent("ContextMenu", MenuThanh)
+    global GapPhai
     gT.Show("Hide AutoSize")
+    gT.GetPos(, , &w, &h)
+    if (DayNgang && !Doc && !Gon && RongModaris) {
+        GapPhai := RongModaris - TraiGap - w      ; giữ mép trái đúng chỗ anh kéo
+    }
+    rg := DllCall("CreateRoundRectRgn", "Int", 0, "Int", 0, "Int", w + 1, "Int", h + 1, "Int", 9, "Int", 9, "Ptr")
+    DllCall("SetWindowRgn", "Ptr", gT.Hwnd, "Ptr", rg, "Int", 1)
     DatCon()
+}
+
+MenuHayDung(*) {
+    ds := ""
+    for ma, n in DungNhieu
+        if (n > 0 && TheoMa.Has(ma) && !TatLenh.Has(ma))
+            ds .= Format("{:06}`t{}`n", 999999 - n, ma)
+    m := Menu()
+    if (ds = "") {
+        m.Add("Chưa có lệnh nào. Bấm lệnh từ thanh, menu F1–F8 hoặc 🔍,", (*) => 0)
+        m.Add("thanh sẽ tự ghi nhớ lệnh anh dùng nhiều.", (*) => 0)
+        m.Disable("1&"), m.Disable("2&")
+    } else {
+        for x in StrSplit(Sort(RTrim(ds, "`n")), "`n") {
+            if (A_Index > SO_HAY_DUNG)
+                break
+            ma := StrSplit(x, "`t")[2], c := TheoMa[ma], n := DungNhieu[ma]
+            nhan := StrReplace(SONG_NGU ? c.vi "   (" c.en ")" : c.vi, "&", "&&")
+            m.Add((LaGhim(ma) ? "📌 " : "") nhan "`t" n " lần · " PhimDoc(c.phim), BamLenh.Bind(ma))
+        }
+        m.Add()
+        mg := Menu()
+        for x in StrSplit(Sort(RTrim(ds, "`n")), "`n") {
+            if (A_Index > SO_HAY_DUNG)
+                break
+            ma := StrSplit(x, "`t")[2]
+            mg.Add((LaGhim(ma) ? "Bỏ ghim: " : "Ghim: ") StrReplace(TheoMa[ma].vi, "&", "&&"), ((k, *) => DoiGhim(k)).Bind(ma))
+        }
+        m.Add("Ghim / bỏ ghim lên thanh", mg)
+        m.Add("Xóa số đếm, đếm lại từ đầu", XoaDem)
+    }
+    m.Show()
+    TraLaiModaris()
+}
+
+XoaDem(*) {
+    global DungNhieu
+    if (MsgBox("Xóa số lần dùng của mọi lệnh và đếm lại từ đầu?", "Hay dùng", "YesNo Icon?") != "Yes")
+        return
+    DungNhieu := Map()
+    try IniDelete(FILE_CAI, "dem")
+}
+
+MenuTran(*) {
+    m := Menu()
+    for ma in TranGhim {
+        c := TheoMa[ma]
+        m.Add(StrReplace(SONG_NGU ? c.vi "   (" c.en ")" : c.vi, "&", "&&") "`t" PhimDoc(c.phim), BamLenh.Bind(ma))
+    }
+    m.Show()
+    TraLaiModaris()
+}
+
+; màu thanh: tối (mặc định) hoặc sáng
+MauThanh() {
+    if (GiaoDien = "sang")
+        return {nen: "F4F6F9", chip: "E3E8EF", hover: "CCD6E2", chu: "1A2330", phu: "5E6B7D", nhom: "1F5FBF", vach: "C5CDD8", mo: "9AA4B2", sao: "B7791F"}
+    return {nen: "1D2633", chip: "263243", hover: "3A4B63", chu: "E8EDF3", phu: "8E9BAD", nhom: "9FD0FF", vach: "3A4759", mo: "6B7788", sao: "FFC857"}
+}
+
+DatSoHang(n) {
+    global SoHang
+    SoHang := n
+    IniWrite(n, FILE_CAI, "chung", "so_hang")
+    DungThanh()
+}
+
+DoiGiaoDien(*) {
+    global GiaoDien
+    GiaoDien := GiaoDien = "sang" ? "toi" : "sang"
+    IniWrite(GiaoDien, FILE_CAI, "chung", "giao_dien")
+    DungThanh()
+}
+
+; rê chuột: tô sáng nút đang trỏ, trả màu khi rời đi
+ToSang(hwnd) {
+    static cu := 0
+    moi := NutNhom.Has(hwnd) ? NutNhom[hwnd] : 0
+    if (moi && cu && moi.id = cu.id)
+        return
+    if cu {
+        for o in cu.ds
+            try o.Opt("Background" cu.nen), o.Redraw()
+        cu := 0
+    }
+    if moi {
+        mau := MauThanh().hover
+        for o in moi.ds
+            try o.Opt("Background" mau), o.Redraw()
+        cu := moi
+        SetTimer(KiemTraRoi, 150)
+    }
+}
+
+KiemTraRoi() {
+    MouseGetPos(, , &win, &ctl, 2)
+    if (!gT || win != gT.Hwnd || !NutNhom.Has(ctl)) {
+        SetTimer(KiemTraRoi, 0)
+        ToSang(0)
+    }
 }
 
 DatCon() {
@@ -477,8 +734,9 @@ ConCuaSo() {
 }
 
 DocViTri() {
-    global GapPhai, CachTren
+    global GapPhai, CachTren, TraiGap
     hau := (GanTrong ? "_trong" : "") (Doc ? "_doc" : "")
+    TraiGap := Integer(IniRead(FILE_CAI, "vi_tri", "trai" hau, "20"))
     GapPhai := Integer(IniRead(FILE_CAI, "vi_tri", "phai" hau, Doc ? "250" : GanTrong ? "20" : "150"))
     CachTren := Integer(IniRead(FILE_CAI, "vi_tri", "tren" hau, Doc ? "120" : GanTrong ? "40" : "1"))
 }
@@ -543,16 +801,44 @@ TheoDoi() {
     global HwndM, ThanhHien, ViTriCu
     if DangKeo
         return
+    static mat := 0, khac := 0
     h := TimModaris()
     if (!BatThanh || !h || WinGetMinMax("ahk_id " h) = -1) {
-        if ThanhHien
+        ; chỉ ẩn khi mất Modaris liên tục ~0,5 giây (tránh chớp tắt)
+        if (BatThanh && ++mat < 8)
+            return
+        if ThanhHien {
+            Ghi("ẩn thanh: " (h ? "Modaris thu nhỏ" : "không thấy Modaris"))
             try gT.Hide()
+        }
         ThanhHien := false
         return
     }
-    if (h != HwndM || !ConCuaSo()) {
-        HwndM := h
+    mat := 0
+    if !ConCuaSo() {
+        HwndM := h, khac := 0
         DungThanh()
+    } else if (h != HwndM) {
+        ; chỉ đổi sang cửa sổ Modaris khác khi nó giữ nguyên ~0,4 giây
+        if (HwndM && WinExist("ahk_id " HwndM) && ++khac < 6)
+            h := HwndM
+        else {
+            Ghi("đổi cửa sổ Modaris: " Format("0x{:X}", HwndM) " → " Format("0x{:X}", h) " «" WinGetTitle("ahk_id " h) "»")
+            HwndM := h, khac := 0
+            DungThanh()
+        }
+    } else {
+        khac := 0
+        if (!Doc && !Gon && RongModaris) {
+            try {
+                if GanTrong
+                    WinGetClientPos(, , &cw0, , "ahk_id " h)
+                else
+                    WinGetPos(, , &cw0, , "ahk_id " h)
+                if (Abs(cw0 - RongModaris) > 4)
+                    DungThanh()
+            }
+        }
     }
     if GanTrong {
         try WinGetClientPos(, , &cw, , "ahk_id " h)
@@ -592,7 +878,7 @@ ChuotXuong(wParam, lParam, msg, hwnd) {
 }
 
 KeoXong(wParam, lParam, msg, hwnd) {
-    global GapPhai, CachTren, ViTriCu, DangKeo
+    global GapPhai, CachTren, ViTriCu, DangKeo, TraiGap
     if !gT || hwnd != gT.Hwnd
         return
     DangKeo := false
@@ -613,6 +899,12 @@ KeoXong(wParam, lParam, msg, hwnd) {
     IniWrite(GapPhai, FILE_CAI, "vi_tri", "phai" hau)
     IniWrite(CachTren, FILE_CAI, "vi_tri", "tren" hau)
     ViTriCu := ""
+    if (!Doc && !Gon) {
+        ; nằm ngang: nhớ mép trái rồi dựng lại cho thanh dài tới sát mép phải
+        TraiGap := Max(0, tx - x)
+        IniWrite(TraiGap, FILE_CAI, "vi_tri", "trai" hau)
+        SetTimer(DungThanh, -60)
+    }
 }
 
 DatViTri(*) {
@@ -620,7 +912,9 @@ DatViTri(*) {
     hau := (GanTrong ? "_trong" : "") (Doc ? "_doc" : "")
     try IniDelete(FILE_CAI, "vi_tri", "phai" hau)
     try IniDelete(FILE_CAI, "vi_tri", "tren" hau)
+    try IniDelete(FILE_CAI, "vi_tri", "trai" hau)
     DocViTri()
+    DungThanh()
     ViTriCu := ""
 }
 
@@ -638,6 +932,8 @@ DoiHienThanh() {
 
 ChuotDi(wParam, lParam, msg, hwnd) {
     static cu := 0
+    if gT
+        ToSang(hwnd)
     if NutTip.Has(hwnd) {
         if (hwnd != cu) {
             cu := hwnd
@@ -676,6 +972,12 @@ MenuThanh(g, ctrl, *) {
         m.Add("Phím tắt riêng của tôi…", MoDsPhim)
         m.Add(Gon ? "Mở rộng thanh" : "Thu gọn thanh", DoiGon)
         m.Add(Doc ? "Xoay thanh nằm ngang" : "Xoay thanh đứng dọc", DoiXoay)
+        m.Add(GiaoDien = "sang" ? "Đổi sang nền tối" : "Đổi sang nền sáng", DoiGiaoDien)
+        mh := Menu()
+        for n in [1, 2, 3]
+            mh.Add(n " hàng", ((k, *) => DatSoHang(k)).Bind(n))
+        mh.Check(SoHang " hàng")
+        m.Add("Lệnh ghim hiện mấy hàng", mh)
         m.Add("Đưa thanh về chỗ mặc định", (*) => DatViTri())
         m.Add("Ẩn thanh (" PHIM_THANH_DOC " để hiện lại)", (*) => DoiHienThanh())
     }
@@ -747,7 +1049,7 @@ DocGhim() {
     }
     ; chưa ghim gì: lấy lệnh ★ trong tool Tra Modaris, rồi lệnh dùng nhiều, rồi vài lệnh đầu có phím
     for c in DuLieu
-        if (c.sao && c.phim != "" && !TatLenh.Has(c.ma) && Ghim.Length < 8)
+        if (c.sao && c.phim != "" && !TatLenh.Has(c.ma) && Ghim.Length < 16)
             Ghim.Push(c.ma)
     if !Ghim.Length {
         ds := ""
@@ -756,13 +1058,13 @@ DocGhim() {
                 ds .= Format("{:06}`t{}`n", 99999 - n, ma)
         if (ds != "")
             for x in StrSplit(Sort(RTrim(ds, "`n")), "`n")
-                if (A_Index <= 8)
+                if (A_Index <= 16)
                     Ghim.Push(StrSplit(x, "`t")[2])
     }
-    if !Ghim.Length
-        for c in DuLieu
-            if (c.phim != "" && !TatLenh.Has(c.ma) && Ghim.Length < 6)
-                Ghim.Push(c.ma)
+    ; còn ít thì thêm các lệnh có phím tắt cho đủ 12 nút
+    for c in DuLieu
+        if (Ghim.Length < 12 && c.phim != "" && !TatLenh.Has(c.ma) && !LaGhim(c.ma))
+            Ghim.Push(c.ma)
 }
 
 ; ----- Menu nhóm F1…F8 -----
@@ -915,7 +1217,7 @@ GhimDong(r) {
     if !(r && r <= DangHien.Length)
         return
     c := DangHien[r]
-    if (c.phim = "" && !CoNut(c.ma) && !LaGhim(c.ma)) {
+    if (c.phim = "" && !CoNut(c.ma) && c.nhom != "Bảng con" && !LaGhim(c.ma)) {
         oGhiChu.Text := "⚠ Lệnh này chưa có phím tắt nên không ghim lên thanh được."
         return
     }
@@ -951,9 +1253,15 @@ GuiPhim(c, h := 0) {
         }
     }
     if (c.phim = "") {
-        if (c.nhom = "Bảng con")
-            BaoTip("«" c.vi "» là tùy chọn trong bảng con, chưa bấm thẳng được.`nChọn lệnh " c.menu " trong Modaris rồi mở bảng con của nó, chọn «" c.en "».")
-        else
+        if (c.nhom = "Bảng con") {
+            if !(h && WinExist("ahk_id " h))
+                h := TimModaris()
+            if h
+                ChonBangCon(c, h)
+            else
+                BaoTip("Chưa thấy cửa sổ Modaris đang mở.")
+            return
+        } else
             BaoTip("«" c.vi "» chưa có phím tắt.`nVào menu " c.nhom " › " c.menu " › " c.en)
         return
     }
@@ -1534,6 +1842,21 @@ BamVao(ch) {
     Click()
     Sleep(20)
     MouseMove(mx, my, 0)
+}
+
+; chỉ cho chạy 1 thanh công cụ: tắt các bản khác (vd. bản cài sẵn + bản chạy thử) để không đè nhau gây chớp
+TatBanKhac() {
+    try {
+        for p in ComObjGet("winmgmts:").ExecQuery("Select ProcessId, CommandLine from Win32_Process where Name like 'AutoHotkey%' or Name like 'ThanhCongCuModaris%'") {
+            if (p.ProcessId = DllCall("GetCurrentProcessId"))
+                continue
+            cl := p.CommandLine ""
+            if (InStr(cl, "thanh-cong-cu-modaris.ahk") || InStr(cl, "ThanhCongCuModaris.exe")) {
+                Ghi("tắt bản thanh công cụ khác đang chạy: PID " p.ProcessId "  " cl)
+                try ProcessClose(p.ProcessId)
+            }
+        }
+    }
 }
 
 Ghi(t) {

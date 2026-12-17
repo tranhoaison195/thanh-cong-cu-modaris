@@ -1,6 +1,8 @@
-2026121601
+2026121703
 thanh-cong-cu-modaris.ahk
 cong-thuc-mchart.ahk
 ai-modaris.ahk
 cap-nhat.ahk
+bang-con-modaris.ahk
+OCR.ahk
 du-lieu-modaris.tsv
