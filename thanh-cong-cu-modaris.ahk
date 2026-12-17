@@ -1,5 +1,12 @@
 ﻿#Requires AutoHotkey v2.0
 #SingleInstance Force
+; bấm lệnh cho nhanh: bỏ các khoảng chờ mặc định của AutoHotkey
+; (mặc định chờ 100 ms sau mỗi lần đưa cửa sổ lên/dời thanh, 10 ms mỗi phím/chuột)
+SetWinDelay(0)
+SetControlDelay(0)
+SetMouseDelay(0)
+SetKeyDelay(0, 15)
+try ProcessSetPriority("AboveNormal")
 Persistent
 ; ============================================================
 ;  THANH CÔNG CỤ MODARIS
@@ -572,6 +579,7 @@ ThemVach(L, cao, M) {
 NutBam(chinh, ds, nen, fn, tip) {
     for o in ds {
         o.OnEvent("Click", fn)
+        o.OnEvent("DoubleClick", fn)     ; bấm 2 lần liền cùng nút: lần sau cũng chạy, không bị nuốt
         NutTip[o.Hwnd] := tip
         NutNhom[o.Hwnd] := {ds: ds, nen: nen, id: ds[1].Hwnd}
     }
@@ -1284,7 +1292,6 @@ GuiPhim(c, h := 0) {
         BaoTip("Chưa thấy cửa sổ Modaris đang mở.")
         return
     }
-    TangDem(c.ma)
     if !WinActive("ahk_id " h) {
         WinActivate("ahk_id " h)
         if !WinWaitActive("ahk_id " h, , 2) {
@@ -1294,8 +1301,9 @@ GuiPhim(c, h := 0) {
     }
     KeyWait("LButton")
     KeyWait("Enter")
-    Sleep(60)
+    Sleep(15)
     SendEvent(phim)
+    TangDem(c.ma)
 }
 
 BaoTip(t) {
@@ -1844,11 +1852,11 @@ BamVao(ch) {
     MouseGetPos(&mx, &my)
     ; Modaris cần thấy chuột đi vào nút trước khi bấm, nên rê vào, chờ chút rồi mới bấm
     MouseMove(x + w // 2 - 3, y + hh // 2, 0)
-    Sleep(15)
+    Sleep(10)
     MouseMove(x + w // 2, y + hh // 2, 0)
-    Sleep(25)
+    Sleep(15)
     Click()
-    Sleep(20)
+    Sleep(10)
     MouseMove(mx, my, 0)
 }
 
