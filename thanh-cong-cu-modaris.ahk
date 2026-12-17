@@ -257,6 +257,9 @@ NUT_MODARIS := Map(
 ; ----- Ô AI: gõ tiếng Việt, AI chọn lệnh (nút 🤖, Ctrl+Shift+A) -----
 #Include ai-modaris.ahk
 
+; ----- Chọn tùy chọn trong bảng con (kiểu góc, …) bằng 1 lần bấm -----
+#Include bang-con-modaris.ahk
+
 ; ----- Tự cập nhật từ GitHub -----
 #Include cap-nhat.ahk
 
@@ -1136,7 +1139,7 @@ GhimDong(r) {
     if !(r && r <= DangHien.Length)
         return
     c := DangHien[r]
-    if (c.phim = "" && !CoNut(c.ma) && !LaGhim(c.ma)) {
+    if (c.phim = "" && !CoNut(c.ma) && c.nhom != "Bảng con" && !LaGhim(c.ma)) {
         oGhiChu.Text := "⚠ Lệnh này chưa có phím tắt nên không ghim lên thanh được."
         return
     }
@@ -1172,9 +1175,15 @@ GuiPhim(c, h := 0) {
         }
     }
     if (c.phim = "") {
-        if (c.nhom = "Bảng con")
-            BaoTip("«" c.vi "» là tùy chọn trong bảng con, chưa bấm thẳng được.`nChọn lệnh " c.menu " trong Modaris rồi mở bảng con của nó, chọn «" c.en "».")
-        else
+        if (c.nhom = "Bảng con") {
+            if !(h && WinExist("ahk_id " h))
+                h := TimModaris()
+            if h
+                ChonBangCon(c, h)
+            else
+                BaoTip("Chưa thấy cửa sổ Modaris đang mở.")
+            return
+        } else
             BaoTip("«" c.vi "» chưa có phím tắt.`nVào menu " c.nhom " › " c.menu " › " c.en)
         return
     }
