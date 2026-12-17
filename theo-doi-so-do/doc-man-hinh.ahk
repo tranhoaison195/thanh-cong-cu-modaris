@@ -8,7 +8,7 @@
 ; ============================================================
 #Include OCR.ahk
 
-MH := {hwnd: 0, kich: "", vung: 0, dem: 0, loi: 0}   ; vị trí các vùng số đã dò được
+MH := {hwnd: 0, kich: "", vung: 0, dem: 0, loi: 0, bangCT: {x: 0, w: 0, dong: []}}   ; vị trí các vùng số đã dò được
 SongMH := 0                                         ; số đọc được gần nhất {ten, dai, hs, kho, chua, tong}
 
 DocMHBat() => IniRead(INI, "man_hinh", "bat", "1") = "1"
@@ -247,6 +247,7 @@ DoVung(h) {
     if (o := NapViTriO(h, x, y, w, hh)) {
         MH.vung := o, MH.hwnd := h, MH.kich := x "," y "," w "," hh
         NhatKyMH("Dùng vị trí ô số đã lưu")
+        MH.bangCT := {x: 0, w: 0, dong: []}
         return true
     }
     nhan := Map()
@@ -273,6 +274,7 @@ DoVung(h) {
     MH.vung := o
     MH.hwnd := h, MH.kich := x "," y "," w "," hh
     LuuViTriO(o, x, y, w, hh)
+    MH.bangCT := {x: 0, w: 0, dong: []}
     s := ""
     for k, b in o
         s .= " " k "=" b.x "," b.y " " b.w "x" b.h
@@ -347,10 +349,11 @@ DocManHinh() {
         }
         MH.loi := 0
         RegExMatch(WinGetTitle("ahk_id " h), "i) _ (.+?)\.plx", &mt)
-        moi := {ten: Trim(mt[1]), dai: dai, hs: hs, kho: kho, chua: "", tong: ""}
-        if !SongMH || moi.ten != SongMH.ten || moi.dai != SongMH.dai || moi.hs != SongMH.hs || moi.kho != SongMH.kho {
+        chua := DocChuaDatMH(h, o)
+        moi := {ten: Trim(mt[1]), dai: dai, hs: hs, kho: kho, chua: chua, tong: ""}
+        if !SongMH || moi.ten != SongMH.ten || moi.dai != SongMH.dai || moi.hs != SongMH.hs || moi.kho != SongMH.kho || moi.chua != SongMH.chua {
             SongMH := moi
-            NhatKyMH("Số mới: " moi.ten " dài " dai " hs " hs " khổ " kho)
+            NhatKyMH("Số mới: " moi.ten " dài " dai " hs " hs " khổ " kho " chưa đặt " chua)
             CapNhatTuManHinh(moi)
         }
     } catch as e {
@@ -370,7 +373,7 @@ CapNhatTuManHinh(s) {
     if !goc && KqCuoi && KqCuoi.ten = s.ten && !LaSong(KqCuoi)
         goc := KqCuoi
     ; số trên màn hình trùng số đã lưu: không phải "chưa lưu"
-    if goc && Abs(goc.dai - s.dai) < 0.0006 && Abs(goc.hs - s.hs) < 0.006 {
+    if goc && Abs(goc.dai - s.dai) < 0.0006 && Abs(goc.hs - s.hs) < 0.006 && (s.chua = "" || s.chua = goc.chuaDat.Length) {
         if LaSong(KqCuoi) && KqCuoi.ten = s.ten
             HienBang(goc, TruocCuoi)
         return
@@ -378,9 +381,9 @@ CapNhatTuManHinh(s) {
     kq := {ten: s.ten, kho: s.kho != "" ? s.kho : (goc ? goc.kho : 0), dai: s.dai, hs: s.hs
         , sp: goc ? goc.sp : 0, size: goc ? goc.size : "", duong: goc ? goc.duong : "", khoTen: goc ? goc.khoTen : 0
         , soCT: goc ? goc.soCT : 0, chuaDat: goc ? goc.chuaDat : [], thieu: goc ? goc.thieu : "", song: true
-        , chuaSo: s.chua, tongSo: s.tong}
+        , chuaSo: s.chua, tongSo: (s.chua != "" && goc && goc.soCT) ? goc.soCT : ""}
     ; số SP, khổ theo tên (vd ...=3K142) khi chưa có file
-    if !goc && RegExMatch(s.ten, "i)(\d+)\s*K\s*(\d{2,3}(?:[.,]\d+)?)\s*$", &m)
+    if !goc && RegExMatch(s.ten, "i)(\d+)\s*K\s*(\d{2,3}(?:[.,]\d+)?)[\s,.;]*$", &m)
         kq.sp := Integer(m[1]), kq.khoTen := So(StrReplace(m[2], ",", ".")) / 100
     ; phần kiểm soát lỗi lấy theo lần lưu gần nhất (bảng ghi rõ điều này)
     kq.xoay := (goc && goc.HasOwnProp("xoay")) ? goc.xoay : []
@@ -395,4 +398,173 @@ ChonDocMH(*) {
 ChonNhatKyMH(*) {
     IniWrite(IniRead(INI, "man_hinh", "nhat_ky", "0") = "1" ? "0" : "1", INI, "man_hinh", "nhat_ky")
     A_TrayMenu.ToggleCheck("Ghi nhật ký đọc màn hình (để gửi Claude)")
+}
+
+; ---------- đọc số chi tiết chưa đặt khi đang giác (chưa lưu) ----------
+; Bảng chi tiết của Diamino (dải đen phía trên dải ô số): dưới mỗi hình chi tiết có số còn phải đặt
+; (vd "1 0 0 0" = chi tiết đầu còn 1 cái chưa đặt). Chữ sáng trên nền đen, cùng phông số với ô số.
+; Đọc một dải chữ: trả mảng "từ" (chữ số liền nhau; chữ lạ = "?"), mỗi từ {s, x}
+DocDongChu(sang, w, x0, x1, y0, y1, sangChu := true) {
+    muc := sangChu ? ((x, y) => sang[y * w + x + 1] > 110) : ((x, y) => sang[y * w + x + 1] < 110)
+    tu := [], cur := "", curX := 0, cuoi := -99, x := x0
+    while (x <= x1) {
+        co := false
+        y := y0
+        while (y <= y1) {
+            if muc(x, y) {
+                co := true
+                break
+            }
+            y++
+        }
+        if !co {
+            x++
+            continue
+        }
+        a := x
+        while (x <= x1) {
+            co := false
+            y := y0
+            while (y <= y1) {
+                if muc(x, y) {
+                    co := true
+                    break
+                }
+                y++
+            }
+            if !co
+                break
+            x++
+        }
+        tren := 99999, duoi := -1
+        y := y0
+        while (y <= y1) {
+            xx := a
+            while (xx < x) {
+                if muc(xx, y) {
+                    tren := Min(tren, y), duoi := Max(duoi, y)
+                    break
+                }
+                xx++
+            }
+            y++
+        }
+        mau := ""
+        y := tren
+        while (y <= duoi) {
+            xx := a
+            while (xx < x)
+                mau .= muc(xx, y) ? "#" : ".", xx++
+            mau .= "/"
+            y++
+        }
+        chu := NhanChu(RTrim(mau, "/"))
+        if (chu = "")
+            chu := "?"
+        if (a - cuoi > 4 && cur != "")
+            tu.Push({s: cur, x: curX}), cur := ""
+        if (cur = "")
+            curX := a
+        cur .= chu, cuoi := x
+    }
+    if (cur != "")
+        tu.Push({s: cur, x: curX})
+    return tu
+}
+; bảng của tool hay nằm đè lên bảng chi tiết: chỉ đọc phần không bị che (bên trái hoặc bên phải bảng)
+NeBangTool(&vx, &vw, vy, vh) {
+    try {
+        if IsObject(gBang) && WinExist("ahk_id " gBang.Hwnd) && DllCall("IsWindowVisible", "Ptr", gBang.Hwnd) {
+            WinGetPos(&bx, &by, &bw, &bh, "ahk_id " gBang.Hwnd)
+            if (by < vy + vh && by + bh > vy && bx < vx + vw && bx + bw > vx) {
+                trai := bx - 4 - vx, phai := vx + vw - (bx + bw + 4)
+                if (trai >= phai)
+                    vw := trai
+                else
+                    vx := bx + bw + 4, vw := phai
+            }
+        }
+    }
+}
+; tìm các dòng số của bảng chi tiết: dải cao 7–11 điểm, trên dưới là hàng tối, có số đọc được
+TimDongBangCT(h, o) {
+    WinGetPos(&x, &y, &w, &hh, "ahk_id " h)
+    vx := x + 8, vy := y + 55, vw := w - 150, vh := o["Used"].y - 8 - vy
+    NeBangTool(&vx, &vw, vy, vh)
+    if (vw < 200 || vh < 30)
+        return []
+    sang := ChupVung(vx, vy, vw, vh)
+    ; bỏ các cột sáng suốt (khung, đường kẻ dọc)
+    cot := []
+    Loop vw {
+        cx := A_Index - 1, n := 0
+        Loop vh
+            n += sang[(A_Index - 1) * vw + cx + 1] > 110
+        cot.Push(n > vh * 0.5)
+    }
+    hang := []
+    Loop vh {
+        cy := A_Index - 1, n := 0
+        Loop vw
+            if !cot[A_Index] && sang[cy * vw + A_Index] > 110
+                n++
+        hang.Push(n)
+    }
+    dong := [], cy := 0
+    while (cy < vh) {
+        if !hang[cy + 1] {
+            cy++
+            continue
+        }
+        a := cy
+        while (cy < vh && hang[cy + 1])
+            cy++
+        cao := cy - a
+        if (cao >= 7 && cao <= 11 && a >= 2 && cy <= vh - 2) {
+            tu := DocDongChu(sang, vw, 0, vw - 1, a, cy - 1)
+            so := 0, la := 0
+            for t in tu
+                RegExMatch(t.s, "^\d+$") ? so++ : la++
+            if (so >= 1 && la <= 3)
+                dong.Push({y: vy + a - 1, h: cao + 2})
+        }
+    }
+    MH.bangCT := {x: vx, w: vw, dong: dong}
+    NhatKyMH("Bảng chi tiết: " dong.Length " dòng số")
+    return dong
+}
+; tổng số chi tiết còn chưa đặt theo bảng chi tiết; "" nếu không đọc được
+DocChuaDatMH(h, o) {
+    static choTim := 0
+    if !MH.bangCT.dong.Length {
+        if (A_TickCount < choTim)
+            return ""
+        choTim := A_TickCount + 10000      ; không thấy thì 10 giây sau mới dò lại
+        if !TimDongBangCT(h, o).Length
+            return ""
+    }
+    b := MH.bangCT, tong := 0, coSo := false
+    for d in b.dong {
+        bx := b.x, bw := b.w
+        NeBangTool(&bx, &bw, d.y, d.h)
+        if (bw < 100)
+            continue
+        sang := ChupVung(bx, d.y, bw, d.h)
+        for t in DocDongChu(sang, bw, 0, bw - 1, 0, d.h - 1)
+            if RegExMatch(t.s, "^\d+$")
+                tong += Integer(t.s), coSo := true
+    }
+    if !coSo
+        MH.bangCT.dong := []               ; bảng chi tiết đã đổi chỗ: lượt sau dò lại
+    return coSo ? tong : ""
+}
+; ô đếm góc phải trên (dạng "1 / 68")
+DocODem(h) {
+    WinGetPos(&x, &y, &w, &hh, "ahk_id " h)
+    vx := x + w - 170, vy := y + 32, vw := 160, vh := 28
+    sang := ChupVung(vx, vy, vw, vh)
+    s := ""
+    for t in DocDongChu(sang, vw, 0, vw - 1, 2, vh - 3)
+        s .= t.s " "
+    return Trim(s)
 }

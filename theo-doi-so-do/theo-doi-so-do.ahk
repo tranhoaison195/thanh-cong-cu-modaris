@@ -152,7 +152,7 @@ DocPLX(duong) {
     if (kq.ten = "")
         SplitPath(duong, , , , &tenFile), kq.ten := tenFile
     ; cách đặt tên của anh: ...=3K142 → 3 sản phẩm, khổ 142 cm. Số trong tên được ưu tiên.
-    if RegExMatch(kq.ten, "i)(\d+)\s*K\s*(\d{2,3}(?:[.,]\d+)?)\s*$", &m) {
+    if RegExMatch(kq.ten, "i)(\d+)\s*K\s*(\d{2,3}(?:[.,]\d+)?)[\s,.;]*$", &m) {
         kq.sp := Integer(m[1])
         kq.khoTen := So(StrReplace(m[2], ",", ".")) / 100
     }
@@ -573,7 +573,7 @@ VeBangDay(g, kq, truoc, mt) {
     ; khung kiểm soát lỗi
     nLoi := SoLoi(kq)
     g.SetFont("s8 bold " (nLoi ? "cFF9C9C" : "c7D8B9C"))
-    g.AddText("xm y+8 w326 h18 +0x200 Background" (nLoi ? "2A1414" : "121A24"), "  KIỂM SOÁT LỖI" (nLoi ? " · " nLoi " LỖI" : "") (song ? "  (theo lần lưu gần nhất)" : ""))
+    g.AddText("xm y+8 w326 h18 +0x200 Background" (nLoi ? "2A1414" : "121A24"), "  KIỂM SOÁT LỖI" (nLoi ? " · " nLoi " LỖI" : "") (song ? "  (canh sợi theo lần lưu gần nhất)" : ""))
     DongLoi(ok, chu) {
         g.SetFont("s9 bold " (ok ? "c41E0A0" : "cFF7B7B"))
         g.AddText("xm+6 y+4 w16", ok ? "✓" : "✕")
@@ -591,7 +591,7 @@ VeBangDay(g, kq, truoc, mt) {
                     }
                     ds .= (A_Index > 1 ? ", " : ": ") x
                 }
-            DongLoi(false, "Còn " tt.chua "/" tt.tong " chi tiết chưa đặt" ds)
+            DongLoi(false, "Còn " tt.chua "/" tt.tong " chi tiết chưa đặt" (ds = "" && song ? " (trên màn hình)" : ds))
         } else
             DongLoi(true, "Đủ " tt.tong "/" tt.tong " chi tiết, đã đặt hết")
         if (kq.thieu != "")
