@@ -341,7 +341,7 @@ gP.OnEvent("Close", (*) => An())
 ; ----- Phím -----
 HotIf(TrongModaris)
 Hotkey(PHIM_MO, (*) => MoBang())
-Hotkey(PHIM_THANH, (*) => DoiHienThanh())
+Hotkey(PHIM_THANH, (*) => PhimThanh())     ; trong Modaris: ẩn / gọi thanh hiện lại chắc chắn
 HotIf((*) => WinActive("ahk_id " gP.Hwnd))
 Hotkey("Up", (*) => Di(-1))
 Hotkey("Down", (*) => Di(1))
@@ -362,8 +362,11 @@ OnMessage(0x0232, KeoXong)       ; WM_EXITSIZEMOVE: nhớ vị trí
 SetTimer(TheoDoi, 60)
 
 ; ----- Khay hệ thống -----
-A_IconTip := "Thanh công cụ Modaris"
+A_IconTip := "Thanh công cụ Modaris (bấm vào đây để hiện lại thanh)"
 A_TrayMenu.Add()
+A_TrayMenu.Add("Hiện lại thanh công cụ", (*) => HienLaiThanh())
+A_TrayMenu.Default := "Hiện lại thanh công cụ"
+A_TrayMenu.ClickCount := 1          ; bấm 1 lần vào biểu tượng chữ H ở khay là hiện lại thanh
 A_TrayMenu.Add("Tìm lệnh", (*) => MoBang())
 A_TrayMenu.Add("Tạo công thức quần (Ctrl+Shift+F)", CT_Mo)
 A_TrayMenu.Add("Hỏi AI lệnh Modaris (Ctrl+Shift+A)", AI_Mo)
@@ -869,10 +872,27 @@ TheoDoi() {
         return
     if (WinGetMinMax("ahk_id " h) = 1)
         y += 8      ; cửa sổ phóng to lấn ra ngoài màn hình 8px
-    gT.GetPos(, , &tw)
+    gT.GetPos(, , &tw, &th)
     nx := x + w - GapPhai - tw, ny := y + CachTren
+    ; giữ thanh luôn trong màn hình chứa Modaris (cửa sổ Modaris thu nhỏ/đổi màn hình
+    ; thì vị trí cũ có thể văng ra ngoài màn hình → tưởng thanh mất)
+    try {
+        m := MonitorGetPrimary()
+        cx := x + w // 2, cy := y + 20
+        Loop MonitorGetCount() {
+            MonitorGetWorkArea(A_Index, &l, &t, &r, &b)
+            if (cx >= l && cx < r && cy >= t && cy < b) {
+                m := A_Index
+                break
+            }
+        }
+        MonitorGetWorkArea(m, &l, &t, &r, &b)
+        nx := Max(l, Min(nx, r - Min(tw, r - l)))
+        ny := Max(t, Min(ny, b - th))
+    }
     vt := nx "," ny
-    if (!ThanhHien || vt != ViTriCu) {
+    ; ThanhHien mà cửa sổ thanh lại bị ẩn (Windows ẩn theo Modaris…) thì hiện lại
+    if (!ThanhHien || vt != ViTriCu || !DllCall("IsWindowVisible", "Ptr", gT.Hwnd)) {
         gT.Show("NoActivate x" nx " y" ny)
         ThanhHien := true, ViTriCu := vt
     }
@@ -939,6 +959,56 @@ DatViTri(*) {
     ViTriCu := ""
 }
 
+; Ctrl+Shift+Space: đang ở Modaris và thanh đang hiện → ẩn; còn lại → luôn gọi thanh hiện lại
+PhimThanh() {
+    if (WinActive(MODARIS_WIN) && BatThanh && ThanhHien && ThanhTrongManHinh())
+        DoiHienThanh()
+    else
+        HienLaiThanh()
+}
+
+; gọi thanh hiện lại chắc chắn: bật lại, đưa Modaris lên, thanh nằm ngoài màn hình thì đưa về chỗ mặc định
+HienLaiThanh() {
+    global BatThanh, ThanhHien, ViTriCu, HwndM
+    if !BatThanh {
+        BatThanh := true
+        IniWrite("1", FILE_CAI, "chung", "hien")
+    }
+    h := TimModaris()
+    if !h {
+        BaoTip("Chưa thấy cửa sổ Modaris đang mở. Mở Modaris là thanh tự hiện.")
+        return
+    }
+    if (WinGetMinMax("ahk_id " h) = -1)
+        WinRestore("ahk_id " h)
+    try WinActivate("ahk_id " h)
+    ThanhHien := false, ViTriCu := ""
+    if (!ConCuaSo() || h != HwndM) {
+        HwndM := h
+        DungThanh()
+    }
+    TheoDoi()
+    if !ThanhTrongManHinh()
+        DatViTri()
+    TheoDoi()
+    BaoTip("Đã hiện lại thanh công cụ.")
+}
+
+; thanh có đang nằm (ít nhất một phần đủ thấy) trong một màn hình không
+ThanhTrongManHinh() {
+    if !ConCuaSo()
+        return false
+    try {
+        WinGetPos(&x, &y, &w, &hh, "ahk_id " gT.Hwnd)
+        Loop MonitorGetCount() {
+            MonitorGetWorkArea(A_Index, &l, &t, &r, &b)
+            if (x + w - 40 > l && x + 40 < r && y + 10 > t - 10 && y + 10 < b)
+                return true
+        }
+    }
+    return false
+}
+
 DoiHienThanh() {
     global BatThanh, ThanhHien, ViTriCu
     BatThanh := !BatThanh
@@ -948,7 +1018,7 @@ DoiHienThanh() {
     if !BatThanh
         ThanhHien := false
     ViTriCu := ""
-    BaoTip(BatThanh ? "Đã hiện thanh công cụ." : "Đã ẩn thanh công cụ. " PHIM_THANH_DOC " để hiện lại.")
+    BaoTip(BatThanh ? "Đã hiện thanh công cụ." : "Đã ẩn thanh công cụ. " PHIM_THANH_DOC " hoặc bấm chữ H ở khay để hiện lại.")
 }
 
 ChuotDi(wParam, lParam, msg, hwnd) {
