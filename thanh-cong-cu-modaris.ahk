@@ -24,6 +24,9 @@ Persistent
 ;  Thay cho bang-lenh-modaris.ahk (đừng chạy cả hai cùng lúc).
 ; ============================================================
 
+; ----- Số bản của file này: mỗi lần ra bản mới phải đổi cùng dòng 1 của phien-ban.txt -----
+BAN_DANG_DUNG := "2026122802"
+
 ; ----- Cài đặt (sửa được) -----
 PHIM_MO := "^Space"                , PHIM_MO_DOC := "Ctrl+Space"           ; mở ô tìm lệnh
 PHIM_THANH := "^+Space"            , PHIM_THANH_DOC := "Ctrl+Shift+Space"  ; ẩn / hiện thanh
@@ -324,7 +327,7 @@ DungMenu()
 DungThanh()
 
 ; ----- Ô tìm lệnh -----
-gP := Gui("+AlwaysOnTop -MinimizeBox +ToolWindow", "Tìm lệnh Modaris")
+gP := Gui("+AlwaysOnTop -MinimizeBox +ToolWindow", "Tìm lệnh Modaris  ·  bản " BAN_DANG_DUNG)
 gP.SetFont("s11", "Segoe UI")
 oTim := gP.Add("Edit", "w720")
 SendMessage(0x1501, 1, StrPtr("Gõ tên tiếng Việt hoặc tiếng Anh"), oTim)  ; EM_SETCUEBANNER: chữ mờ khi ô trống
@@ -363,8 +366,9 @@ OnMessage(0x0232, KeoXong)       ; WM_EXITSIZEMOVE: nhớ vị trí
 SetTimer(TheoDoi, 60)
 
 ; ----- Khay hệ thống -----
-A_IconTip := "Thanh công cụ Modaris (bấm vào đây để hiện lại thanh)"
+A_IconTip := "Thanh công cụ Modaris – bản " BAN_DANG_DUNG "`n(bấm vào đây để hiện lại thanh)"
 A_TrayMenu.Add()
+A_TrayMenu.Add("Đang dùng bản " BAN_DANG_DUNG, CN_KiemTra.Bind(false))   ; bấm vào thì kiểm tra có bản mới hơn không
 A_TrayMenu.Add("Hiện lại thanh công cụ", (*) => HienLaiThanh())
 A_TrayMenu.Default := "Hiện lại thanh công cụ"
 A_TrayMenu.ClickCount := 1          ; bấm 1 lần vào biểu tượng chữ H ở khay là hiện lại thanh
