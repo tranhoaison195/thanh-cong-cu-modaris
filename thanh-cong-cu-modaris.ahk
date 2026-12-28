@@ -13,7 +13,7 @@ Persistent
 ;  Một thanh nhỏ bám theo cửa sổ Modaris (mặc định nổi trên thanh tiêu đề, đã chạy thử trên V8R5).
 ;  Chế độ "Gắn vào trong" (menu khay) bị Modaris V8R5 vẽ đè nên không bật mặc định.
 ;   ⋮⋮  kéo để dời thanh (vị trí được nhớ, tính theo cạnh phải Modaris)
-;   🔍  tìm lệnh theo tên tiếng Việt (cũng mở bằng Ctrl+Space trong Modaris)
+;   🔍  tìm lệnh theo tên tiếng Việt hoặc tiếng Anh (cũng mở bằng Ctrl+Space trong Modaris)
 ;   Σ   tạo công thức quần trong MChart (Ctrl+Shift+F), xem cong-thuc-mchart.ahk
 ;   F1…F8, Khác  menu lệnh theo nhóm, tên tiếng Việt + phím tắt; chọn là Modaris chạy
 ;   các nút ghim  lệnh hay dùng, bấm 1 lần là chạy; chuột phải để dời / bỏ
@@ -327,6 +327,7 @@ DungThanh()
 gP := Gui("+AlwaysOnTop -MinimizeBox +ToolWindow", "Tìm lệnh Modaris")
 gP.SetFont("s11", "Segoe UI")
 oTim := gP.Add("Edit", "w720")
+SendMessage(0x1501, 1, StrPtr("Gõ tên tiếng Việt hoặc tiếng Anh"), oTim)  ; EM_SETCUEBANNER: chữ mờ khi ô trống
 lv := gP.Add("ListView", "w720 r" SO_DONG " -Multi Grid NoSortHdr", ["Tên tiếng Việt", "Phím", "Tên Modaris", "Nhóm · Menu"])
 lv.ModifyCol(1, 300), lv.ModifyCol(2, 130), lv.ModifyCol(3, 160), lv.ModifyCol(4, 110)
 gP.SetFont("s9")
@@ -429,7 +430,7 @@ DungThanh() {
 
     ; cụm công cụ
     for x in [["◀", (*) => DoiGon(), "Thu gọn thanh công cụ"]
-            , [Chr(0xE721), (*) => MoBang(true), "Tìm lệnh theo tên tiếng Việt (" PHIM_MO_DOC ")"]
+            , [Chr(0xE721), (*) => MoBang(true), "Tìm lệnh theo tên tiếng Việt hoặc tiếng Anh (" PHIM_MO_DOC ")"]
             , ["Σ", CT_Mo, "Tạo công thức quần trong MChart (Ctrl+Shift+F)"]
             , [Chr(0xE99A), AI_Mo, "Hỏi AI: gõ tiếng Việt việc cần làm, AI chọn lệnh Modaris (Ctrl+Shift+A)"]
             , [Chr(0xE8FD), MoBangConHienTai, "Bảng con của lệnh đang dùng (kiểu góc, tùy chọn…): bấm để chọn, khỏi bấm giữ góc ⌐ ở thanh dưới"]] {
@@ -1242,6 +1243,32 @@ KiemTraMat() {
 
 NhanDong(c) => (LaGhim(c.ma) ? "📌 " : "") (c.sao ? "★ " : "") c.vi
 
+; Tên lệnh khớp chữ đang gõ tới đâu (tên và chữ gõ đều đã bỏ dấu):
+; 5 = đúng y tên, 4 = đầu tên, 3 = đầu một từ, 2 = giữa từ, 1 = chỉ khớp một phần các chữ, 0 = không khớp (chỉ khớp ở menu)
+MucKhop(ten, q, tu) {
+    if (ten = q)
+        return 5
+    p := InStr(ten, q)
+    if (p = 1)
+        return 4
+    if (p && RegExMatch(ten, "(?<![a-z0-9])\Q" StrReplace(q, "\E", "") "\E"))
+        return 3
+    co := 0, dauTu := true, tong := 0
+    for t in tu {
+        if (t = "")
+            continue
+        tong++
+        if !InStr(ten, t)
+            continue
+        co++
+        if !RegExMatch(ten, "(?<![a-z0-9])\Q" StrReplace(t, "\E", "") "\E")
+            dauTu := false
+    }
+    if !co
+        return 0
+    return co < tong ? 1 : dauTu ? 3 : 2
+}
+
 Loc() {
     global DangHien
     q := BoDau(oTim.Value)
@@ -1263,15 +1290,11 @@ Loc() {
         }
         d := (c.sao ? 1000 : 0) + Min(DungNhieu.Has(c.ma) ? DungNhieu[c.ma] : 0, 90) * 10
         if (q != "") {
-            p := InStr(c.kd, q)
-            if (p = 1)
-                d += 60
-            else if (p > 1 && SubStr(c.kd, p - 1, 1) = " ")
-                d += 40
-            else if (p)
-                d += 20
+            ; khớp tên quan trọng hơn dấu sao và số lần dùng
+            muc := Max(MucKhop(c.viKd, q, tu), MucKhop(c.enKd, q, tu))
             if (c.phim != "" && c.phim = q)
-                d += 80
+                muc := Max(muc, 4), d += 80
+            d += muc * 10000
         }
         if (c.phim != "")
             d += 5
@@ -1511,6 +1534,7 @@ NapDuLieu(chiKhiDoi := false) {
         c := {ma: lay("ma"), nhom: lay("nhom"), menu: lay("menu"), en: lay("en"), phim: lay("phim"), vi: lay("vi"), gc: lay("ghi_chu"), sao: lay("sao") = "1", kd: lay("khong_dau")}
         if (c.kd = "")
             c.kd := BoDau(c.vi " " c.en " " c.menu)
+        c.viKd := BoDau(c.vi), c.enKd := BoDau(c.en)
         ds.Push(c), theo[c.ma] := c
     }
     DuLieu := ds, TheoMa := theo, FileDangDung := f, TgFile := tg
