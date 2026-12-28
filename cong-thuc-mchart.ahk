@@ -131,7 +131,11 @@ CT_Mo(*) {
     CT_Gui := g
     g.SetFont("s10", "Segoe UI")
     g.Add("Text", , "Số NONAME của đoạn đo đầu tiên:")
-    so := g.Add("Edit", "x+8 yp-3 w80 Number", IniRead(FILE_CT, "chung", "so_cuoi", "1"))
+    so := g.Add("Edit", "x+8 yp-3 w80 Number", "1")
+    ; mã mới thì MChart đánh số lại từ NONAME_1; chỉ khi đo thêm trong cùng mã mới nối tiếp số lần trước
+    soTiep := IniRead(FILE_CT, "chung", "so_cuoi", "1")
+    if (IsInteger(soTiep) && Integer(soTiep) > 1)
+        g.Add("Button", "x+8 yp-1", "Nối tiếp lần trước: " soTiep).OnEvent("Click", (*) => so.Value := soTiep)
     lv := g.Add("ListView", "xm w520 r" Max(CT_Mau.Length, 6) " Grid NoSortHdr", ["Formula Name", "Measure Formula", "Đo"])
     lv.ModifyCol(1, 110), lv.ModifyCol(2, 220), lv.ModifyCol(3, 170)
     tuBam := g.Add("Checkbox", "xm Checked", "Tự bấm Create sau mỗi dòng (bỏ tích = chỉ điền, anh tự bấm)")
@@ -139,7 +143,7 @@ CT_Mo(*) {
     g.Add("Button", "x+6 w110", "Sửa mẫu…").OnEvent("Click", CT_SuaMau)
     g.Add("Button", "x+6 w110", "Dò ô MChart").OnEvent("Click", CT_DoMChart)
     g.Add("Button", "x+6 w100", "Đóng").OnEvent("Click", (*) => g.Destroy())
-    ghi := g.Add("Text", "xm w520 cGray", "Đo theo đúng thứ tự cột «Đo». Gõ số rồi bấm Tạo vào MChart.")
+    ghi := g.Add("Text", "xm w520 r2 cGray", "Phải đo trước (Length Measurement) theo đúng thứ tự cột «Đo».`nGõ số của dòng đo đầu tiên trong bảng MChart rồi bấm Tạo vào MChart.")
     capNhat(*) {
         lv.Delete()
         n := Integer(so.Value = "" ? 1 : so.Value)
@@ -174,6 +178,13 @@ CT_Tao(so, tuBam, ghi) {
     }
     pid := WinGetPID("ahk_id " o.win)
     ds := CT_CongThuc(so)
+    if !ds.Length
+        return
+    ; không đọc được bảng MChart nên hỏi lại: thiếu dòng đo thì công thức không có gì để tính
+    if (MsgBox("Trong bảng MChart đã có đủ các dòng đo từ " ds[1].a " đến " ds[ds.Length].b " chưa?`n`nChưa có thì bấm No, dùng Length Measurement đo trước rồi làm lại.", "Tạo công thức quần", "YesNo Icon? Owner" CT_Gui.Hwnd) != "Yes") {
+        CT_Bao(ghi, "Chưa tạo gì. Đo đủ " 2 * ds.Length " đoạn trước rồi bấm lại.")
+        return
+    }
     xong := 0
     for x in ds {
         CT_Bao(ghi, "Đang tạo " x.ten " = " x.f " …")
@@ -206,8 +217,8 @@ CT_Tao(so, tuBam, ghi) {
         xong++
     }
     IniWrite(so + 2 * ds.Length, FILE_CT, "chung", "so_cuoi")
-    CT_Bao(ghi, "Xong " xong "/" ds.Length " dòng. Lần sau số đầu gợi ý là " so + 2 * ds.Length ".")
-    TrayTip("Đã tạo " xong " công thức trong MChart.", "Tạo công thức quần")
+    CT_Bao(ghi, "Đã bấm Create " xong "/" ds.Length " dòng. Anh xem bảng MChart đã có các dòng này chưa.")
+    TrayTip("Đã bấm Create " xong " công thức. Anh xem lại trong bảng MChart.", "Tạo công thức quần")
 }
 
 ; ----- Phím tắt -----

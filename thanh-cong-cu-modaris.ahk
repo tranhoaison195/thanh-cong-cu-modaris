@@ -25,7 +25,7 @@ Persistent
 ; ============================================================
 
 ; ----- Số bản của file này: mỗi lần ra bản mới phải đổi cùng dòng 1 của phien-ban.txt -----
-BAN_DANG_DUNG := "2026122803"
+BAN_DANG_DUNG := "2026122804"
 
 ; ----- Cài đặt (sửa được) -----
 PHIM_MO := "^Space"                , PHIM_MO_DOC := "Ctrl+Space"           ; mở ô tìm lệnh
