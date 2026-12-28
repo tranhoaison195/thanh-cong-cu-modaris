@@ -1,8 +1,9 @@
 ﻿; ============================================================
 ;  ĐO VÀ TÍNH MCHART (nút Σ, Ctrl+Shift+F)
 ;  Bảng nhỏ nhắc từng chỗ cần đo theo mẫu (Quần, Áo hoặc mẫu tự thêm). Đo bằng Length Measurement
-;  theo đúng thứ tự đó, xong bấm «Tạo công thức»: công cụ thay tên chỗ đo bằng NONAME_n,
-;  điền Formula Editor của MChart và bấm Create cho từng dòng.
+;  theo đúng thứ tự đó, xong chọn một trong hai:
+;   - «Tính ngay tại đây»: lấy bảng đo của MChart (chép bảng) rồi tính từng size trong hộp riêng.
+;   - «Tạo công thức vào MChart»: thay tên chỗ đo bằng NONAME_n, điền Formula Editor, bấm Create.
 ;  Công cụ không biết anh đo nhầm đường; nó chỉ nhắc thứ tự.
 ;  Mẫu nằm trong file do-mchart-mau.txt (UTF-8), sửa bằng nút «Sửa mẫu…»:
 ;     [Quần]
@@ -17,6 +18,7 @@ PHIM_CT_TIEP := "^``"              ; Ctrl+` (phím dưới Esc): đã đo xong �
 FILE_CT := A_ScriptDir "\tao-cong-thuc-quan.ini"      ; file cũ, chỉ còn đọc mẫu quần anh đã sửa
 FILE_MAU := A_ScriptDir "\do-mchart-mau.txt"
 LENH_DO := "F8|Measurements · Dynamic|Length Measurement"
+LENH_MO_MCHART := "F8|Measurements · Dynamic|Charts Manager"
 
 MAU_QUAN := "S CAP = Cạp trước + Cạp sau`nVONG MONG = Mông trước + Mông sau`nV DUI = (Đùi trước + Đùi sau)/2`nV GOI = (Gối trước + Gối sau)/2`nV BAP = (Bắp trước + Bắp sau)/2`nV GAU = (Gấu trước + Gấu sau)/2"
 MAU_AO := "V NGUC = Ngực trước trái + Ngực trước phải + Ngực sau`nV EO = Eo trước trái + Eo trước phải + Eo sau`nV LAI = Lai trước trái + Lai trước phải + Lai sau`nV BAP TAY = Bắp tay to + Bắp tay bé`nV CUA TAY = Cửa tay to + Cửa tay bé"
@@ -164,9 +166,9 @@ CT_TimO(h) {
             if !DllCall("IsWindowVisible", "Ptr", c)
                 continue
             lop := WinGetClass("ahk_id " c)
-            if (InStr(lop, "Button") && Trim(StrReplace(ControlGetText(c), "&")) = "Create")
+            if (Trim(StrReplace(ControlGetText(c), "&")) = "Create")
                 nut := c
-            else if RegExMatch(lop, "i)^(Edit|RichEdit|ComboBox)")
+            else if RegExMatch(lop, "i)(Edit|ComboBox)")
                 oChu.Push(c)
         }
     }
@@ -190,25 +192,82 @@ CT_TimO(h) {
     return {win: h, nut: nut, congThuc: gan[1].c, ten: gan[gan.Length].c}
 }
 
-CT_DoMChart(*) {
-    ; ghi danh sách ô của các cửa sổ có chữ MChart/MCM ra file, để dò lỗi
-    f := A_ScriptDir "\do-mchart.txt"
-    s := "Dò MChart " FormatTime(, "yyyy-MM-dd HH:mm:ss") "`n"
-    for h in WinGetList() {
-        t := WinGetTitle("ahk_id " h)
-        if !(InStr(t, "MChart") || InStr(t, "MCM"))
-            continue
-        s .= "`n== Cửa sổ " Format("0x{:X}", h) " «" t "» lớp=" WinGetClass("ahk_id " h) " exe=" WinGetProcessName("ahk_id " h) "`n"
-        try for c in WinGetControlsHwnd("ahk_id " h) {
-            try {
-                WinGetPos(&x, &y, &w, &hh, "ahk_id " c)
-                s .= Format("0x{:X}", c) "`t" WinGetClass("ahk_id " c) "`t" (DllCall("IsWindowVisible", "Ptr", c) ? "hiện" : "ẩn") "`t" x "," y " " w "x" hh "`t«" SubStr(ControlGetText(c), 1, 60) "»`n"
+; cửa sổ MChart (không tính bảng nhắc của chính thanh công cụ, Notepad, trình duyệt…)
+CT_CuaSoMChart() {
+    DetectHiddenWindows(false)
+    for h in WinGetList(MODARIS_WIN) {
+        try {
+            t := WinGetTitle("ahk_id " h)
+            if (!LaCuaSoChinh(h) && (InStr(t, "MChart") || InStr(t, "MCM")))
+                return h
+        }
+    }
+    return 0
+}
+
+; chuẩn bị MChart: chưa mở thì bấm Charts Manager (F8) mở giúp, đang thu nhỏ thì gọi lên, rồi tìm ô Formula Editor.
+; Không được thì báo đúng chỗ còn thiếu và trả về 0.
+CT_SanSangMChart() {
+    h := CT_CuaSoMChart(), o := 0
+    if (!h && !(o := CT_TimMChart()) && (m := TimModaris()) && TheoMa.Has(LENH_MO_MCHART)) {
+        CT_Bao("MChart chưa mở, em đang mở Charts Manager…")
+        GuiPhim(TheoMa[LENH_MO_MCHART], m)
+        loop 40 {
+            Sleep(200)
+            if (h := CT_CuaSoMChart())
+                break
+        }
+        if h
+            Sleep(800)            ; chờ MChart vẽ xong các ô
+    }
+    if h {
+        if (WinGetMinMax("ahk_id " h) = -1)
+            WinRestore("ahk_id " h)
+        try WinActivate("ahk_id " h)
+        Sleep(200)
+    }
+    if (o || (o := CT_TimMChart()))
+        return o
+    CT_Bao("Chưa tạo gì.")
+    A_Clipboard := CT_ThongTinDo()
+    if !h
+        chu := "Chưa thấy cửa sổ MChart.`n`nAnh mở bảng đo trong Modaris (F8, Charts Manager), bật Formula Editor rồi bấm lại."
+    else
+        chu := "MChart đang mở nhưng chưa thấy khung Formula Editor (có nút Create).`n`nAnh bật Formula Editor trong MChart như lúc tự gõ công thức, rồi bấm lại."
+    MsgBox(chu "`n`nNếu anh đã mở đủ mà vẫn báo thế này: thông tin dò lỗi đã được chép sẵn, anh vào khung chat bấm Ctrl+V gửi em.", "Đo và tính MChart", "Icon! 0x40000")
+    return 0
+}
+
+; danh sách cửa sổ của Modaris và các ô trong MChart, để dò lỗi
+CT_ThongTinDo() {
+    s := "Dò MChart " FormatTime(, "yyyy-MM-dd HH:mm:ss") " · bản " BAN_DANG_DUNG "`r`n"
+    DetectHiddenWindows(true)
+    for h in WinGetList(MODARIS_WIN) {
+        try {
+            t := WinGetTitle("ahk_id " h)
+            hien := DllCall("IsWindowVisible", "Ptr", h)
+            if (t = "" && !hien)
+                continue
+            s .= "`r`n== «" t "» lớp=" WinGetClass("ahk_id " h) " " (hien ? "hiện" : "ẩn") " cỡ=" WinGetMinMax("ahk_id " h) "`r`n"
+            if LaCuaSoChinh(h)       ; cửa sổ chính có ~500 khung, không cần
+                continue
+            dem := 0
+            for c in WinGetControlsHwnd("ahk_id " h) {
+                if (++dem > 150)
+                    break
+                try {
+                    WinGetPos(&x, &y, &w, &hh, "ahk_id " c)
+                    s .= WinGetClass("ahk_id " c) "`t" (DllCall("IsWindowVisible", "Ptr", c) ? "hiện" : "ẩn") "`t" x "," y " " w "x" hh "`t«" SubStr(ControlGetText(c), 1, 60) "»`r`n"
+                }
             }
         }
     }
-    try FileDelete(f)
-    FileAppend(s, f, "UTF-8")
-    Run('notepad.exe "' f '"')
+    return s
+}
+
+CT_DoMChart(*) {
+    A_Clipboard := CT_ThongTinDo()
+    CT_Bao("Đã chép thông tin dò lỗi. Anh vào khung chat bấm Ctrl+V gửi em.")
 }
 
 ; đọc chữ trên cửa sổ MChart, trả về số NONAME lớn nhất đang thấy (0 = không đọc được)
@@ -259,11 +318,15 @@ CT_Mo(*) {
     o.ds := g.Add("ListView", "xm w300 h330 -Multi NoSortHdr Grid", ["", "Chỗ đo", "Dùng cho"])
     o.ds.ModifyCol(1, 34), o.ds.ModifyCol(2, 140), o.ds.ModifyCol(3, 104)
     o.ds.OnEvent("DoubleClick", (ctl, r) => (r ? CT_Sang(0, r - 1) : 0))
-    o.tao := g.Add("Button", "xm w300 h36", "Tạo công thức vào MChart")
+    g.SetFont("bold")
+    o.tinh := g.Add("Button", "xm w300 h36", "Tính ngay tại đây")
+    g.SetFont("norm")
+    o.tinh.OnEvent("Click", MT_Mo)
+    o.tao := g.Add("Button", "xm w300", "Tạo công thức vào MChart")
     o.tao.OnEvent("Click", CT_Tao)
     o.ghi := g.Add("Text", "xm w300 r3 cGray", "")
     g.Add("Button", "xm w146", "Làm lại từ đầu").OnEvent("Click", (*) => CT_Sang(0, 0))
-    g.Add("Button", "x+8 w146", "Dò ô MChart").OnEvent("Click", CT_DoMChart)
+    g.Add("Button", "x+8 w146", "Chép dò lỗi").OnEvent("Click", CT_DoMChart)
     g.OnEvent("Close", (*) => CT_Dong_Bang())
     if (CT_ViTri = "") {
         vt := ""
@@ -308,7 +371,7 @@ CT_Sang(them, toi := "") {
     o := CT_O, n := CT_Do.Length
     o.buoc.Text := !n ? "Mẫu này chưa dùng được" : CT_So = n ? "Đã đo đủ " n " đoạn" : "Đo tiếp, đoạn " CT_So + 1 " trên " n
     o.tiep.Text := !n ? "Bấm Sửa mẫu…" : CT_So = n ? "Bấm Tạo công thức" : CT_Do[CT_So + 1]
-    o.tao.Enabled := n > 0
+    o.tao.Enabled := o.tinh.Enabled := n > 0
     o.ds.Opt("-Redraw"), o.ds.Delete()
     for i, t in CT_Do {
         dung := ""
@@ -321,6 +384,253 @@ CT_Sang(them, toi := "") {
         o.ds.Add(i = CT_So + 1 ? "Select Focus Vis" : "", i <= CT_So ? "✓" : i, t, dung)
     }
     o.ds.Opt("+Redraw")
+}
+
+; ============================================================
+;  MÁY TÍNH: tính từng size ngay trong hộp, không cần Formula Editor
+; ============================================================
+MT_Gui := 0, MT_O := 0, MT_Dan := ""        ; MT_Dan: kết quả dạng bảng để chép sang Excel
+
+MT_Mo(*) {
+    global MT_Gui, MT_O
+    if !CT_Do.Length
+        return
+    if MT_Gui
+        try MT_Gui.Destroy()
+    chu := MT_LayTuMChart()
+    g := Gui("+AlwaysOnTop", "Tính thông số · mẫu " CT_Ten)
+    MT_Gui := g, o := {}, MT_O := o
+    g.SetFont("s10", "Segoe UI")
+    o.nhac := g.Add("Text", "w640 r2", "")
+    o.bang := g.Add("Edit", "xm w640 r9 +HScroll -Wrap WantTab T48", chu)
+    g.Add("Text", "xm y+10", "«" CT_Do[1] "» (đoạn đo đầu tiên) là NONAME số:")
+    o.so := g.Add("Edit", "x+6 yp-3 w60 Number", "")
+    o.bao := g.Add("Text", "xm w640 r2 cRed", "")
+    o.kq := g.Add("ListView", "xm w640 r10 Grid NoSortHdr", ["Tên dòng"])
+    g.Add("Button", "xm w150", "Lấy lại từ MChart").OnEvent("Click", (*) => MT_NhanBang(MT_LayTuMChart()))
+    g.Add("Button", "x+8 w200", "Chép kết quả (dán vào Excel)").OnEvent("Click", MT_Chep)
+    g.Add("Button", "x+8 w90", "Đóng").OnEvent("Click", (*) => MT_DongLai())
+    o.bang.OnEvent("Change", (*) => MT_Tinh(true))
+    o.so.OnEvent("Change", (*) => MT_Tinh())
+    g.OnEvent("Close", (*) => MT_DongLai()), g.OnEvent("Escape", (*) => MT_DongLai())
+    OnClipboardChange(MT_ClipDoi)            ; anh chép bảng trong MChart là hộp tự nhận
+    MT_Tinh(true)
+    g.Show()
+}
+
+MT_DongLai() {
+    global MT_Gui
+    OnClipboardChange(MT_ClipDoi, 0)
+    try MT_Gui.Destroy()
+    MT_Gui := 0
+}
+
+MT_ClipDoi(loai) {
+    if (loai = 1 && MT_Gui)
+        try MT_NhanBang(A_Clipboard)
+}
+
+; chỉ nhận chữ trông giống bảng đo, còn lại bỏ qua
+MT_NhanBang(chu) {
+    if (!MT_Gui || !MT_DocBang(chu).dong.Length)
+        return
+    MT_O.bang.Value := StrReplace(StrReplace(chu, "`r"), "`n", "`r`n")
+    MT_Tinh(true)
+}
+
+; thử chép cả bảng của MChart: gửi lệnh Select All + Copy (mã chuẩn của MFC, không sửa gì trong bảng).
+; Không được thì trả về "" và clipboard trở lại như cũ.
+MT_LayTuMChart() {
+    if !(h := CT_CuaSoMChart())
+        return ""
+    cu := ClipboardAll(), chu := ""
+    A_Clipboard := ""
+    try {
+        SendMessageTimeout_(h, 0x111, 0xE12A)     ; ID_EDIT_SELECT_ALL
+        SendMessageTimeout_(h, 0x111, 0xE122)     ; ID_EDIT_COPY
+        if ClipWait(0.6)
+            chu := A_Clipboard
+    }
+    if MT_DocBang(chu).dong.Length
+        return chu
+    A_Clipboard := cu
+    return ""
+}
+
+SendMessageTimeout_(h, msg, w) => DllCall("SendMessageTimeoutW", "Ptr", h, "UInt", msg, "Ptr", w, "Ptr", 0, "UInt", 2, "UInt", 1500, "Ptr*", 0)
+
+; "12 3/16", "3/16", "12-3/16", "12.5", "12,5", "-1 1/2" → số; không phải số → ""
+MT_So(t, &phanSo) {
+    t := Trim(RegExReplace(t, "[\x{A0}\x{22}\x{2033}\s]+", " "))
+    if RegExMatch(t, "^-?\d+([.,]\d+)?$")
+        return Number(StrReplace(t, ",", "."))
+    if (RegExMatch(t, "^(-?)(?:(\d+)[ \-])?(\d+)/(\d+)$", &m) && Integer(m[4])) {
+        phanSo := true
+        v := (m[2] = "" ? 0 : Integer(m[2])) + Integer(m[3]) / Integer(m[4])
+        return m[1] = "-" ? -v : v
+    }
+    return ""
+}
+
+; đọc bảng chép từ MChart / Excel. Trả về {size: [...], dong: [{ten, gt: [...]}], phanSo}
+MT_DocBang(chu) {
+    kq := {size: [], dong: [], phanSo: false}
+    cot := 0, ps := false
+    for d in StrSplit(chu, "`n", "`r") {
+        o := StrSplit(d, "`t")
+        if (o.Length < 2)
+            continue
+        if !cot {
+            for i, t in o
+                if (Trim(t) = "Name") {
+                    cot := i
+                    loop o.Length - i
+                        if (Trim(o[i + A_Index]) != "")
+                            kq.size.Push(Trim(o[i + A_Index]))
+                    break
+                }
+            if cot
+                continue
+        }
+        ; bảng không có dòng tiêu đề: cột tên là ô NONAME_n
+        c := cot
+        if !c {
+            for i, t in o
+                if RegExMatch(Trim(t), "i)^NONAME[_ ]?\d+$") {
+                    c := i
+                    break
+                }
+        }
+        if (!c || c > o.Length || Trim(o[c]) = "")
+            continue
+        gt := [], coSo := false
+        loop o.Length - c {
+            v := MT_So(o[c + A_Index], &ps)
+            gt.Push(v), coSo := coSo || v != ""
+        }
+        if coSo
+            kq.dong.Push({ten: Trim(o[c]), gt: gt})
+    }
+    if !kq.size.Length {
+        n := 0
+        for x in kq.dong
+            n := Max(n, x.gt.Length)
+        loop n
+            kq.size.Push("Size " A_Index)
+    }
+    kq.phanSo := ps
+    return kq
+}
+
+; tính một dòng của mẫu; giaTri[stt] = số đo của chỗ đo thứ stt. Thiếu số đo hoặc chia cho 0 → ""
+MT_TinhDong(phan, giaTri) {
+    i := 1
+    dau := (c) => i <= phan.Length && phan[i].loai = "dau" && phan[i].chu = c
+    tong() {
+        v := tich()
+        while (dau("+") || dau("-")) {
+            c := phan[i].chu, i++, w := tich()
+            v := (v = "" || w = "") ? "" : c = "+" ? v + w : v - w
+        }
+        return v
+    }
+    tich() {
+        v := le()
+        while (dau("*") || dau("/")) {
+            c := phan[i].chu, i++, w := le()
+            v := (v = "" || w = "" || (c = "/" && w = 0)) ? "" : c = "*" ? v * w : v / w
+        }
+        return v
+    }
+    le() {
+        q := phan[i], i++
+        if (q.loai = "dau") {        ; dấu (
+            v := tong(), i++
+            return v
+        }
+        return q.loai = "so" ? Number(q.chu) : giaTri[q.stt]
+    }
+    return tong()
+}
+
+; in kết quả: bảng inch phân số thì làm tròn tới 1/32, còn lại 2 số lẻ
+MT_In(v, phanSo) {
+    if (v = "")
+        return "?"
+    if !phanSo
+        return RegExReplace(RegExReplace(Format("{:.2f}", v), "0+$"), "\.$")
+    n := Round(Abs(v) * 32), am := v < 0 && n ? "-" : ""
+    nguyen := n // 32, tu := Mod(n, 32), mau := 32
+    while (tu && Mod(tu, 2) = 0)
+        tu //= 2, mau //= 2
+    return am (!tu ? nguyen : (nguyen ? nguyen " " : "") tu "/" mau)
+}
+
+; bangMoi = true: bảng vừa đổi → đoán lại số NONAME của đoạn đầu
+MT_Tinh(bangMoi := false) {
+    global MT_Dan
+    static dangDat := false
+    if (!MT_Gui || dangDat)
+        return
+    o := MT_O, n := CT_Do.Length, b := MT_DocBang(o.bang.Value)
+    MT_Dan := ""
+    theoSo := Map(), theoTen := Map(), lon := 0
+    for x in b.dong {
+        if RegExMatch(x.ten, "i)^NONAME[_ ]?(\d+)$", &m)
+            theoSo[Integer(m[1])] := x, lon := Max(lon, Integer(m[1]))
+        else
+            theoTen[BoDau(x.ten)] := x
+    }
+    if (bangMoi && lon) {
+        dangDat := true, o.so.Value := lon >= n ? lon - n + 1 : 1, dangDat := false
+    }
+    o.nhac.Text := b.dong.Length ? "Đọc được " b.dong.Length " dòng, " b.size.Length " size. Sửa số ngay trong ô dưới cũng được, kết quả tự tính lại."
+        : "Chưa có bảng đo. Trong MChart anh bôi đen cả bảng (cả hàng tên size) rồi bấm Ctrl+C, hộp này tự nhận.`nHoặc gõ tay, các ô cách nhau bằng phím Tab: NONAME_1  12 3/8  12 7/8"
+    so := o.so.Value = "" ? 1 : Integer(o.so.Value)
+    dung := [], thieu := ""
+    for i, t in CT_Do {
+        x := theoTen.Has(BoDau(t)) ? theoTen[BoDau(t)] : theoSo.Has(so + i - 1) ? theoSo[so + i - 1] : 0
+        dung.Push(x)
+        if !x
+            thieu .= (thieu = "" ? "" : ", ") t " (NONAME_" so + i - 1 ")"
+    }
+    o.bao.Text := b.dong.Length && thieu != "" ? "Bảng thiếu: " thieu : ""
+    lv := o.kq
+    lv.Opt("-Redraw"), lv.Delete()
+    while (lv.GetCount("Col") > 1)
+        lv.DeleteCol(2)
+    lv.ModifyCol(1, 130)
+    dan := "Tên dòng"
+    for t in b.size
+        lv.InsertCol(A_Index + 1, 72, t), dan .= "`t" t
+    if b.dong.Length
+        for d in CT_Dong {
+            hang := [d.ten]
+            loop b.size.Length {
+                k := A_Index, gt := []
+                for x in dung
+                    gt.Push(x && k <= x.gt.Length ? x.gt[k] : "")
+                hang.Push(MT_In(MT_TinhDong(d.phan, gt), b.phanSo))
+            }
+            lv.Add(, hang*)
+            dan .= "`r`n"
+            for t in hang
+                dan .= (A_Index = 1 ? "" : "`t") t
+        }
+    lv.Opt("+Redraw")
+    if b.dong.Length
+        MT_Dan := dan
+}
+
+MT_Chep(*) {
+    if (MT_Dan = "") {
+        MT_O.bao.Text := "Chưa có kết quả để chép."
+        return
+    }
+    OnClipboardChange(MT_ClipDoi, 0)         ; đừng tự nhận lại kết quả của chính mình
+    A_Clipboard := MT_Dan
+    SetTimer(() => (MT_Gui ? OnClipboardChange(MT_ClipDoi) : 0), -500)
+    BaoTip("Đã chép kết quả. Mở Excel bấm Ctrl+V.")
 }
 
 CT_BatLenhDo(*) {
@@ -393,11 +703,9 @@ CT_Tao(*) {
     if !n
         return
     CT_Gui.Opt("+OwnDialogs")         ; hộp hỏi nằm trên bảng nhắc, không bị che
-    o := CT_TimMChart()
-    if !o {
-        MsgBox("Không tìm thấy ô Formula Editor (nút Create) của MChart.`n`nAnh mở MChart và bật Formula Editor (như lúc anh tự gõ công thức), rồi bấm lại.`nNếu vẫn lỗi, bấm «Dò ô MChart» và gửi file do-mchart.txt cho em.", "Đo và tính MChart", "Icon! 0x40000")
+    o := CT_SanSangMChart()
+    if !o
         return
-    }
     ; đoán số của đoạn đầu: n đoạn vừa đo là n dòng NONAME cuối cùng trong bảng
     CT_Bao("Đang đọc bảng MChart…")
     try CT_Gui.Hide()                 ; bảng nhắc có thể đang che MChart
