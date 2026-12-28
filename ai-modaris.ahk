@@ -159,7 +159,7 @@ AI_Chay(i) {
         return
     c := TheoMa[AI_Ma[i]]
     gAI.Hide()
-    h := (HwndTruoc && WinExist("ahk_id " HwndTruoc) && InStr(WinGetTitle("ahk_id " HwndTruoc), "Modaris")) ? HwndTruoc : TimModaris()
+    h := (HwndTruoc && WinExist("ahk_id " HwndTruoc) && LaCuaSoChinh(HwndTruoc)) ? HwndTruoc : TimModaris()
     GuiPhim(c, h)
 }
 
