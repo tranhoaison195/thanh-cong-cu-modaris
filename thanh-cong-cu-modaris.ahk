@@ -25,7 +25,7 @@ Persistent
 ; ============================================================
 
 ; ----- Số bản của file này: mỗi lần ra bản mới phải đổi cùng dòng 1 của phien-ban.txt -----
-BAN_DANG_DUNG := "2026122802"
+BAN_DANG_DUNG := "2026122803"
 
 ; ----- Cài đặt (sửa được) -----
 PHIM_MO := "^Space"                , PHIM_MO_DOC := "Ctrl+Space"           ; mở ô tìm lệnh
@@ -364,6 +364,7 @@ OnMessage(0x0203, ChuotXuong)    ; WM_LBUTTONDBLCLK: bấm 2 lần liền cũng 
 OnMessage(0x0200, ChuotDi)       ; WM_MOUSEMOVE: chú thích nút
 OnMessage(0x0232, KeoXong)       ; WM_EXITSIZEMOVE: nhớ vị trí
 SetTimer(TheoDoi, 60)
+SetTimer(DonThanhThua, 3000)
 
 ; ----- Khay hệ thống -----
 A_IconTip := "Thanh công cụ Modaris – bản " BAN_DANG_DUNG "`n(bấm vào đây để hiện lại thanh)"
@@ -775,6 +776,16 @@ DoiCheDoGan(*) {
     BaoTip(GanTrong ? "Thanh đã gắn vào trong cửa sổ Modaris." : "Thanh chuyển sang nổi, bám theo Modaris.")
 }
 
+; cửa sổ chính có tiêu đề kiểu "tên file - ModarisV8R5"; bảng con của Modaris (bảng đo theo size…)
+; có tiêu đề chỉ là "Modaris" nên không tính, nếu không thanh sẽ nhảy sang bảng con
+LaCuaSoChinh(h) {
+    try {
+        t := Trim(WinGetTitle("ahk_id " h))
+        return InStr(t, "Modaris") && t != "Modaris"
+    }
+    return false
+}
+
 TimModaris() {
     global MODARIS_EXE, MODARIS_WIN, MDungCuoi
     tot := 0, dt := 0
@@ -791,7 +802,7 @@ TimModaris() {
     }
     ; có nhiều cửa sổ Modaris (vd. mở 2 lần): ưu tiên cửa sổ đang dùng, rồi cửa sổ dùng gần nhất
     a := WinExist("A")
-    if (a && WinExist(MODARIS_WIN " ahk_id " a) && InStr(WinGetTitle("ahk_id " a), "Modaris") && (WinGetPos(, , &aw, , "ahk_id " a), aw > 600)) {
+    if (a && WinExist(MODARIS_WIN " ahk_id " a) && LaCuaSoChinh(a) && (WinGetPos(, , &aw, , "ahk_id " a), aw > 600)) {
         MDungCuoi := a
         return a
     }
@@ -800,7 +811,7 @@ TimModaris() {
     for h in WinGetList(MODARIS_WIN) {
         try {
             ; chỉ nhận cửa sổ chính đang hiện (tiêu đề có "Modaris"), bỏ qua MChart, hộp thoại, cửa sổ ẩn
-            if !DllCall("IsWindowVisible", "Ptr", h) || !InStr(WinGetTitle("ahk_id " h), "Modaris")
+            if !DllCall("IsWindowVisible", "Ptr", h) || !LaCuaSoChinh(h)
                 continue
             if (WinGetMinMax("ahk_id " h) = -1) {
                 if !tot
@@ -1219,7 +1230,7 @@ DungMenu() {
 MoBang(tuThanh := false) {
     global HwndTruoc
     a := WinExist("A")
-    HwndTruoc := (a && WinGetProcessName("ahk_id " a) = MODARIS_EXE) ? a : HwndM
+    HwndTruoc := (a && WinGetProcessName("ahk_id " a) = MODARIS_EXE && WinGetTitle("ahk_id " a) != "Modaris") ? a : HwndM
     if NapDuLieu(true)
         DocGhim(), DungMenu(), DungThanh()
     oTim.Value := ""
@@ -2004,6 +2015,30 @@ TatBanKhac() {
             if (InStr(cl, "thanh-cong-cu-modaris.ahk") || InStr(cl, "ThanhCongCuModaris.exe")) {
                 Ghi("tắt bản thanh công cụ khác đang chạy: PID " p.ProcessId "  " cl)
                 try ProcessClose(p.ProcessId)
+            }
+        }
+    }
+}
+
+; đang chạy mà vẫn thấy thanh công cụ thứ hai thì dẹp, chỉ giữ thanh này
+DonThanhThua() {
+    static daBao := false
+    if !ConCuaSo()
+        return
+    for h in WinGetList("Thanh công cụ Modaris ahk_class AutoHotkeyGUI") {
+        try {
+            if (h = gT.Hwnd || WinGetTitle("ahk_id " h) != "Thanh công cụ Modaris")
+                continue
+            pid := WinGetPID("ahk_id " h)
+            Ghi("thấy thanh thừa: PID " pid)
+            if (pid = DllCall("GetCurrentProcessId")) {
+                DllCall("DestroyWindow", "Ptr", h)
+                continue
+            }
+            ProcessClose(pid)
+            if (ProcessWaitClose(pid, 1) && !daBao) {
+                daBao := true
+                BaoTip("Đang có hai thanh công cụ cùng chạy mà em không tắt được thanh kia.`nBấm chuột phải vào chữ H còn lại ở khay, chọn Exit.")
             }
         }
     }
