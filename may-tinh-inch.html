@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Máy tính inch</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171c24);--ink:light-dark(#141a22,#eef2f6);--san:light-dark(#9b9eac,#4a4d5a);--sang:#ffc233}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--san);color:var(--ink);font:15px/1.45 "Segoe UI",sans-serif;overflow-x:clip}
+.san{padding:24px max(3vw,12px)}p{margin:0;max-width:70ch}.mut{font-size:13px;color:#4c5766}[hidden]{display:none!important}
+button,input,select{font:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--sang);outline-offset:1px}
+/* một cửa sổ nhỏ: thanh trên có tên, đơn vị; hàng dưới là các công cụ */
+.cs{width:460px;max-width:100%;margin:auto;background:#fff;color:#141a22;border-radius:8px;overflow:hidden;box-shadow:0 10px 26px #0006}.cs.rong{width:740px}
+.dinh{background:#1e2a36;color:#fff;padding:8px 10px 0}.dong1{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font-size:16px;line-height:1.2;margin:0}
+.dv{display:flex;border:1px solid #4a5d72;border-radius:5px;overflow:hidden}.dv button{border:0;border-right:1px solid #4a5d72;background:none;color:#c3cfdb;font-size:13px;min-height:30px;padding:2px 9px}.dv button:last-child{border:0}.dv [aria-pressed=true]{background:#fff;color:#141a22;font-weight:700}
+.tab{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px}.tab button{flex:1 1 auto;border:0;background:none;color:#c3cfdb;font-size:13px;min-height:32px;padding:2px 6px;border-bottom:3px solid transparent;white-space:nowrap}.tab [aria-selected=true]{color:var(--sang);border-color:var(--sang);font-weight:700}
+.may{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.trai{padding:10px;background:#1e2a36;color:#fff}.phai{padding:10px;display:flex;flex-direction:column}
+.man{background:#0f1820;border-radius:5px;padding:7px 10px;text-align:right;min-height:88px;font-variant-numeric:tabular-nums}
+#pt{font-size:15px;min-height:22px;overflow-wrap:anywhere;color:#c3cfdb}#kq{font-size:27px;font-weight:700;line-height:1.15;color:var(--sang);min-height:31px}#phu{font-size:13px;color:#c3cfdb;min-height:19px}
+.phim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}.phim button{min-height:34px;border-radius:5px;border:1px solid #4a5d72;background:#2f4052;color:#fff;font-size:16px;padding:0}.phim .p{background:#00536b;border-color:#1b7a95}.phim .b{background:var(--sang);border-color:var(--sang);color:#1b1400;font-weight:700}.phim button.an,.phim button:active{filter:brightness(1.25)}
+h2{font-size:14px;margin:0 0 2px}#ls{list-style:none;margin:0;padding:0;flex:1;font-size:13px;max-height:196px;overflow-y:auto}
+#ls button{width:100%;min-height:30px;display:flex;justify-content:space-between;gap:8px;background:none;border:0;border-bottom:1px solid #dde2e8;color:inherit;text-align:left;align-items:center;font-variant-numeric:tabular-nums;padding:2px 0}#ls b{white-space:nowrap;font-size:14px}
+.duoi{display:flex;gap:5px;margin-top:6px}.duoi button{flex:1}.duoi button,.to button{background:#fff;color:#141a22;border:1px solid #b9c2cc;border-radius:5px;min-height:32px;font-size:13px;padding:2px 10px}#bao{font-size:13px;min-height:19px}
+.to{padding:12px}.to label{display:block;font-size:13px}.to input,.to select{width:100%;min-height:32px;padding:2px 6px;border:1px solid #b9c2cc;border-radius:4px;background:#fff;color:#141a22;font-variant-numeric:tabular-nums}.to input.sai{border-color:#c1121f;background:#ffecec}
+.luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px;margin:6px 0 10px;align-items:start}.scroll{overflow-x:auto;margin-top:8px}
+.to table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.to th,.to td{padding:2px 3px;text-align:center;white-space:nowrap;border-bottom:1px solid #dde2e8;height:34px}.to th{font-size:13px;background:#eceff3}.to td input,.to th input{min-width:54px;text-align:center}.to .name{text-align:left}.to .name input{min-width:92px;text-align:left}.to th input{background:none;border-color:transparent;font-weight:700}
+.tong td{font-weight:700;background:#fff3cf}.dat{color:#0b6b3a;font-weight:700}.lech{color:#c1121f;font-weight:700}.to .bo{padding:0 8px;min-height:28px;border:0;background:none}.hang{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.ds{display:flex;align-items:center;gap:6px}.ds label{white-space:nowrap;flex:none}.ds input{width:70px}
+.luoi .hop2{grid-column:span 2}.lon{font-size:20px;font-weight:700;line-height:1.2;color:#00536b}.hop2{background:#eef3f6;border-radius:5px;padding:7px 10px}
+.nep{position:relative;height:38px;margin:10px 0 0;background:#00536b;border-radius:3px}.nep i{position:absolute;top:12px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--sang);border:2px solid #fff}
+.duoicung{width:460px;max-width:100%;margin:12px auto 0;font-size:14px;color:#10151c}:root[data-theme=dark] .duoicung{color:#eef2f6}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .duoicung{color:#eef2f6}}
+@media(max-width:430px){.may{grid-template-columns:minmax(0,1fr)}.phim button{min-height:42px}.dv button,.tab button,.duoi button,.to button,#ls button{min-height:38px}.to input,.to select{font-size:16px;min-height:38px}}
+.app .san{padding:0}.app .cs,.app .cs.rong{width:100%;border-radius:0;box-shadow:none}.app h1,.app .duoicung{display:none}.app .dv{flex:1}.app .dv button{flex:1}.app body{background:#fff}
+</style></head><body>
+<section class="san"><div class="cs" id="cs">
+<div class="dinh"><div class="dong1"><h1>Máy tính inch</h1><div class="dv" role="group" aria-label="Đơn vị"><button id="d-i">Inch 16</button><button id="d-j">Inch 32</button><button id="d-d">Inch 10</button><button id="d-c">cm</button></div></div>
+<div class="tab" role="tablist" id="tab"></div></div>
+<div class="may" id="t0">
+<div class="trai"><div class="man" aria-live="polite"><div id="pt"></div><div id="kq"></div><div id="phu"></div></div>
+<div class="phim" id="phim"></div></div>
+<div class="phai"><h2>Vừa tính</h2><ul id="ls"></ul><div id="bao" role="status"></div>
+<div class="duoi"><button id="chep">Chép</button><button id="xoa">Xóa</button></div><p class="mut">Bấm một dòng để dùng lại. Bàn phím: Enter ra kết quả, Esc xóa, D chia đôi.</p></div>
+</div>
+<div class="to" id="t1" hidden></div><div class="to" id="t2" hidden></div><div class="to" id="t3" hidden></div><div class="to" id="t4" hidden></div></div>
+<p class="duoicung">Bấm chuột vào máy tính một lần rồi gõ bằng bàn phím, dấu chấm là ra dấu ". Cùng gõ 12"5: Inch 16 hiểu là 12 5/16, Inch 32 là 12 5/32, Inch 10 là 12,5. Số có sẵn là số mẫu, số anh gõ được nhớ cho lần sau.</p>
+</section>
+<script>
+{
+const $=i=>document.getElementById(i);
+const APP=location.search==='?app';   // mở từ nút Σ của thanh Modaris: máy tính phủ kín cửa sổ, chưa có số mẫu
+let st={u:'i',e:'12"6+12"5',xong:false,ls:[{e:'(11"14+13"5)/2',v:12.59375,u:'i'}],t:0,
+ sz:['XS','S','M','L','XL','XXL'],
+ g:{doi:0,ds:[{t:'Đoạn 1',o:['11"6','11"14','12"6','13"','13"12','14"10']},{t:'Đoạn 2',o:['13"11','13"5','12"5','11"15','11"14','12"2']}],tp:['25"','25"4','24"12','25"','25"8','27"2'],ds2:'0"4'},
+ n:{goc:2,ds:[{t:'Ngực',a:'20"',b:'0"8'},{t:'Eo',a:'18"4',b:'0"8'},{t:'Dài áo',a:'28"',b:'0"4'}]},
+ c:{d:'28"',dp:'3',n:'20"',np:'2'},
+ k:{l:'24"',n:'7',a:'0"8',b:'1"'}};
+if(APP){document.documentElement.classList.add('app');document.title='Máy tính inch – Modaris';st.e='';st.ls=[];const T=()=>st.sz.map(()=>'');
+ st.g.ds=[1,2].map(i=>({t:'Đoạn '+i,o:T()}));st.g.tp=T();st.n.ds.forEach(d=>{d.a='';d.b=''});st.c={d:'',dp:'',n:'',np:''};st.k={l:'',n:'',a:'',b:''}}
+// cửa sổ riêng thì co giãn vừa khít phần đang mở
+let hen=0;const vua=(lan=4)=>{if(!APP)return;clearTimeout(hen);const w=(st.t===1||st.t===2?740:460)+outerWidth-innerWidth,h=$('cs').offsetHeight+outerHeight-innerHeight,cao=Math.min(h,screen.availHeight);
+ document.documentElement.style.overflowY=h>cao?'auto':'hidden';
+ if(Math.abs(cao-outerHeight)>1||Math.abs(w-outerWidth)>1)resizeTo(w,cao);if(lan)hen=setTimeout(vua,120,lan-1)};   // đổi bề ngang thì chữ xuống dòng khác đi, nên đo lại vài lần
+const luu=()=>{try{localStorage.setItem('may-tinh-inch',JSON.stringify(st))}catch{}};
+const TAB=['Máy tính','Cộng theo size','Nhảy size','Độ co vải','Chia nút, ly'];
+const PHIM=['C','(',')','⌫','7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+','÷2'];
+const DOI={'÷':'/','×':'*','−':'-'},HIEN={'/':' ÷ ','*':' × ','-':' − ','+':' + '};
+const hien=e=>e.replace(/[-+*/]/g,c=>HIEN[c]);
+// đơn vị: i = inch phần 16, j = inch phần 32, d = inch phần 10, c = cm
+const M={i:16,j:32,d:10},TEN={i:'16',j:'32',d:'10',c:'cm'};
+// số → chữ. Inch in kiểu Modaris, làm tròn tới nửa phần; lẻ nửa phần thì thêm ½
+const inch=(v,u)=>{const m=M[u],am=v<0?'−':'',n=Math.round(+(Math.abs(v)*m*2).toFixed(6)),a=Math.floor(n/m/2),s=Math.floor(n%(m*2)/2);return am+a+'"'+(s||n%2?s:'')+(n%2?'½':'')};
+const phan=(v,u)=>{if(u==='d')return cm(v);const am=v<0?'−':'';let m=M[u]*2,n=Math.round(Math.abs(v)*m),a=Math.floor(n/m),t=n%m;while(t&&t%2===0){t/=2;m/=2}return am+(t?(a?a+' ':'')+t+'/'+m:a)};
+const cm=v=>String(+v.toFixed(2)).replace('.',',').replace('-','−');
+const chu=(v,u)=>u==='c'?cm(v):inch(v,u);
+const sang=(v,tu,den)=>tu==='c'&&den!=='c'?v/2.54:tu!=='c'&&den==='c'?v*2.54:v;
+// tính một biểu thức; sai thì ném lỗi bằng lời
+function tinh(s,u){let i=0;
+ const tong=()=>{let v=tich();while(s[i]==='+'||s[i]==='-'){const c=s[i++],w=tich();v=c==='+'?v+w:v-w}return v};
+ const tich=()=>{let v=le();while(s[i]==='*'||s[i]==='/'){const c=s[i++],w=le();if(c==='/'&&w===0)throw'Không chia được cho 0';v=c==='*'?v*w:v/w}return v};
+ const le=()=>{if(s[i]==='-'){i++;return-le()}if(s[i]==='('){i++;const v=tong();if(s[i]!==')')throw'Thiếu dấu )';i++;return v}
+  const m=/^(\d+)(?:(["]|\.)(\d*)(½?))?/.exec(s.slice(i));if(!m)throw'Phép tính chưa xong';i+=m[0].length;
+  if(m[2]==='"'){const t=+(m[3]||0)+(m[4]?.5:0);if(u==='c'||t>=M[u])throw'Sau dấu " chỉ từ 0 đến '+(M[u]-1);return+m[1]+t/M[u]}return+(m[1]+(m[2]?'.'+(m[3]||0):''))};
+ const v=tong();if(i<s.length)throw'Phép tính chưa đúng';return v}
+const vao=v=>st.u==='c'?String(+v.toFixed(2)):inch(v,st.u).replace('−','-');      // kết quả → chữ để tính tiếp
+const daySo=()=>/[\d".½]*$/.exec(st.e)[0];
+function bam(k){k=DOI[k]||k;bao('');
+ if(k==='C'){st.e='';st.xong=false}
+ else if(k==='⌫'){st.e=st.xong?'':st.e.slice(0,-1);st.xong=false}
+ else if(k==='='||k==='÷2'){if(!st.e)return;try{const e=k==='='?st.e:/^\(.*\)$|^[\d".½]+$/.test(st.e)?st.e+'/2':'('+st.e+')/2',v=tinh(e,st.u);if(/[-+*/]/.test(e))st.ls.unshift({e,v,u:st.u});st.ls=st.ls.slice(0,8);st.e=vao(v);st.cu=e;st.v=v;st.xong=true}catch{}}
+ else{if(st.xong){if(!/[-+*/]/.test(k))st.e='';st.xong=false}
+  const s=daySo();
+  if(k==='.'){const d=st.u==='c'?'.':'"';if(!s)st.e+='0'+d;else if(!/[".]/.test(s))st.e+=d}
+  else if(/[-+*/]/.test(k)){if(!st.e&&k!=='-')return;st.e=st.e.replace(/[-+*/]$/,'')+k}
+  else if(/\d/.test(k)){if(!/½$/.test(s))st.e+=k}
+  else st.e+=k}
+ ve()}
+const bao=t=>$('bao').textContent=t;
+function ve(){$('phim').querySelector('[data-k="."]').textContent=st.u==='c'?'.':'"';for(const u in TEN)$('d-'+u).setAttribute('aria-pressed',st.u===u);
+ let v=null,l='';if(st.e)try{v=st.xong?st.v:tinh(st.e.replace(/[-+*/(]+$/,''),st.u)}catch(x){l=typeof x==='string'?x:''}
+ $('pt').textContent=st.xong?hien(st.cu)+' =':hien(st.e)||'0';$('kq').textContent=v===null?'':chu(v,st.u);
+ $('phu').textContent=v===null?l:st.u==='c'?'bằng '+inch(v/2.54,'i')+' ('+phan(v/2.54,'i')+' inch)':phan(v,st.u)+' inch, bằng '+cm(v*2.54)+' cm';
+ $('ls').replaceChildren(...st.ls.map((x,i)=>{const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span'),k=document.createElement('b');s.textContent=hien(x.e);k.textContent=chu(x.v,x.u)+(x.u==='c'?' cm':x.u==='i'?'':' /'+TEN[x.u]);b.append(s,k);b.onclick=()=>{let w=sang(x.v,x.u,st.u);const t=w<0?'('+chu(w,st.u).replace('−','-').replace(',','.')+')':chu(w,st.u).replace(',','.');if(st.xong||!/[-+*/(]$/.test(st.e))st.e='';st.xong=false;st.e+=t;ve()};li.append(b);return li}));
+ if(!st.ls.length)$('ls').textContent='Chưa có phép nào.';$('phim').lastChild.style.gridColumn='1/-1';luu()}
+$('phim').innerHTML=PHIM.map(k=>`<button data-k="${k}" class="${/^[÷×−+]/.test(k)?'p':k==='='?'b':''}">${k==='÷2'?'Chia đôi':k}</button>`).join('');
+$('phim').onclick=e=>{const b=e.target.closest('button');if(b)bam(b.dataset.k)};
+for(const u in TEN)$('d-'+u).onclick=()=>{if(st.u===u)return;let v=null;try{v=st.xong?st.v:tinh(st.e.replace(/[-+*/(]+$/,''),st.u)}catch{}
+ const cu=st.u;doiDonVi(u);st.xong=false;st.e='';if(v!==null){st.cu=st.e;st.v=sang(v,cu,u);st.e=vao(st.v);st.cu=st.e;st.xong=true}bao('');ve();veTo()};
+// bàn phím: số, + - * / ( ), Enter, Backspace, Esc, D = chia đôi. Bộ gõ tiếng Việt che mất phím thì đọc theo vị trí phím. Phím số bên phải chạy cả khi tắt NumLock.
+const PH={Enter:'=',Backspace:'⌫',Escape:'C',Delete:'C',',':'.','"':'.',"'":'.',' ':'.',x:'*',X:'*',':':'/',d:'÷2',D:'÷2'},VT={NumpadAdd:'+',NumpadSubtract:'-',NumpadMultiply:'*',NumpadDivide:'/',NumpadDecimal:'.',NumpadEnter:'=',Minus:'-',Slash:'/',Period:'.',Comma:'.',Enter:'=',Backspace:'⌫'};
+addEventListener('keydown',e=>{if(st.t||e.ctrlKey||e.metaKey||e.altKey||(e.key==='Tab'))return;
+ let k=PH[e.key]||e.key;if(/^Numpad/.test(e.code)||k==='Process'||k==='Unidentified'||k==='Dead')k=VT[e.code]||(/^(?:Digit|Numpad)(\d)$/.exec(e.code)||[])[1]||'';
+ if((e.key==='Enter'||e.key===' ')&&e.target.tagName==='BUTTON'&&!e.target.dataset.k)return;
+ if(!/^([\d.=⌫C()+\-*/]|÷2)$/.test(k))return;e.preventDefault();bam(k);
+ const n=[...$('phim').children].find(b=>(DOI[b.dataset.k]||b.dataset.k)===k);if(n){n.classList.add('an');setTimeout(()=>n.classList.remove('an'),120)}});
+// bấm chuột xong thì nhả nút ra, để Enter luôn là dấu =
+addEventListener('click',e=>{if(e.detail&&!st.t&&document.activeElement?.tagName==='BUTTON')document.activeElement.blur()});
+$('chep').onclick=async()=>{const t=$('kq').textContent;if(!t)return bao('Chưa có kết quả.');try{await navigator.clipboard.writeText(t);bao('Đã chép '+t)}catch{bao('Trình duyệt không cho chép.')}};
+$('xoa').onclick=()=>{st.ls=[];ve()};
+
+// ===== các công cụ khác =====
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// chữ trong ô → số, null nếu trống, NaN nếu sai
+const doc=t=>{t=String(t).trim();if(!t)return null;const am=/^[-−]/.test(t);t=t.replace(/^[-−]/,'');
+ if(st.u==='c')return/^\d+([.,]\d*)?$/.test(t)?(am?-1:1)*t.replace(',','.'):NaN;
+ const m=/^(\d+)(?:["\s](\d*)(½?))?$/.exec(t);if(!m||+(m[2]||0)>=M[st.u])return NaN;return(am?-1:1)*(+m[1]+(+(m[2]||0)+(m[3]?.5:0))/M[st.u])};
+const pt=t=>{t=String(t).trim().replace(',','.');return/^\d+(\.\d+)?$/.test(t)&&+t<100?+t:NaN};
+const coSo=v=>v!==null&&!isNaN(v),ra=v=>coSo(v)?chu(v,st.u):'–';
+const lay=d=>d.split('.').reduce((o,k)=>o[k],st),dat=(d,v)=>{const k=d.split('.'),c=k.pop();k.reduce((o,x)=>o[x],st)[c]=v};
+// d: đường dẫn trong st; k: s = số đo, p = phần trăm, n = số nguyên, t = chữ
+const o=(d,k,nhan)=>`<input id="i-${d.replace(/\./g,'-')}" data-d="${d}" data-k="${k}" value="${esc(lay(d))}" aria-label="${esc(nhan)}" autocomplete="off"${k==='t'?'':' inputmode="decimal"'}>`;
+const oN=(d,k,nhan)=>`<div><label for="i-${d.replace(/\./g,'-')}">${nhan}</label>${o(d,k,nhan)}</div>`;
+// đổi đơn vị cho mọi ô. Nhớ giá trị gốc của ô để đổi qua đổi lại không bị lệch vì làm tròn.
+const GOC=new WeakMap();
+function doiDonVi(u){const cu=st.u,cho=[];
+ const them=(x,k)=>{const g=GOC.get(x)?.[k],v=g&&g.t===x[k]?g.v:sang(doc(x[k]),cu,'i');if(coSo(doc(x[k])))cho.push([x,k,v])};
+ st.g.ds.forEach(d=>d.o.forEach((_,i)=>them(d.o,i)));st.g.tp.forEach((_,i)=>them(st.g.tp,i));them(st.g,'ds2');st.n.ds.forEach(d=>{them(d,'a');them(d,'b')});them(st.c,'d');them(st.c,'n');them(st.k,'l');them(st.k,'a');them(st.k,'b');
+ st.u=u;for(const[x,k,v]of cho){x[k]=chu(sang(v,'i',u),u).replace('−','-');if(!GOC.has(x))GOC.set(x,{});GOC.get(x)[k]={t:x[k],v}}}
+function veTo(){const S=st.sz;
+ $('tab').innerHTML=TAB.map((t,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===st.t}" aria-controls="t${i}" data-t="${i}">${t}</button>`).join('');
+ for(let i=0;i<5;i++)$('t'+i).hidden=i!==st.t;$('cs').classList.toggle('rong',st.t===1||st.t===2);
+ const dau=S.map((_,i)=>`<th>${o('sz.'+i,'t','Tên size '+(i+1))}</th>`).join('');
+ $('t1').innerHTML=`<p>Gõ số đo từng đoạn, máy cộng cho mọi size và so với thông số. Bấm Enter để sang ô kế, hết hàng thì tự thêm đoạn mới. Dán được cả vùng số từ Excel.</p><div class="scroll"><table><thead><tr><th class="name">Đoạn đo</th>${dau}<th></th></tr></thead><tbody>
+ ${st.g.ds.map((d,r)=>`<tr><td class="name">${o(`g.ds.${r}.t`,'t','Tên đoạn')}</td>${S.map((z,i)=>`<td>${o(`g.ds.${r}.o.${i}`,'s',d.t+' size '+z)}</td>`).join('')}<td><button class="bo" data-bo="g.${r}" aria-label="Bỏ ${esc(d.t)}">✕</button></td></tr>`).join('')}
+ <tr class="tong"><td class="name" id="g-nhan"></td>${S.map((_,i)=>`<td id="g-t${i}"></td>`).join('')}<td></td></tr>
+ <tr><td class="name">Thông số yêu cầu</td>${S.map((z,i)=>`<td>${o('g.tp.'+i,'s','Thông số size '+z)}</td>`).join('')}<td></td></tr>
+ <tr><td class="name">Lệch</td>${S.map((_,i)=>`<td id="g-l${i}"></td>`).join('')}<td></td></tr></tbody></table></div>
+ <div class="hang"><button data-lam="them-g">Thêm đoạn</button><button data-lam="doi" aria-pressed="${!!st.g.doi}">${st.g.doi?'Đang chia đôi, bấm để bỏ':'Chia đôi tổng'}</button><div class="ds">${oN('g.ds2','s','Dung sai ±').replace(/^<div>|<\/div>$/g,'')}</div><span id="g-kl" role="status"></span></div>`;
+ $('t2').innerHTML=`<p>Gõ số đo size gốc và bước nhảy, máy ra đủ các size.</p><div class="ds" style="margin-top:6px;max-width:170px"><label for="goc">Size gốc</label><select id="goc">${S.map((z,i)=>`<option value="${i}"${i===st.n.goc?' selected':''}>${esc(z)}</option>`).join('')}</select></div>
+ <div class="scroll" ><table><thead><tr><th class="name">Thông số</th><th>Size gốc</th><th>Bước nhảy</th>${S.map(z=>`<th>${esc(z)}</th>`).join('')}<th></th></tr></thead><tbody>${st.n.ds.map((d,r)=>`<tr><td class="name">${o(`n.ds.${r}.t`,'t','Tên thông số')}</td><td>${o(`n.ds.${r}.a`,'s',d.t+' size gốc')}</td><td>${o(`n.ds.${r}.b`,'s',d.t+' bước nhảy')}</td>${S.map((_,i)=>`<td id="n-${r}-${i}"></td>`).join('')}<td><button class="bo" data-bo="n.${r}" aria-label="Bỏ ${esc(d.t)}">✕</button></td></tr>`).join('')}</tbody></table></div><div class="hang"><button data-lam="them-n">Thêm dòng</button><button data-lam="chep-n">Chép bảng sang Excel</button><span id="n-bao" role="status"></span></div>`;
+ $('t3').innerHTML=`<p>Tính rập cần dài thêm bao nhiêu để sau giặt còn đúng thông số.</p>${[['d','Dọc vải','Dài'],['n','Ngang vải','Rộng']].map(([k,t,c])=>`<h2 style="margin-top:8px">${t}</h2><div class="luoi">${oN('c.'+k,'s',c+' sau giặt')}${oN('c.'+k+'p','p','Độ co (%)')}<div class="hop2"><div class="mut">Rập cần</div><div class="lon" id="c-${k}"></div><div class="mut" id="c-${k}2"></div></div></div>`).join('')}<p class="mut">Cách tính: thành phẩm chia cho (100% trừ độ co).</p>`;
+ $('t4').innerHTML=`<p>Chia đều nút, khuy hoặc ly trên một đoạn.</p><div class="luoi">${oN('k.l','s','Đoạn dài')}${oN('k.n','n','Số nút')}${oN('k.a','s','Nút đầu cách mép')}${oN('k.b','s','Nút cuối cách mép')}</div><div class="hop2"><div class="mut">Khoảng cách giữa hai nút</div><div class="lon" id="k-g"></div><div class="mut" id="k-c"></div></div><div class="nep" id="k-v" aria-hidden="true"></div><div class="scroll"><table><thead><tr id="k-h"></tr></thead><tbody><tr id="k-d"></tr></tbody></table></div>`;
+ tinhTo()}
+function tinhTo(){luu();const S=st.sz,G=st.g;
+ document.querySelectorAll('.to input').forEach(x=>{const v=x.value,k=x.dataset.k;x.classList.toggle('sai',!!v.trim()&&(k==='s'?isNaN(doc(v)):k==='p'?isNaN(pt(v)):k==='n'?!/^\d+$/.test(v.trim()):false))});
+ // cộng theo size
+ $('g-nhan').textContent=G.doi?'Tổng chia đôi':'Tổng';const ds=doc(G.ds2),hu=[];let so=0;
+ S.forEach((z,i)=>{const a=G.ds.map(d=>doc(d.o[i])),v=a.length&&a.every(coSo)?a.reduce((x,y)=>x+y,0)/(G.doi?2:1):null,tp=doc(G.tp[i]),L=$('g-l'+i);
+  $('g-t'+i).textContent=ra(v);L.className='';if(v===null||!coSo(tp)){L.textContent='–';return}so++;
+  const l=v-tp,ok=Math.abs(l)<=(coSo(ds)?Math.abs(ds):0)+1e-6;L.textContent=(l>1e-6?'+':'')+chu(l,st.u)+(ok?' đạt':' lệch');L.className=ok?'dat':'lech';if(!ok)hu.push(z)});
+ $('g-kl').textContent=!so?'':hu.length?'Ngoài dung sai: '+hu.join(', '):'Tất cả size đều đạt';$('g-kl').className=hu.length?'lech':'dat';
+ // nhảy size
+ st.n.ds.forEach((d,r)=>S.forEach((_,i)=>{const a=doc(d.a),b=doc(d.b),e=$(`n-${r}-${i}`);e.textContent=coSo(a)&&coSo(b)?chu(a+(i-st.n.goc)*b,st.u):'–';e.style.fontWeight=i===st.n.goc?700:400}));
+ // độ co
+ for(const k of['d','n']){const v=doc(st.c[k]),p=pt(st.c[k+'p']),ok=coSo(v)&&!isNaN(p),c=ok?v/(1-p/100):null;$('c-'+k).textContent=ra(c);$('c-'+k+'2').textContent=ok?`Thêm ${ra(c-v)}. Nếu giữ nguyên rập, sau giặt còn ${ra(v*(1-p/100))}.`:'Gõ đủ số đo và độ co.'}
+ // chia nút
+ const K=st.k,l=doc(K.l),n=/^\d+$/.test(K.n.trim())?+K.n:0,a=doc(K.a),b=doc(K.b),ok=[l,a,b].every(coSo)&&n>=2&&n<=60&&l-a-b>0,g=ok?(l-a-b)/(n-1):null;
+ $('k-g').textContent=ra(g);$('k-c').textContent=ok?'Vị trí dưới đây tính từ mép đầu.':'Cần từ 2 đến 60 nút, và đoạn phải dài hơn hai khoảng mép cộng lại.';
+ const vt=ok?Array.from({length:n},(_,i)=>a+i*g):[];$('k-v').innerHTML=vt.map(v=>`<i style="left:${v/l*100}%"></i>`).join('');$('k-h').innerHTML=vt.map((_,i)=>`<th>Nút ${i+1}</th>`).join('');$('k-d').innerHTML=vt.map(v=>`<td>${esc(chu(v,st.u))}</td>`).join('');vua()}
+$('tab').onclick=e=>{const b=e.target.closest('[data-t]');if(b){st.t=+b.dataset.t;veTo();$('tab'+st.t).focus()}};
+document.addEventListener('input',e=>{const x=e.target,d=x.dataset.d;if(!d)return;if(x.dataset.k==='s'&&st.u!=='c'&&/[.,']/.test(x.value)){const p=x.selectionStart;x.value=x.value.replace(/[.,']/g,'"');x.setSelectionRange(p,p)}dat(d,x.value);tinhTo()});
+// Enter: sang ô số kế tiếp (hết bảng cộng theo size thì tự thêm đoạn mới); vào ô là chọn sẵn để gõ đè
+document.addEventListener('focusin',e=>{if(e.target.dataset?.d)e.target.select()});
+document.addEventListener('keydown',e=>{const x=e.target;if(e.key!=='Enter'||!x.dataset?.d)return;e.preventDefault();
+ if(x.dataset.d===`g.ds.${st.g.ds.length-1}.o.${st.sz.length-1}`){st.g.ds.push({t:'Đoạn '+(st.g.ds.length+1),o:st.sz.map(()=>'')});veTo();$(`i-g-ds-${st.g.ds.length-1}-o-0`).focus();return}
+ const o=[...document.querySelectorAll('.to:not([hidden]) input:not([data-k=t])')],i=o.indexOf(x);(o[i+1]||o[0])?.focus()});
+document.addEventListener('change',e=>{if(e.target.id==='goc'){st.n.goc=+e.target.value;tinhTo()}else if((e.target.dataset.d||'').startsWith('sz.'))setTimeout(()=>{const f=document.activeElement?.id;veTo();f&&$(f)?.focus()})});
+// dán cả vùng từ Excel vào bảng cộng theo size
+document.addEventListener('paste',e=>{const m=/^g\.(?:ds\.(\d+)\.o|(tp))\.(\d+)$/.exec(e.target.dataset?.d||''),t=e.clipboardData.getData('text');if(!m||!/[\t\n]/.test(t.trim()))return;e.preventDefault();
+ t.trim().split(/\r?\n/).forEach((h,r)=>{let dich;if(m[2]){if(r)return;dich=st.g.tp}else{const k=+m[1]+r;while(st.g.ds.length<=k)st.g.ds.push({t:'Đoạn '+(st.g.ds.length+1),o:st.sz.map(()=>'')});dich=st.g.ds[k].o}h.split('\t').forEach((v,i)=>{const c=+m[3]+i;if(c<st.sz.length)dich[c]=st.u!=='c'?v.trim().replace(/"\s+/,'"').replace(/[.,']/g,'"'):v.trim()})});veTo()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-bo],[data-lam]');if(!b)return;
+ if(b.dataset.bo){const[k,r]=b.dataset.bo.split('.');st[k].ds.splice(+r,1);return veTo()}
+ const l=b.dataset.lam;if(l==='them-g')st.g.ds.push({t:'Đoạn '+(st.g.ds.length+1),o:st.sz.map(()=>'')});if(l==='them-n')st.n.ds.push({t:'',a:'',b:''});if(l==='doi')st.g.doi=st.g.doi?0:1;
+ if(l==='chep-n'){const t=[['Thông số',...st.sz],...st.n.ds.map((d,r)=>[d.t,...st.sz.map((_,i)=>$(`n-${r}-${i}`).textContent)])].map(x=>x.join('\t')).join('\n');try{await navigator.clipboard.writeText(t);$('n-bao').textContent='Đã chép, mở Excel bấm Ctrl+V.'}catch{$('n-bao').textContent='Trình duyệt không cho chép.'}return}
+ veTo()});
+const start=d=>{if(!(d&&d.g))try{d=JSON.parse(localStorage.getItem('may-tinh-inch'))}catch{}if(d&&Array.isArray(d.ls)&&d.g&&d.k)st=d;ve();veTo()};
+start({});
+try{focus()}catch{}
+if(APP){addEventListener('load',()=>vua());let d=devicePixelRatio;addEventListener('resize',()=>{if(d!==devicePixelRatio){d=devicePixelRatio;vua()}})}
+}
+</script></body></html>
