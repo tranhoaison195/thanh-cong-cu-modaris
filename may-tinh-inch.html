@@ -32,6 +32,7 @@ h2{font-size:14px;margin:0 0 2px}#ls{list-style:none;margin:0;padding:0;flex:1;f
 .duoicung{width:460px;max-width:100%;margin:12px auto 0;font-size:14px;color:#10151c}:root[data-theme=dark] .duoicung{color:#eef2f6}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .duoicung{color:#eef2f6}}
 @media(max-width:430px){.may{grid-template-columns:minmax(0,1fr)}.phim button{min-height:42px}.dv button,.tab button,.duoi button,.to button,#ls button{min-height:38px}.to input,.to select{font-size:16px;min-height:38px}}
 .app .san{padding:0}.app .cs,.app .cs.rong{width:100%;border-radius:0;box-shadow:none}.app h1,.app .duoicung{display:none}.app .dv{flex:1}.app .dv button{flex:1}.app body{background:#fff}
+.ph{display:flex;gap:4px;align-items:center}.to .ph select{width:44px;flex:none;font-weight:700;padding:2px}.ph span{width:44px;flex:none}.ph input{flex:1}.hs{display:flex;gap:8px;align-items:center}.to .hs input{width:76px;flex:none}
 </style></head><body>
 <section class="san"><div class="cs" id="cs">
 <div class="dinh"><div class="dong1"><h1>Máy tính inch</h1><div class="dv" role="group" aria-label="Đơn vị"><button id="d-i">Inch 16</button><button id="d-j">Inch 32</button><button id="d-d">Inch 10</button><button id="d-c">cm</button></div></div>
@@ -62,7 +63,7 @@ let hen=0;const vua=(lan=4)=>{if(!APP)return;clearTimeout(hen);const w=(st.t===1
  document.documentElement.style.overflowY=h>cao?'auto':'hidden';
  if(Math.abs(cao-outerHeight)>1||Math.abs(w-outerWidth)>1)resizeTo(w,cao);if(lan)hen=setTimeout(vua,120,lan-1)};   // đổi bề ngang thì chữ xuống dòng khác đi, nên đo lại vài lần
 const luu=()=>{try{localStorage.setItem('may-tinh-inch',JSON.stringify(st))}catch{}};
-const TAB=['Máy tính','Cộng theo size','Nhảy size','Độ co vải','Chia nút, ly'];
+const TAB=['Máy tính','Tính theo size','Nhảy size','Độ co vải','Chia nút, ly'];
 const PHIM=['C','(',')','⌫','7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+','÷2'];
 const DOI={'÷':'/','×':'*','−':'-'},HIEN={'/':' ÷ ','*':' × ','-':' − ','+':' + '};
 const hien=e=>e.replace(/[-+*/]/g,c=>HIEN[c]);
@@ -136,26 +137,32 @@ function doiDonVi(u){const cu=st.u,cho=[];
  const them=(x,k)=>{const g=GOC.get(x)?.[k],v=g&&g.t===x[k]?g.v:sang(doc(x[k]),cu,'i');if(coSo(doc(x[k])))cho.push([x,k,v])};
  st.g.ds.forEach(d=>d.o.forEach((_,i)=>them(d.o,i)));st.g.tp.forEach((_,i)=>them(st.g.tp,i));them(st.g,'ds2');st.n.ds.forEach(d=>{them(d,'a');them(d,'b')});them(st.c,'d');them(st.c,'n');them(st.k,'l');them(st.k,'a');them(st.k,'b');
  st.u=u;for(const[x,k,v]of cho){x[k]=chu(sang(v,'i',u),u).replace('−','-');if(!GOC.has(x))GOC.set(x,{});GOC.get(x)[k]={t:x[k],v}}}
-function veTo(){const S=st.sz;
+// bảng tính theo size: mỗi hàng một phép, tính lần lượt từ trên xuống. Hàng nhân/chia dùng một số thường cho mọi size.
+const PHEP={'+':'+','-':'−','*':'×','/':'÷'},heSo=d=>d.p==='*'||d.p==='/';
+const themHang=p=>{st.g.ds.push({t:p==='*'||p==='/'?'Hệ số':'Đoạn '+(st.g.ds.length+1),p,h:'',o:st.sz.map(()=>'')});const i=st.g.ds.length-1;veTo();$(`i-g-ds-${i}-`+(heSo(st.g.ds[i])?'h':'o-0')).focus()};
+const soH=d=>{const v=/^\d+([.,]\d*)?$/.test(d.h.trim())?+d.h.trim().replace(',','.'):NaN;return d.p==='/'&&v===0?NaN:v};
+const cotSize=i=>{let v=null;for(const d of st.g.ds){if(heSo(d)){if(!d.h.trim())continue;const h=soH(d);if(isNaN(h))return null;if(v!==null)v=d.p==='*'?v*h:v/h;continue}
+  if(d.o.every(x=>!x.trim()))continue;const x=doc(d.o[i]);if(!coSo(x))return null;v=(v||0)+(d.p==='-'?-x:x)}return v===null?null:v/(st.g.doi?2:1)};
+function veTo(){const S=st.sz;st.g.ds.forEach((d,i)=>{d.p=i&&PHEP[d.p]?d.p:'+';d.h??=''});
  $('tab').innerHTML=TAB.map((t,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===st.t}" aria-controls="t${i}" data-t="${i}">${t}</button>`).join('');
  for(let i=0;i<5;i++)$('t'+i).hidden=i!==st.t;$('cs').classList.toggle('rong',st.t===1||st.t===2);
  const dau=S.map((_,i)=>`<th>${o('sz.'+i,'t','Tên size '+(i+1))}</th>`).join('');
- $('t1').innerHTML=`<p>Gõ số đo từng đoạn, máy cộng cho mọi size và so với thông số. Bấm Enter để sang ô kế, hết hàng thì tự thêm đoạn mới. Dán được cả vùng số từ Excel.</p><div class="scroll"><table><thead><tr><th class="name">Đoạn đo</th>${dau}<th></th></tr></thead><tbody>
- ${st.g.ds.map((d,r)=>`<tr><td class="name">${o(`g.ds.${r}.t`,'t','Tên đoạn')}</td>${S.map((z,i)=>`<td>${o(`g.ds.${r}.o.${i}`,'s',d.t+' size '+z)}</td>`).join('')}<td><button class="bo" data-bo="g.${r}" aria-label="Bỏ ${esc(d.t)}">✕</button></td></tr>`).join('')}
+ $('t1').innerHTML=`<p>Máy tính lần lượt từ trên xuống cho mọi size, rồi so với thông số. Đổi phép ở ô đầu hàng, bấm Enter để sang ô kế. Dán được cả vùng số từ Excel.</p><div class="scroll"><table><thead><tr><th class="name">Đoạn đo</th>${dau}<th></th></tr></thead><tbody>
+ ${st.g.ds.map((d,r)=>`<tr><td class="name"><div class="ph">${r?`<select data-ph="${r}" id="ph${r}" aria-label="Phép tính của ${esc(d.t)}">${Object.entries(PHEP).map(([k,c])=>`<option value="${k}"${k===d.p?' selected':''}>${c}</option>`).join('')}</select>`:'<span></span>'}${o(`g.ds.${r}.t`,'t','Tên đoạn')}</div></td>${heSo(d)?`<td colspan="${S.length}"><div class="hs">${o(`g.ds.${r}.h`,'h',d.p==='*'?'Nhân với':'Chia cho')}<span class="mut">mọi size ${d.p==='*'?'nhân với':'chia cho'} số này, ví dụ 2 hoặc 1.5</span></div></td>`:S.map((z,i)=>`<td>${o(`g.ds.${r}.o.${i}`,'s',d.t+' size '+z)}</td>`).join('')}<td><button class="bo" data-bo="g.${r}" aria-label="Bỏ ${esc(d.t)}">✕</button></td></tr>`).join('')}
  <tr class="tong"><td class="name" id="g-nhan"></td>${S.map((_,i)=>`<td id="g-t${i}"></td>`).join('')}<td></td></tr>
  <tr><td class="name">Thông số yêu cầu</td>${S.map((z,i)=>`<td>${o('g.tp.'+i,'s','Thông số size '+z)}</td>`).join('')}<td></td></tr>
  <tr><td class="name">Lệch</td>${S.map((_,i)=>`<td id="g-l${i}"></td>`).join('')}<td></td></tr></tbody></table></div>
- <div class="hang"><button data-lam="them-g">Thêm đoạn</button><button data-lam="doi" aria-pressed="${!!st.g.doi}">${st.g.doi?'Đang chia đôi, bấm để bỏ':'Chia đôi tổng'}</button><div class="ds">${oN('g.ds2','s','Dung sai ±').replace(/^<div>|<\/div>$/g,'')}</div><span id="g-kl" role="status"></span></div>`;
+ <div class="hang">${[['+','+ Cộng'],['-','− Trừ'],['*','× Nhân'],['/','÷ Chia']].map(([k,t])=>`<button data-them="${k}" aria-label="Thêm hàng ${t.slice(2).toLowerCase()}">${t}</button>`).join('')}<button data-lam="doi" aria-pressed="${!!st.g.doi}">${st.g.doi?'Đang chia đôi, bấm để bỏ':'Chia đôi'}</button><div class="ds">${oN('g.ds2','s','Dung sai ±').replace(/^<div>|<\/div>$/g,'')}</div><span id="g-kl" role="status"></span></div>`;
  $('t2').innerHTML=`<p>Gõ số đo size gốc và bước nhảy, máy ra đủ các size.</p><div class="ds" style="margin-top:6px;max-width:170px"><label for="goc">Size gốc</label><select id="goc">${S.map((z,i)=>`<option value="${i}"${i===st.n.goc?' selected':''}>${esc(z)}</option>`).join('')}</select></div>
  <div class="scroll" ><table><thead><tr><th class="name">Thông số</th><th>Size gốc</th><th>Bước nhảy</th>${S.map(z=>`<th>${esc(z)}</th>`).join('')}<th></th></tr></thead><tbody>${st.n.ds.map((d,r)=>`<tr><td class="name">${o(`n.ds.${r}.t`,'t','Tên thông số')}</td><td>${o(`n.ds.${r}.a`,'s',d.t+' size gốc')}</td><td>${o(`n.ds.${r}.b`,'s',d.t+' bước nhảy')}</td>${S.map((_,i)=>`<td id="n-${r}-${i}"></td>`).join('')}<td><button class="bo" data-bo="n.${r}" aria-label="Bỏ ${esc(d.t)}">✕</button></td></tr>`).join('')}</tbody></table></div><div class="hang"><button data-lam="them-n">Thêm dòng</button><button data-lam="chep-n">Chép bảng sang Excel</button><span id="n-bao" role="status"></span></div>`;
  $('t3').innerHTML=`<p>Tính rập cần dài thêm bao nhiêu để sau giặt còn đúng thông số.</p>${[['d','Dọc vải','Dài'],['n','Ngang vải','Rộng']].map(([k,t,c])=>`<h2 style="margin-top:8px">${t}</h2><div class="luoi">${oN('c.'+k,'s',c+' sau giặt')}${oN('c.'+k+'p','p','Độ co (%)')}<div class="hop2"><div class="mut">Rập cần</div><div class="lon" id="c-${k}"></div><div class="mut" id="c-${k}2"></div></div></div>`).join('')}<p class="mut">Cách tính: thành phẩm chia cho (100% trừ độ co).</p>`;
  $('t4').innerHTML=`<p>Chia đều nút, khuy hoặc ly trên một đoạn.</p><div class="luoi">${oN('k.l','s','Đoạn dài')}${oN('k.n','n','Số nút')}${oN('k.a','s','Nút đầu cách mép')}${oN('k.b','s','Nút cuối cách mép')}</div><div class="hop2"><div class="mut">Khoảng cách giữa hai nút</div><div class="lon" id="k-g"></div><div class="mut" id="k-c"></div></div><div class="nep" id="k-v" aria-hidden="true"></div><div class="scroll"><table><thead><tr id="k-h"></tr></thead><tbody><tr id="k-d"></tr></tbody></table></div>`;
  tinhTo()}
 function tinhTo(){luu();const S=st.sz,G=st.g;
- document.querySelectorAll('.to input').forEach(x=>{const v=x.value,k=x.dataset.k;x.classList.toggle('sai',!!v.trim()&&(k==='s'?isNaN(doc(v)):k==='p'?isNaN(pt(v)):k==='n'?!/^\d+$/.test(v.trim()):false))});
+ document.querySelectorAll('.to input').forEach(x=>{const v=x.value,k=x.dataset.k;x.classList.toggle('sai',!!v.trim()&&(k==='s'?isNaN(doc(v)):k==='p'?isNaN(pt(v)):k==='h'?isNaN(soH(lay(x.dataset.d.slice(0,-2)))):k==='n'?!/^\d+$/.test(v.trim()):false))});
  // cộng theo size
- $('g-nhan').textContent=G.doi?'Tổng chia đôi':'Tổng';const ds=doc(G.ds2),hu=[];let so=0;
- S.forEach((z,i)=>{const a=G.ds.map(d=>doc(d.o[i])),v=a.length&&a.every(coSo)?a.reduce((x,y)=>x+y,0)/(G.doi?2:1):null,tp=doc(G.tp[i]),L=$('g-l'+i);
+ $('g-nhan').textContent=G.doi?'Kết quả chia đôi':'Kết quả';const ds=doc(G.ds2),hu=[];let so=0;
+ S.forEach((z,i)=>{const v=cotSize(i),tp=doc(G.tp[i]),L=$('g-l'+i);
   $('g-t'+i).textContent=ra(v);L.className='';if(v===null||!coSo(tp)){L.textContent='–';return}so++;
   const l=v-tp,ok=Math.abs(l)<=(coSo(ds)?Math.abs(ds):0)+1e-6;L.textContent=(l>1e-6?'+':'')+chu(l,st.u)+(ok?' đạt':' lệch');L.className=ok?'dat':'lech';if(!ok)hu.push(z)});
  $('g-kl').textContent=!so?'':hu.length?'Ngoài dung sai: '+hu.join(', '):'Tất cả size đều đạt';$('g-kl').className=hu.length?'lech':'dat';
@@ -172,15 +179,15 @@ document.addEventListener('input',e=>{const x=e.target,d=x.dataset.d;if(!d)retur
 // Enter: sang ô số kế tiếp (hết bảng cộng theo size thì tự thêm đoạn mới); vào ô là chọn sẵn để gõ đè
 document.addEventListener('focusin',e=>{if(e.target.dataset?.d)e.target.select()});
 document.addEventListener('keydown',e=>{const x=e.target;if(e.key!=='Enter'||!x.dataset?.d)return;e.preventDefault();
- if(x.dataset.d===`g.ds.${st.g.ds.length-1}.o.${st.sz.length-1}`){st.g.ds.push({t:'Đoạn '+(st.g.ds.length+1),o:st.sz.map(()=>'')});veTo();$(`i-g-ds-${st.g.ds.length-1}-o-0`).focus();return}
+ const cu=`g.ds.${st.g.ds.length-1}.`;if((x.dataset.d===cu+'h'||x.dataset.d===cu+`o.${st.sz.length-1}`)&&(heSo(st.g.ds.at(-1))?x.value.trim():st.g.ds.at(-1).o.some(t=>t.trim())))return themHang('+');
  const o=[...document.querySelectorAll('.to:not([hidden]) input:not([data-k=t])')],i=o.indexOf(x);(o[i+1]||o[0])?.focus()});
-document.addEventListener('change',e=>{if(e.target.id==='goc'){st.n.goc=+e.target.value;tinhTo()}else if((e.target.dataset.d||'').startsWith('sz.'))setTimeout(()=>{const f=document.activeElement?.id;veTo();f&&$(f)?.focus()})});
+document.addEventListener('change',e=>{if(e.target.dataset.ph){const i=e.target.dataset.ph;st.g.ds[i].p=e.target.value;veTo();$('ph'+i).focus()}else if(e.target.id==='goc'){st.n.goc=+e.target.value;tinhTo()}else if((e.target.dataset.d||'').startsWith('sz.'))setTimeout(()=>{const f=document.activeElement?.id;veTo();f&&$(f)?.focus()})});
 // dán cả vùng từ Excel vào bảng cộng theo size
 document.addEventListener('paste',e=>{const m=/^g\.(?:ds\.(\d+)\.o|(tp))\.(\d+)$/.exec(e.target.dataset?.d||''),t=e.clipboardData.getData('text');if(!m||!/[\t\n]/.test(t.trim()))return;e.preventDefault();
- t.trim().split(/\r?\n/).forEach((h,r)=>{let dich;if(m[2]){if(r)return;dich=st.g.tp}else{const k=+m[1]+r;while(st.g.ds.length<=k)st.g.ds.push({t:'Đoạn '+(st.g.ds.length+1),o:st.sz.map(()=>'')});dich=st.g.ds[k].o}h.split('\t').forEach((v,i)=>{const c=+m[3]+i;if(c<st.sz.length)dich[c]=st.u!=='c'?v.trim().replace(/"\s+/,'"').replace(/[.,']/g,'"'):v.trim()})});veTo()});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-bo],[data-lam]');if(!b)return;
+ t.trim().split(/\r?\n/).forEach((h,r)=>{let dich;if(m[2]){if(r)return;dich=st.g.tp}else{const k=+m[1]+r;while(st.g.ds.length<=k)st.g.ds.push({t:'Đoạn '+(st.g.ds.length+1),o:st.sz.map(()=>'')});dich=st.g.ds[k].o;if(heSo(st.g.ds[k]))st.g.ds[k].p='+'}h.split('\t').forEach((v,i)=>{const c=+m[3]+i;if(c<st.sz.length)dich[c]=st.u!=='c'?v.trim().replace(/"\s+/,'"').replace(/[.,']/g,'"'):v.trim()})});veTo()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-bo],[data-lam],[data-them]');if(!b)return;if(b.dataset.them)return themHang(b.dataset.them);
  if(b.dataset.bo){const[k,r]=b.dataset.bo.split('.');st[k].ds.splice(+r,1);return veTo()}
- const l=b.dataset.lam;if(l==='them-g')st.g.ds.push({t:'Đoạn '+(st.g.ds.length+1),o:st.sz.map(()=>'')});if(l==='them-n')st.n.ds.push({t:'',a:'',b:''});if(l==='doi')st.g.doi=st.g.doi?0:1;
+ const l=b.dataset.lam;if(l==='them-n')st.n.ds.push({t:'',a:'',b:''});if(l==='doi')st.g.doi=st.g.doi?0:1;
  if(l==='chep-n'){const t=[['Thông số',...st.sz],...st.n.ds.map((d,r)=>[d.t,...st.sz.map((_,i)=>$(`n-${r}-${i}`).textContent)])].map(x=>x.join('\t')).join('\n');try{await navigator.clipboard.writeText(t);$('n-bao').textContent='Đã chép, mở Excel bấm Ctrl+V.'}catch{$('n-bao').textContent='Trình duyệt không cho chép.'}return}
  veTo()});
 const start=d=>{if(!(d&&d.g))try{d=JSON.parse(localStorage.getItem('may-tinh-inch'))}catch{}if(d&&Array.isArray(d.ls)&&d.g&&d.k)st=d;ve();veTo()};
