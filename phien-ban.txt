@@ -1,8 +1,9 @@
-2026122808
+2026123001
 thanh-cong-cu-modaris.ahk
-cong-thuc-mchart.ahk
+may-tinh-inch.ahk
 ai-modaris.ahk
 cap-nhat.ahk
 bang-con-modaris.ahk
 OCR.ahk
 du-lieu-modaris.tsv
+may-tinh-inch.html

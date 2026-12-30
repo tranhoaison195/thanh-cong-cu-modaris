@@ -14,7 +14,7 @@ Persistent
 ;  Chế độ "Gắn vào trong" (menu khay) bị Modaris V8R5 vẽ đè nên không bật mặc định.
 ;   ⋮⋮  kéo để dời thanh (vị trí được nhớ, tính theo cạnh phải Modaris)
 ;   🔍  tìm lệnh theo tên tiếng Việt hoặc tiếng Anh (cũng mở bằng Ctrl+Space trong Modaris)
-;   Σ   đo và tính MChart: nhắc từng chỗ đo, tự tạo công thức (Ctrl+Shift+F), xem cong-thuc-mchart.ahk
+;   Σ   máy tính inch: inch 16/32/10, cm, cộng theo size, nhảy size, độ co, chia nút (Ctrl+Shift+F), xem may-tinh-inch.ahk
 ;   F1…F8, Khác  menu lệnh theo nhóm, tên tiếng Việt + phím tắt; chọn là Modaris chạy
 ;   các nút ghim  lệnh hay dùng, bấm 1 lần là chạy; chuột phải để dời / bỏ
 ;  Ghim lệnh: mở 🔍, chuột phải vào lệnh (hoặc Ctrl+Enter).
@@ -25,7 +25,7 @@ Persistent
 ; ============================================================
 
 ; ----- Số bản của file này: mỗi lần ra bản mới phải đổi cùng dòng 1 của phien-ban.txt -----
-BAN_DANG_DUNG := "2026122808"
+BAN_DANG_DUNG := "2026123001"
 
 ; ----- Cài đặt (sửa được) -----
 PHIM_MO := "^Space"                , PHIM_MO_DOC := "Ctrl+Space"           ; mở ô tìm lệnh
@@ -261,8 +261,8 @@ NUT_MODARIS := Map(
     , "~F1|Alterations|Apply Alteration", "exec_modif"
 )
 
-; ----- Đo và tính MChart (nút Σ, Ctrl+Shift+F) -----
-#Include cong-thuc-mchart.ahk
+; ----- Máy tính inch (nút Σ, Ctrl+Shift+F) -----
+#Include may-tinh-inch.ahk
 
 ; ----- Ô AI: gõ tiếng Việt, AI chọn lệnh (nút 🤖, Ctrl+Shift+A) -----
 #Include ai-modaris.ahk
@@ -374,7 +374,7 @@ A_TrayMenu.Add("Hiện lại thanh công cụ", (*) => HienLaiThanh())
 A_TrayMenu.Default := "Hiện lại thanh công cụ"
 A_TrayMenu.ClickCount := 1          ; bấm 1 lần vào biểu tượng chữ H ở khay là hiện lại thanh
 A_TrayMenu.Add("Tìm lệnh", (*) => MoBang())
-A_TrayMenu.Add("Đo và tính MChart (Ctrl+Shift+F)", CT_Mo)
+A_TrayMenu.Add("Máy tính inch (Ctrl+Shift+F)", MT_Mo)
 A_TrayMenu.Add("Hỏi AI lệnh Modaris (Ctrl+Shift+A)", AI_Mo)
 A_TrayMenu.Add("Cài API key cho ô AI…", AI_CaiKey)
 A_TrayMenu.Add("Cập nhật bản mới", CN_KiemTra.Bind(false))
@@ -436,7 +436,7 @@ DungThanh() {
     ; cụm công cụ
     for x in [["◀", (*) => DoiGon(), "Thu gọn thanh công cụ"]
             , [Chr(0xE721), (*) => MoBang(true), "Tìm lệnh theo tên tiếng Việt hoặc tiếng Anh (" PHIM_MO_DOC ")"]
-            , ["Σ", CT_Mo, "Đo và tính MChart: cộng các đoạn vừa đo, tính cả mẫu (Ctrl+Shift+F)"]
+            , ["Σ", MT_Mo, "Máy tính inch: bấm lần nữa để đóng (Ctrl+Shift+F)"]
             , [Chr(0xE99A), AI_Mo, "Hỏi AI: gõ tiếng Việt việc cần làm, AI chọn lệnh Modaris (Ctrl+Shift+A)"]
             , [Chr(0xE8FD), MoBangConHienTai, "Bảng con của lệnh đang dùng (kiểu góc, tùy chọn…): bấm để chọn, khỏi bấm giữ góc ⌐ ở thanh dưới"]] {
         b := ThemO(L, x[1], 28, H, M.nen, M.chu, x[1] = "Σ" ? "s10 bold" : x[1] = "◀" ? "" : "s10 norm", , , x[1] = "Σ" || x[1] = "◀" ? "" : "Segoe MDL2 Assets")
