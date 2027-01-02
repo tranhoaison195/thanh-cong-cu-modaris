@@ -371,10 +371,10 @@ SetTimer(DonThanhThua, 3000)
 ; ----- Độ trễ khi thanh bấm nút lệnh (menu khay → "Độ trễ khi bấm lệnh") -----
 ; ba số: chờ sau khi rê chuột vào nút, chờ trước khi bấm, chờ sau khi bấm (mili giây)
 DO_TRE := Map("nhanh", [0, 10, 0], "vua", [10, 15, 10], "cham", [25, 40, 25])
-TEN_DO_TRE := Map("nhanh", "Nhanh nhất", "vua", "Vừa (mặc định)", "cham", "Chậm mà chắc (nếu lệnh hay bị trượt)")
-DoTre := IniRead(FILE_CAI, "chung", "do_tre", "vua")
+TEN_DO_TRE := Map("nhanh", "Nhanh nhất (mặc định)", "vua", "Vừa (như bản cũ)", "cham", "Chậm mà chắc (nếu lệnh hay bị trượt)")
+DoTre := IniRead(FILE_CAI, "chung", "do_tre", "nhanh")
 if !DO_TRE.Has(DoTre)
-    DoTre := "vua"
+    DoTre := "nhanh"
 PhimGoc := IniRead(FILE_CAI, "chung", "phim_rieng_gui_phim_goc", "1") = "1"
 TEN_PHIM_GOC := "Phím tắt riêng không kéo chuột đi (lệnh có phím gốc)"
 MenuDoTre := Menu()
