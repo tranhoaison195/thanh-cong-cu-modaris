@@ -25,12 +25,15 @@ Persistent
 ; ============================================================
 
 ; ----- Số bản của file này: mỗi lần ra bản mới phải đổi cùng dòng 1 của phien-ban.txt -----
-BAN_DANG_DUNG := "2026123002"
+BAN_DANG_DUNG := "2027010201"
 
 ; ----- Cài đặt (sửa được) -----
 PHIM_MO := "^Space"                , PHIM_MO_DOC := "Ctrl+Space"           ; mở ô tìm lệnh
 PHIM_THANH := "^+Space"            , PHIM_THANH_DOC := "Ctrl+Shift+Space"  ; ẩn / hiện thanh
 MODARIS_EXE := "Modaris.exe"       ; đổi nếu tên chương trình Modaris khác
+; Nhóm cửa sổ dùng làm điều kiện cho phím tắt. KHÔNG dùng HotIf(hàm) cho phím tắt: với HotIf(hàm), mỗi lần
+; gõ phím Windows phải đợi script trả lời (tới 1 giây nếu script đang bận), và chuột đi chung luồng nên khựng theo.
+GroupAdd("NhomModaris", "ahk_exe " MODARIS_EXE)
 GHI_NHAT_KY := false               ; true = ghi nhật ký bấm nút vào nhat-ky.txt (để dò lỗi)
 BAM_NUT := true                    ; true = bấm thẳng vào nút lệnh của Modaris (chạy cả lệnh chưa có phím tắt)
 SONG_NGU := true                   ; true = nút và menu hiện cả tên tiếng Anh gốc của Modaris
@@ -317,7 +320,6 @@ DocViTri()
 TatLenh := Map(), gC := 0, lvC := 0, RowMa := [], ChonTam := Map()
 NutHwnd := Map(), NutCuaSo := 0, MDungCuoi := 0
 PhimRieng := Map(), gK := 0, gDs := 0, lvDs := 0, DsMa := []
-TrongModaris := (*) => WinActive(MODARIS_WIN)
 TatBanKhac()
 NapDuLieu()
 DocTat()
@@ -343,10 +345,10 @@ gP.OnEvent("Escape", (*) => An())
 gP.OnEvent("Close", (*) => An())
 
 ; ----- Phím -----
-HotIf(TrongModaris)
+HotIfWinActive("ahk_group NhomModaris")
 Hotkey(PHIM_MO, (*) => MoBang())
 Hotkey(PHIM_THANH, (*) => PhimThanh())     ; trong Modaris: ẩn / gọi thanh hiện lại chắc chắn
-HotIf((*) => WinActive("ahk_id " gP.Hwnd))
+HotIfWinActive("ahk_id " gP.Hwnd)
 Hotkey("Up", (*) => Di(-1))
 Hotkey("Down", (*) => Di(1))
 Hotkey("PgUp", (*) => Di(-SO_DONG))
@@ -355,7 +357,7 @@ Hotkey("Enter", (*) => Chay())
 Hotkey("NumpadEnter", (*) => Chay())
 Hotkey("^Enter", (*) => GhimDong(lv.GetNext(0, "F")))
 Hotkey("F2", (*) => DatPhimDong(lv.GetNext(0, "F")))
-HotIf()
+HotIfWinActive()
 DocPhimRieng()
 CN_SauKhiMo()
 
@@ -365,6 +367,22 @@ OnMessage(0x0200, ChuotDi)       ; WM_MOUSEMOVE: chú thích nút
 OnMessage(0x0232, KeoXong)       ; WM_EXITSIZEMOVE: nhớ vị trí
 SetTimer(TheoDoi, 60)
 SetTimer(DonThanhThua, 3000)
+
+; ----- Độ trễ khi thanh bấm nút lệnh (menu khay → "Độ trễ khi bấm lệnh") -----
+; ba số: chờ sau khi rê chuột vào nút, chờ trước khi bấm, chờ sau khi bấm (mili giây)
+DO_TRE := Map("nhanh", [0, 10, 0], "vua", [10, 15, 10], "cham", [25, 40, 25])
+TEN_DO_TRE := Map("nhanh", "Nhanh nhất", "vua", "Vừa (mặc định)", "cham", "Chậm mà chắc (nếu lệnh hay bị trượt)")
+DoTre := IniRead(FILE_CAI, "chung", "do_tre", "vua")
+if !DO_TRE.Has(DoTre)
+    DoTre := "vua"
+PhimGoc := IniRead(FILE_CAI, "chung", "phim_rieng_gui_phim_goc", "1") = "1"
+TEN_PHIM_GOC := "Phím tắt riêng không kéo chuột đi (lệnh có phím gốc)"
+MenuDoTre := Menu()
+for k in ["nhanh", "vua", "cham"]
+    MenuDoTre.Add(TEN_DO_TRE[k], DatDoTre.Bind(k), "Radio")
+MenuDoTre.Add()
+MenuDoTre.Add(TEN_PHIM_GOC, DoiPhimGoc)
+VeDoTre()
 
 ; ----- Khay hệ thống -----
 A_IconTip := "Thanh công cụ Modaris – bản " BAN_DANG_DUNG "`n(bấm vào đây để hiện lại thanh)"
@@ -386,6 +404,7 @@ A_TrayMenu.Add("Đưa thanh về chỗ mặc định", (*) => DatViTri())
 A_TrayMenu.Add("Nạp lại dữ liệu", (*) => (NapDuLieu(), DocGhim(), DungMenu(), DungThanh(), BaoTip("Đã nạp " DuLieu.Length " lệnh từ`n" FileDangDung)))
 A_TrayMenu.Add("Chọn chức năng Modaris dùng trên thanh…", MoChon)
 A_TrayMenu.Add("Phím tắt riêng của tôi…", MoDsPhim)
+A_TrayMenu.Add("Độ trễ khi bấm lệnh", MenuDoTre)
 A_TrayMenu.Add("Gắn vào trong cửa sổ Modaris", DoiCheDoGan)
 if GanTrong
     A_TrayMenu.Check("Gắn vào trong cửa sổ Modaris")
@@ -795,6 +814,7 @@ TimModaris() {
                 ten := WinGetProcessName("ahk_id " h)
                 if (InStr(ten, "modaris") && WinGetTitle("ahk_id " h) != "") {
                     MODARIS_EXE := ten, MODARIS_WIN := "ahk_exe " ten
+                    GroupAdd("NhomModaris", MODARIS_WIN), GroupAdd("NhomMayTinh", MODARIS_WIN)
                     break
                 }
             }
@@ -1388,9 +1408,9 @@ Chay() {
 ; ============================================================
 ;  GỬI PHÍM
 ; ============================================================
-GuiPhim(c, h := 0) {
+GuiPhim(c, h := 0, uuTienPhim := false) {
     Ghi("lệnh " c.ma "  có nút=" CoNut(c.ma) "  phím=" c.phim "  h=" h)
-    if (BAM_NUT && CoNut(c.ma)) {
+    if (BAM_NUT && CoNut(c.ma) && !(uuTienPhim && PhimAHK(c.phim) != "")) {
         if !(h && WinExist("ahk_id " h))
             h := TimModaris()
         if (h && BamNut(c, h)) {
@@ -1705,10 +1725,10 @@ LuuChon() {
 ; ============================================================
 DocPhimRieng() {
     global PhimRieng
-    HotIf(TrongModaris)
+    HotIfWinActive("ahk_group NhomModaris")
     for hk, ma in PhimRieng
         try Hotkey(hk, "Off")
-    HotIf()
+    HotIfWinActive()
     PhimRieng := Map()
     try {
         for dong in StrSplit(IniRead(FILE_CAI, "phim_rieng"), "`n") {
@@ -1717,12 +1737,12 @@ DocPhimRieng() {
                 PhimRieng[SubStr(dong, 1, p - 1)] := SubStr(dong, p + 1)
         }
     }
-    HotIf(TrongModaris)
+    HotIfWinActive("ahk_group NhomModaris")
     for hk, ma in PhimRieng
         try Hotkey(hk, BamPhimRieng, "On")
         catch
             BaoTip("Không dùng được phím «" hk "» (phím riêng). Đặt lại phím khác.")
-    HotIf()
+    HotIfWinActive()
 }
 
 BamPhimRieng(hk) {
@@ -1736,8 +1756,39 @@ BamPhimRieng(hk) {
     ; chờ nhả phím riêng để Modaris chỉ nhận phím gốc của lệnh
     for k in ["Ctrl", "Alt", "Shift", "LWin"]
         KeyWait(k)
-    BamLenh(ma)
+    ; lệnh có phím gốc thì gửi thẳng phím đó, khỏi kéo chuột sang nút rồi kéo về
+    GuiPhim(TheoMa[ma], TimModaris(), PhimGoc)
 }
+
+; ----- Độ trễ -----
+DatDoTre(k, *) {
+    global DoTre
+    DoTre := k
+    IniWrite(k, FILE_CAI, "chung", "do_tre")
+    VeDoTre()
+    BaoTip("Độ trễ khi bấm lệnh: " TEN_DO_TRE[k])
+}
+
+DoiPhimGoc(*) {
+    global PhimGoc
+    PhimGoc := !PhimGoc
+    IniWrite(PhimGoc ? "1" : "0", FILE_CAI, "chung", "phim_rieng_gui_phim_goc")
+    VeDoTre()
+}
+
+VeDoTre() {
+    for k, t in TEN_DO_TRE
+        k = DoTre ? MenuDoTre.Check(t) : MenuDoTre.Uncheck(t)
+    PhimGoc ? MenuDoTre.Check(TEN_PHIM_GOC) : MenuDoTre.Uncheck(TEN_PHIM_GOC)
+}
+
+; BlockInput("MouseMove") để lại móc chuột: từ đó mọi cú rê chuột đều phải đi qua thanh công cụ.
+; Bấm xong thì gỡ ra (đợi 0,3 giây, bấm liền nhiều lệnh thì gỡ một lần).
+MoKhoaChuot() {
+    BlockInput("MouseMoveOff")
+    SetTimer(GoMocChuot, -300)
+}
+GoMocChuot() => InstallMouseHook(false)
 
 PhimCua(ma) {
     for hk, m in PhimRieng
@@ -1989,20 +2040,21 @@ BamVao(ch) {
     CoordMode("Mouse", "Screen")
     MouseGetPos(&mx, &my)
     ; Modaris cần thấy chuột đi vào nút trước khi bấm, nên rê vào, chờ chút rồi mới bấm
-    ; khóa chuột tay trong lúc bấm (~40 ms): anh lỡ di chuột lúc này thì cú bấm không bị
+    ; khóa chuột tay trong lúc bấm (~40 ms, chỉnh được ở menu khay): anh lỡ di chuột lúc này thì cú bấm không bị
     ; trượt sang nút khác. Cú bấm gửi kèm tọa độ nên luôn rơi đúng giữa nút.
     cx := x + w // 2, cy := y + hh // 2
+    cho := DO_TRE[DoTre]
     BlockInput("MouseMove")
     try {
         MouseMove(cx - 3, cy, 0)
-        Sleep(10)
+        Sleep(cho[1])
         MouseMove(cx, cy, 0)
-        Sleep(15)
+        Sleep(cho[2])
         Click(cx, cy)
-        Sleep(10)
+        Sleep(cho[3])
         MouseMove(mx, my, 0)
     } finally
-        BlockInput("MouseMoveOff")
+        MoKhoaChuot()
 }
 
 ; chỉ cho chạy 1 thanh công cụ: tắt các bản khác (vd. bản cài sẵn + bản chạy thử) để không đè nhau gây chớp

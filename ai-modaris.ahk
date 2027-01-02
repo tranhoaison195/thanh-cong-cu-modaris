@@ -218,6 +218,6 @@ AI_LayChuoi(json, khoa) {
     return RegExMatch(json, '"' khoa '"\s*:\s*"((?:[^"\\]|\\.)*)"', &m) ? AI_BoJson(m[1]) : ""
 }
 
-HotIf((*) => WinActive("ahk_exe " MODARIS_EXE))
+HotIfWinActive("ahk_group NhomModaris")
 Hotkey(PHIM_AI, AI_Mo)
-HotIf()
+HotIfWinActive()
