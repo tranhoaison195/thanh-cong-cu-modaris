@@ -74,6 +74,8 @@ MT_TimTrinhDuyet() {
     return ""
 }
 
-HotIf((*) => WinActive(MODARIS_WIN) || WinActive(MT_CUA_SO))
+GroupAdd("NhomMayTinh", "ahk_exe " MODARIS_EXE)
+GroupAdd("NhomMayTinh", MT_CUA_SO)
+HotIfWinActive("ahk_group NhomMayTinh")
 Hotkey(PHIM_MT, MT_Mo)
-HotIf()
+HotIfWinActive()

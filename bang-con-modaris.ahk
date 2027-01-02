@@ -107,29 +107,33 @@ BC_MoVaChon(h, o, c, wx, ww) {
     Ghi("bảng con: ô chữ " o.x "," o.y " → góc " gx "," gy " (" g.nguon ")")
     MouseGetPos(&mx, &my)
     BlockInput("MouseMove")          ; khóa chuột tay lúc bấm giữ/thả để không trượt sang tùy chọn khác
-    SetTimer(() => BlockInput("MouseMoveOff"), -4000)   ; chốt an toàn
-    MouseMove(gx, gy, 0)
-    Sleep(60)
-    Click("Down")
-    Sleep(450)
-    r2 := BC_DocVung(Max(0, gx - 400), Max(0, gy - 900), 700, 900 + 20)
-    t := r2 ? BC_TimChu(r2, c.en, true) : 0
-    if t {
-        MouseMove(t.x + t.w // 2, t.y + t.h // 2, 3)
-        Sleep(80)
-        Click("Up")
-        TangDem(c.ma)
-        Ghi("bảng con: chọn «" c.en "» tại " t.x "," t.y)
-    } else {
-        ; không thấy tùy chọn: thả chuột ra ngoài bảng để đóng, không đổi gì
-        MouseMove(gx - 600, gy - 300, 0)
-        Click("Up")
-        Ghi("bảng con: không thấy «" c.en "» trong bảng. Chữ đọc được: " (r2 ? SubStr(r2.Text, 1, 300) : "-"))
-        BaoTip("Đã mở bảng nhưng không thấy «" c.en "». Anh chọn tay giúp em.")
+    SetTimer(MoKhoaChuot, -4000)   ; chốt an toàn
+    try {
+        MouseMove(gx, gy, 0)
+        Sleep(60)
+        Click("Down")
+        Sleep(450)
+        r2 := BC_DocVung(Max(0, gx - 400), Max(0, gy - 900), 700, 900 + 20)
+        t := r2 ? BC_TimChu(r2, c.en, true) : 0
+        if t {
+            MouseMove(t.x + t.w // 2, t.y + t.h // 2, 3)
+            Sleep(80)
+            Click("Up")
+            TangDem(c.ma)
+            Ghi("bảng con: chọn «" c.en "» tại " t.x "," t.y)
+        } else {
+            ; không thấy tùy chọn: thả chuột ra ngoài bảng để đóng, không đổi gì
+            MouseMove(gx - 600, gy - 300, 0)
+            Click("Up")
+            Ghi("bảng con: không thấy «" c.en "» trong bảng. Chữ đọc được: " (r2 ? SubStr(r2.Text, 1, 300) : "-"))
+            BaoTip("Đã mở bảng nhưng không thấy «" c.en "». Anh chọn tay giúp em.")
+        }
+        Sleep(60)
+    } finally {
+        MouseMove(mx, my, 0)
+        SetTimer(MoKhoaChuot, 0)
+        MoKhoaChuot()
     }
-    Sleep(60)
-    MouseMove(mx, my, 0)
-    BlockInput("MouseMoveOff")
 }
 
 ; ----- Nút "Bảng con": hiện mọi bảng con của lệnh đang dùng thành menu tiếng Việt -----
